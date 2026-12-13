@@ -9,7 +9,7 @@ describe('scaling omission evidence', () => {
     expect(gap('steel', 'PRIMARY').omittedTerms).toEqual([
       { sourceTag: 'HealthText', percentByRank: [6], reason: 'unsupported-stat' }, // 1.18 Bull Rush 5% -> 6%
     ]);
-    expect(gap('sevarog', 'PRIMARY').omittedTerms.map(t => t.percentByRank)).toEqual([[4]]);
+    expect(gap('sevarog', 'PRIMARY').omittedTerms.map(t => t.percentByRank)).toEqual([[4.5]]); // 1.18.2 Siphon bonus health 4% -> 4.5%
   });
   it.each([
     ['riktor', 'SECONDARY', 35], ['sevarog', 'PRIMARY', 40], ['steel', 'PRIMARY', 70],
