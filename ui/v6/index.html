@@ -1107,7 +1107,7 @@ async function getArtifact(slug) {
   if (!ART.has(slug)) ART.set(slug, getJson(`../../data/artifacts/${slug}.json`).catch(() => null));
   return ART.get(slug);
 }
-let MATRIX = null, PATCH_STATE = null, LATEST_PATCH = null;
+let MATRIX = null, PATCH_STATE = null, LATEST_PATCH = null, LATEST_PATCH_DATE = null;
 // The lane boards come from the public match feed, which runs days behind live.
 // When it hasn't reached the newest reviewed patch yet, say so plainly rather
 // than letting a stale window read as current.
@@ -1143,6 +1143,8 @@ function metaWindowNote() {
   if (!LATEST_PATCH || !META || !META.patch) return '';
   const board = String(META.patch), latest = String(LATEST_PATCH);
   if (board === latest) return '';
+  // A review published ahead of release names the next patch; the board cannot hold its games yet.
+  if (LATEST_PATCH_DATE && Date.parse(LATEST_PATCH_DATE + 'T00:00:00Z') > Date.now()) return '';
   // The board pools a whole patch family (lane-stats pins every 1.17.x version
   // id), so "1.17" already holds 1.17.2 games. Comparing the strings as if they
   // were different patches once told players their current patch was missing.
@@ -3148,6 +3150,7 @@ window.onpopstate = route;
   const _ps = await getJson('../../data/game-data/hero-patch-state.json').catch(() => null);
   PATCH_STATE = _ps?.heroes ?? {};
   LATEST_PATCH = _ps?.patch ?? null;
+  LATEST_PATCH_DATE = _ps?.patchDate ?? null;
   renderRolebar();
   // ?boards=<patch>: open the boards on an earlier patch (the early-patch notice's link).
   { const bp = new URLSearchParams(location.search).get('boards'); if (bp && PAST?.patches?.some((p) => String(p.patch) === bp)) metaPatch = bp; }

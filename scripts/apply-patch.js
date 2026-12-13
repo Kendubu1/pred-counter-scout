@@ -101,6 +101,8 @@ function main() {
   const latest = versions[versions.length - 1];
   const out = {
     patch: latest,
+    // the page hides "boards do not include <patch> yet" until this date
+    patchDate: last.date || null,
     appliedPatches: versions,
     generated: new Date().toISOString(),
     source: last.source || null,
