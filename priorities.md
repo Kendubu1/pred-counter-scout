@@ -554,7 +554,10 @@ items from the lineups (21a) for this card. Open:
 Releases 2026-11-24. Review: data/patches/1.18.2.json, data/aggregates/patch-1.18.2-predictions.json,
 ui/patch-1.18.2.html. 1.18.2 is in the 1.18 family, so the lane board does not reset.
 
-- **21a.** After release: `npm run catalog` (the seven new items and Hybrid Penetration join;
+- **21a. [DONE 2026-12-13, 19 days late]** The daily catalog pull had been failing since 11-23
+  (unmapped HYBRID_PENETRATION; six new items shipped with slug null and were dropped). Fixed in
+  catalog.ts / catalog-slug.ts; catalog, icons, lanestats, genstats and artifacts refreshed;
+  fixtures re-pinned to 1.18.2. Was: after release: `npm run catalog` (the seven new items and Hybrid Penetration join;
   patchcheck's 19 pending checks must flip to applied), `npm run icons` (replaces the seven
   placeholder item icons; the guessed slugs bandits-toll / heretics-blade may differ from
   pred.gg's, in which case delete the orphan placeholder), artifacts, copy loop.
@@ -563,6 +566,22 @@ ui/patch-1.18.2.html. 1.18.2 is in the 1.18 family, so the lane board does not r
   Nihil, Mending, Sacrifice, Pilow, Vesh, Aion, Demiurge, Xyris, Marrow) and bump its patch.
 - **21c.** `npm run itempool` is not in the daily chain; item-pool.json stopped at 2026-11-03.
 - **21d.** Measured 1.18.2 win rates next to the predictions after about a week (build-measured).
+
+## 23. Patch 1.19 rollover (queued 2026-12-13; review shipped as predictions)
+
+Releases 2026-12-15. Review: data/patches/1.19.json, data/aggregates/patch-1.19-predictions.json,
+ui/patch-1.19.html. New hero Faith, new items Voidbinder and Helix Treads, Krix and Vermis reworks.
+
+- **23a.** Finish the 1.18.2 perks backfill first (perk-stream.json cursor ~2026-11-26 on 12-13;
+  about 8 more two-hour runs). predgg-augments.json / predgg-builds.json still hold the 1.18
+  Nov 3-23 window (archived in past-patches/1.18/) until a run completes. If 1.19 lands first,
+  the run archives the partial 1.18.2 window and starts 1.19.
+- **23b.** After release: `npm run catalog`, `npm run icons` (replaces the Faith, Voidbinder and
+  Helix Treads placeholders), immobilizing-abilities re-review for any changed CC text, re-pin
+  catalog-asset-audit / effects / kira fixtures, Faith hero profile + kit index, artifacts, copy loop.
+- **23c.** Measured 1.19 win rates next to the predictions after about a week.
+- **23d.** The daily refresh session's runs end in seconds and it did not report the 11-23 catalog
+  failure. A failing step in the chain should surface, not leave the site silently stale.
 
 ## Parked ideas (not yet scheduled)
 

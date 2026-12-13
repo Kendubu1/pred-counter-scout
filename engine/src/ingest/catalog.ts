@@ -30,6 +30,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { itemSlugFromName } from './catalog-slug.js';
 import { gql, hasCredentials } from './predgg.js';
 import { catalogBaseStat, catalogItemStat } from '../catalog-stats.js';
 
@@ -87,6 +88,9 @@ const ITEM_STAT: Record<string, string> = {
   MOVEMENT_SPEED: 'movement_speed', LIFESTEAL: 'lifesteal', MAGICAL_LIFESTEAL: 'magical_lifesteal',
   HEAL_AND_SHIELD_POWER: 'heal_shield_increase', CRITICAL_CHANCE: 'critical_chance',
   OMNIVAMP: 'omnivamp', TENACITY: 'tenacity',
+  // 1.18.2: equal physical AND magical penetration (like omnivamp for lifesteal).
+  // Kept under its own key so pages can show it; src/data.ts adds it to both.
+  HYBRID_PENETRATION: 'hybrid_penetration',
 };
 
 // MAGE -> Mage, ANTI_HEAL -> AntiHeal (omeda's enum spelling).
@@ -188,6 +192,11 @@ async function main() {
     });
 
   const itemId = idAssigner(loadPrev('items.json'));
+  // pred.gg ships some new items with slug: null (1.18.2's Bandit's Toll, Heretic's
+  // Blade, Elysia, Infused Bracers, Stigmata, Shadebinder: full data, no slug) and
+  // the filter below silently dropped them. Derive the slug pred.gg uses for every
+  // other item: lowercase display name, apostrophes dropped, other runs -> '-'.
+  for (const i of pgItems) if (!i.slug && i.data?.displayName) i.slug = itemSlugFromName(i.data.displayName);
   const items = pgItems
     // No current data = removed from the game; hidden ones (evolved crests,
     // upgraded legendaries) are real in-match items, so they stay.

@@ -1,0 +1,1496 @@
+{
+  "patch": "1.19",
+  "name": "Crown of Winter",
+  "date": "2026-12-15",
+  "source": "https://www.predecessorgame.com/en-US/news/patch-notes/PatchNotes_1.19",
+  "note": "Hand-captured on 2026-12-13, two days before release, by parsing the notes' raw HTML with image positions kept: hero sections by banner (Boris's banner filename is garbled and sits between Bayle and Countess), item sections by banner filename (four reuse the 1.18.2 new-item art), Eternal sections by their named Eternal banners. 'From' values are graded by patchcheck against the 1.18.2 catalog pulled the same day. Crucible (3v3) and ARAM changes are filed under systems and are not ranked changes. Faith, Voidbinder and Helix Treads are absent from data/catalog until pred.gg publishes 1.19.",
+  "global": [
+    "A game-wide balance pass: nearly every hero loses roughly 5-30 base health and 5-15% health growth, so builds that skip defense end up squishier and comebacks get easier.",
+    "Short-cast abilities on most heroes can now be CC buffered (they finish while you are stunned), and crowd control lasts about 5-20% longer to compensate. Khaimera, Boris, Bayle and Kallari get crowd-control immunity while casting their ultimates.",
+    "The economy tightens: passive gold 2.6 -> 2.1, the top five kill bounties drop by 50, death timers drop by 2s up to level 17, comeback XP is now per matchup, and base critical strike damage falls from 165% to 150%.",
+    "Towers hit softer and their damage ramps slower, so diving is easier; minions get more late-game health and deal less damage to heroes.",
+    "Krix and Vermis are reworked: Krix's Major now trades basic attacks for health, true damage and healing, Vermis's Major is flat on-hit damage, and Bulk, Thick Hide and Brace replace Regenerative Tissue, Predator and Serration.",
+    "New healer Faith joins, plus two new items (Voidbinder for mages, Helix Treads for assassins) and soft reworks of Spectra, Stormbreaker and Entropy; most mage items gain 5 ability haste.",
+    "Blink is now server-confirmed: a short delay on higher ping in exchange for far less rubberbanding."
+  ],
+  "tldr": [
+    {
+      "lead": "Everyone is squishier",
+      "text": "Nearly every hero loses base health or health growth, crit damage drops from 165% to 150%, and towers are easier to dive. The notes want leads to be earned and comebacks possible."
+    },
+    {
+      "lead": "Fewer interrupted casts, stronger crowd control",
+      "text": "Most short-cast abilities now finish through stuns, and stun, root and slow durations rise about 5-20% across the cast to keep crowd control meaningful."
+    },
+    {
+      "lead": "Gold comes slower, deaths cost less",
+      "text": "Passive gold drops 20%, kill bounties and support crest gold shrink, death timers are 2s shorter and comeback XP now follows your lane matchup."
+    },
+    {
+      "lead": "Krix and Vermis rebuilt",
+      "text": "Krix stops being a flat health stack and becomes an aggressive basic-attack Eternal; Vermis deals flat on-hit damage instead of max health damage. Three new minors replace three old ones."
+    },
+    {
+      "lead": "Faith, Voidbinder and Helix Treads",
+      "text": "A new healer with roots, a knockback ultimate and big area heals, a burn item for low-cooldown mages, and a cooldown-refund item for dashing assassins."
+    },
+    {
+      "lead": "Lane and jungle pacing",
+      "text": "Lane minions get tougher late and hit heroes softer, and every jungle camp gains health and armor, so clears take a little longer."
+    }
+  ],
+  "systems": [
+    {
+      "name": "CC buffering",
+      "summary": "A wide range of short-cast abilities can no longer be interrupted by crowd control (the hero is still crowd-controlled while the animation plays). Wind-up dashes such as Crunch's Forward Crunch can dash through crowd control; channels such as Gideon's Black Hole can still be interrupted. Each hero's notes list which abilities."
+    },
+    {
+      "name": "Economy and death timers",
+      "summary": "Passive gold 2.6 -> 2.1. Top five kill bounties 650-1000 -> 600-950. Support crest gold lower at every tier. Respawn times 2s shorter from level 1 to 17. Comeback XP is now calculated per lane matchup instead of the team average. Base critical strike damage 165% -> 150%."
+    },
+    {
+      "name": "Minions, jungle and towers",
+      "summary": "Lane minions gain health per level and deal 5% less damage to heroes. Every jungle camp gains health per level and armor. Towers and inhibitors deal about 5% less damage, ramp +40% per shot instead of +45%, and have more health."
+    },
+    {
+      "name": "Blink and the mini-map",
+      "summary": "Blink waits for server confirmation (a small delay on higher ping, far less rubberbanding). The mini-map now marks where each hero died."
+    },
+    {
+      "name": "Crucible (3v3) and ARAM, not ranked",
+      "summary": "Crucible returns for two weeks with the ARAM balance modifiers re-added, longer surrender times and reworked kill gold. ARAM trims outliers: Crunch, Grux, Riktor, Scarlett and Yin take more damage, and Gadget, Legion, Renna, The Fey and Valmont deal less."
+    },
+    {
+      "name": "Winterfest and quests",
+      "summary": "A festive map, a free Winterfest pass, and the quest system for everyone; Amber per match drops 22% to balance quest rewards. Cosmetic and progression only."
+    }
+  ],
+  "eternals": {
+    "summary": "Krix and Vermis are rebuilt around basic attacks, with three new minors (Bulk, Thick Hide, Brace) replacing Regenerative Tissue, Predator and Serration. Weald gains a per-target cooldown, Knell is trimmed again, and Xyris's Bone Collector arrives sooner but gives less crit.",
+    "changes": [
+      {
+        "name": "Krix",
+        "dir": "rework",
+        "change": "Major reworked: basic attacks on an enemy hero grant 5 max health, deal bonus true damage equal to 2% of your max health (minimum 10-60) and heal for the damage dealt; 40% effective for ranged heroes; 8-4s cooldown per hero. Bulk (new) replaces Regenerative Tissue: 3% (+0.2% per level) max health and bonus size. Thick Hide (new) replaces Predator: take 5 (+1 per level) less damage from hero basic attacks and abilities.",
+        "meaning": "Health stacking becomes a minor (Bulk) instead of the Major. The notes want short, aggressive trades early and sustain in long fights, and health-scaling items balanced without Krix."
+      },
+      {
+        "name": "Vermis",
+        "dir": "rework",
+        "change": "Major reworked: landing 3 basic attacks on a hero within 2.5s deals 25 (+7 per level) physical damage on-hit, instead of 3% (+0.25% per level) max health. Brace (new) replaces Serration: after taking hero damage while out of combat, take 10% less damage and gain 100 tenacity for 2.5s.",
+        "meaning": "No more max health damage, so it stops being an anti-tank pick; Brace trades Serration's damage for an opener against burst."
+      },
+      {
+        "name": "Weald",
+        "dir": "nerf",
+        "change": "Major: a per-target cooldown is added.",
+        "meaning": "Its execute missiles can no longer chain on one target as often."
+      },
+      {
+        "name": "Knell",
+        "dir": "nerf",
+        "change": "Major: armor steal 75% -> 70%, shred duration 5s -> 4s. Patina shield 30 (+12 per level) -> 30 (+10 per level); bugfix removes an extra 10 shield at level 1.",
+        "meaning": "A third straight trim, now to the Major itself."
+      },
+      {
+        "name": "Xyris",
+        "dir": "mixed",
+        "change": "Bone Collector: crit chance 20% -> 10%, kills required 150 -> 100.",
+        "meaning": "It comes online sooner but is worth half as much crit."
+      }
+    ]
+  },
+  "items": [
+    "Voidbinder: New 3000g mage item: 70 magical power, 400 mana, 15 ability haste. Hero ability and passive damage burns for 30 (+6% magical power) over 3s, 65% more to monsters, and the burn deals 0-100% more to heroes based on their missing health. Built from Dusk Stave, Stigmata and Pendant; the notes name Morigesh, Renna, Gadget and The Fey.",
+    "Helix Treads: New 2900g assassin item: 45 physical power, 10 physical penetration, 15 ability haste. Dashing, leaping or teleporting with a basic ability refunds 60% of its cooldown and grants 8 physical penetration for 5s (15s cooldown). The notes name Kallari, Feng Mao, Bayle and Zarus.",
+    "Alchemical Rod: Mana per Kill decreased from 5 to 4; Font Bonus Mana Conversion decreased from 3.5% to 3%.",
+    "Polar Treads: Cost decreased from 600g to 550g.",
+    "Rune Bow: Cost decreased from 1250g to 1100g; Magical Power decreased from 35 to 25; Attack Speed increased from 15% to 20%.",
+    "Soul Chalice: Potent Font Mana per Kill decreased from 5 to 4.",
+    "Bandit's Toll: Lifesteal decreased from 8% to 7%; Extortion’s Physical Power Scaling per Basic Ability on Cooldown decreased from 5% to 4%.",
+    "Cursed Ring: Cost decreased from 3100g to 2900g; Recipe changed to Ironwood Warbow + Rune Bow.",
+    "Demolisher: Physical Power increased from 45 to 50.",
+    "Dust Devil: Menace Movement Speed increased from 10% to 12%.",
+    "Kingsbane: Hybrid Penetration increased from 10 to 12; Ability Haste increased from 15 to 20; Ramping On-Hit Damage increased from 3 to 4 per Stack; [Bugfix] On-hit damage and ramp now also trigger from Item and Blessing damage that can trigger on-hit (e.g. Stormbreaker’s Electricity, Weald, etc). Its ramp still only builds on Hero hits.",
+    "Resolution: Potent Font Mana per Kill decreased from 5 to 4.",
+    "Spectra: Cost increased from 2800g to 3000g; Attack Speed decreased from 50% to 40%; 30 Physical Power added; 4% Movement Speed added; 10 Ability Haste removed; Recipe changed from Composite Bow + Redwood Shortbow to Ironwood Warbow + Composite Bow + Shortsword; Radiant Strikes: Removed (Was: On-Hit Damage and Prisma Cooldown reduction.); [Soft Rework] Passive - Prisma: Every 3rd Basic Attack On-Hit within 3s now deals 60 (+4 per Level) Magical Damage, increasing from 1x to 2x based on the Target’s Missing Health; Restrictions: The number of attacks required to trigger Prisma now adjusts with On-Hit Modifiers.",
+    "Storm Breaker: Cost decreased from 3000g to 2900g; 40 Magical Power added; Recipe changed from Rapid Rapier + Ironwood Warbow to Rapid Rapier + Rune Bow + Sabre; Electric Momentum now bounces to the nearest target within 500u up to 7 times, rather than instantly zapping all targets within 500u at once.",
+    "Tainted Rounds: Cost decreased from 3000g to 2900g.",
+    "Envy: Physical Power increased from 45 to 50.",
+    "The Perforator: Physical Power increased from 45 to 50.",
+    "Aegis Of Agawar: Bludgeon Bonus Health to Physical Power Scaling decreased from 2.5% to 2%.",
+    "Basilisk: Physical Power increased from 40 to 45.",
+    "Berserker's Axe: Blitz Bonus Physical Power Scaling decreased from 40% to 35%.",
+    "Draconum: Physical Power increased from 45 to 50.",
+    "Gaia Greaves: Cost decreased from 2800g to 2600g; Health decreased from 300 to 250; Ability Haste increased from 10 to 15; Tremor Damage Bonus Health Scaling decreased from 5% to 4%.",
+    "Heretic's Blade: Ability Haste increased from 15 to 20; Villainous Strikes On-Hit Damage increased from 15 to 20; Cold Steel Slow increased from 20% to 25%; Cold Steel Duration increased from 6s to 7s.",
+    "Mutilator: Physical Power increased from 45 to 50.",
+    "Overlord: Physical Power increased from 30 to 35.",
+    "Rapture: Attack Speed increased from 30 to 35.",
+    "Solstice: Mornfall Damage decreased from 0-50% Total Physical Power to 0-35% Total Physical Power.",
+    "Tainted Blade: Physical Power increased from 40 to 45.",
+    "Volcanica: Physical Power increased from 30 to 40.",
+    "Astral Catalyst: Ability Haste increased from 20 to 25.",
+    "Azure Core: Ability Haste increased from 10 to 15.",
+    "Caustica: Magical Power increased from 75 to 80.",
+    "Entropy: Ability Haste decreased from 15 to 10; 400 Mana removed; 8 Magical Penetration added; Recipe changed from Dusk Stave + Chronomatic Wand to Diffusal Cane + Chronomatic Wand.",
+    "Gaussian Greaves: Ability Haste increased from 10 to 15; Magical Power decreased from 55 to 50; Physical Armor increased from 35 to 40; System Shock Slow Duration increased from 1.25s to 1.75s; System Shock Slow increased from 40% to 50%; System Shock Damage increased from 100 to 120; System Shock Magical Power Scaling increased from 50% to 70%.",
+    "Golem's Gift: Ability Haste increased from 15 to 20.",
+    "Lifebinder: Ability Haste increased from 15 to 20.",
+    "Magnify: Ability Haste increased from 15 to 20.",
+    "Megacosm: Ability Haste increased from 10 to 15.",
+    "Noxia: Ability Haste increased from 20 to 25.",
+    "Oathkeeper: Ability Haste increased from 15 to 20.",
+    "Orion: Ability Haste increased from 15 to 20.",
+    "Prophecy: Ability Haste increased from 15 to 20.",
+    "Shadebinder: Attack Speed increased from 25% to 30%; [Bugfix] Now procs on the next on-hit once the empowered glow appears (low on-hit Heroes such as Lt. Belica could glow for several hits before procing); [Bugfix] Stacks no longer round down for Heroes with reduced on-hit effectiveness (e.g. Lt. Belica now procs on her 7th shot; 100% On-Hit Heroes still proc on the 3rd).",
+    "Soulbinder: Ability Haste increased from 20 to 25.",
+    "Spectral Schematics: Ability Haste increased from 20 to 25.",
+    "Spellbreaker: Ability Haste increased from 10 to 15.",
+    "Spirit Of Amir: Ability Haste increased from 10 to 15.",
+    "Tainted Scepter: Ability Haste increased from 10 to 15.",
+    "Elysia: Cost decreased from 2350g to 2300g; Verdant Bloom Cooldown Progression increased from 40% to 50%.",
+    "Galaxy Greaves: Cost decreased from 2500g to 2350g; Base Mana Regen decreased from 100% to 75%; Ability Haste increased from 10 to 15.",
+    "Luxforge Lantern: Cost decreased from 2400g to 2300g.",
+    "Catalytic Drive: Magical Armor increased from 40 to 45.",
+    "Cursed Scroll: Curse of Pain Max Health Scaling decreased from 3.5% to 2%.",
+    "Cybernetic Drive: Magical Armor increased from 45 to 50.",
+    "Elafrost: Frostblade Base Damage decreased from 70 to 50.",
+    "Fist Of Razuul: Razuul’s Might Empowered Attack Damage against Heroes and Monsters decreased from 2x to 1.5x.",
+    "Forticus: Health decreased from 325 to 275; Tenacity decreased from 25 to 20.",
+    "Inquisition: Magical Armor increased from 40 to 45; Wave Base Damage decreased from 65 to 45.",
+    "Tainted Bastion: Magical Armor increased from 45 to 50."
+  ],
+  "itemChanges": [
+    {
+      "slug": "voidbinder",
+      "name": "Voidbinder",
+      "dir": "new",
+      "change": "New 3000g mage item: 70 magical power, 400 mana, 15 ability haste. Hero ability and passive damage burns for 30 (+6% magical power) over 3s, 65% more to monsters, and the burn deals 0-100% more to heroes based on their missing health. Built from Dusk Stave, Stigmata and Pendant; the notes name Morigesh, Renna, Gadget and The Fey."
+    },
+    {
+      "slug": "helix-treads",
+      "name": "Helix Treads",
+      "dir": "new",
+      "change": "New 2900g assassin item: 45 physical power, 10 physical penetration, 15 ability haste. Dashing, leaping or teleporting with a basic ability refunds 60% of its cooldown and grants 8 physical penetration for 5s (15s cooldown). The notes name Kallari, Feng Mao, Bayle and Zarus."
+    },
+    {
+      "slug": "alchemical-rod",
+      "name": "Alchemical Rod",
+      "dir": "nerf",
+      "change": "Mana per Kill decreased from 5 to 4; Font Bonus Mana Conversion decreased from 3.5% to 3%."
+    },
+    {
+      "slug": "polar-treads",
+      "name": "Polar Treads",
+      "dir": "buff",
+      "change": "Cost decreased from 600g to 550g."
+    },
+    {
+      "slug": "rune-bow",
+      "name": "Rune Bow",
+      "dir": "mixed",
+      "change": "Cost decreased from 1250g to 1100g; Magical Power decreased from 35 to 25; Attack Speed increased from 15% to 20%."
+    },
+    {
+      "slug": "soul-chalice",
+      "name": "Soul Chalice",
+      "dir": "nerf",
+      "change": "Potent Font Mana per Kill decreased from 5 to 4."
+    },
+    {
+      "slug": "bandits-toll",
+      "name": "Bandit's Toll",
+      "dir": "nerf",
+      "change": "Lifesteal decreased from 8% to 7%; Extortion’s Physical Power Scaling per Basic Ability on Cooldown decreased from 5% to 4%."
+    },
+    {
+      "slug": "cursed-ring",
+      "name": "Cursed Ring",
+      "dir": "buff",
+      "change": "Cost decreased from 3100g to 2900g; Recipe changed to Ironwood Warbow + Rune Bow."
+    },
+    {
+      "slug": "demolisher",
+      "name": "Demolisher",
+      "dir": "buff",
+      "change": "Physical Power increased from 45 to 50."
+    },
+    {
+      "slug": "dust-devil",
+      "name": "Dust Devil",
+      "dir": "buff",
+      "change": "Menace Movement Speed increased from 10% to 12%."
+    },
+    {
+      "slug": "kingsbane",
+      "name": "Kingsbane",
+      "dir": "buff",
+      "change": "Hybrid Penetration increased from 10 to 12; Ability Haste increased from 15 to 20; Ramping On-Hit Damage increased from 3 to 4 per Stack; [Bugfix] On-hit damage and ramp now also trigger from Item and Blessing damage that can trigger on-hit (e.g. Stormbreaker’s Electricity, Weald, etc). Its ramp still only builds on Hero hits."
+    },
+    {
+      "slug": "resolution",
+      "name": "Resolution",
+      "dir": "nerf",
+      "change": "Potent Font Mana per Kill decreased from 5 to 4."
+    },
+    {
+      "slug": "spectra",
+      "name": "Spectra",
+      "dir": "rework",
+      "change": "Cost increased from 2800g to 3000g; Attack Speed decreased from 50% to 40%; 30 Physical Power added; 4% Movement Speed added; 10 Ability Haste removed; Recipe changed from Composite Bow + Redwood Shortbow to Ironwood Warbow + Composite Bow + Shortsword; Radiant Strikes: Removed (Was: On-Hit Damage and Prisma Cooldown reduction.); [Soft Rework] Passive - Prisma: Every 3rd Basic Attack On-Hit within 3s now deals 60 (+4 per Level) Magical Damage, increasing from 1x to 2x based on the Target’s Missing Health; Restrictions: The number of attacks required to trigger Prisma now adjusts with On-Hit Modifiers."
+    },
+    {
+      "slug": "storm-breaker",
+      "name": "Storm Breaker",
+      "dir": "rework",
+      "change": "Cost decreased from 3000g to 2900g; 40 Magical Power added; Recipe changed from Rapid Rapier + Ironwood Warbow to Rapid Rapier + Rune Bow + Sabre; Electric Momentum now bounces to the nearest target within 500u up to 7 times, rather than instantly zapping all targets within 500u at once."
+    },
+    {
+      "slug": "tainted-rounds",
+      "name": "Tainted Rounds",
+      "dir": "buff",
+      "change": "Cost decreased from 3000g to 2900g."
+    },
+    {
+      "slug": "envy",
+      "name": "Envy",
+      "dir": "buff",
+      "change": "Physical Power increased from 45 to 50."
+    },
+    {
+      "slug": "the-perforator",
+      "name": "The Perforator",
+      "dir": "buff",
+      "change": "Physical Power increased from 45 to 50."
+    },
+    {
+      "slug": "aegis-of-agawar",
+      "name": "Aegis Of Agawar",
+      "dir": "nerf",
+      "change": "Bludgeon Bonus Health to Physical Power Scaling decreased from 2.5% to 2%."
+    },
+    {
+      "slug": "basilisk",
+      "name": "Basilisk",
+      "dir": "buff",
+      "change": "Physical Power increased from 40 to 45."
+    },
+    {
+      "slug": "berserkers-axe",
+      "name": "Berserker's Axe",
+      "dir": "nerf",
+      "change": "Blitz Bonus Physical Power Scaling decreased from 40% to 35%."
+    },
+    {
+      "slug": "draconum",
+      "name": "Draconum",
+      "dir": "buff",
+      "change": "Physical Power increased from 45 to 50."
+    },
+    {
+      "slug": "gaia-greaves",
+      "name": "Gaia Greaves",
+      "dir": "mixed",
+      "change": "Cost decreased from 2800g to 2600g; Health decreased from 300 to 250; Ability Haste increased from 10 to 15; Tremor Damage Bonus Health Scaling decreased from 5% to 4%."
+    },
+    {
+      "slug": "heretics-blade",
+      "name": "Heretic's Blade",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20; Villainous Strikes On-Hit Damage increased from 15 to 20; Cold Steel Slow increased from 20% to 25%; Cold Steel Duration increased from 6s to 7s."
+    },
+    {
+      "slug": "mutilator",
+      "name": "Mutilator",
+      "dir": "buff",
+      "change": "Physical Power increased from 45 to 50."
+    },
+    {
+      "slug": "overlord",
+      "name": "Overlord",
+      "dir": "buff",
+      "change": "Physical Power increased from 30 to 35."
+    },
+    {
+      "slug": "rapture",
+      "name": "Rapture",
+      "dir": "buff",
+      "change": "Attack Speed increased from 30 to 35."
+    },
+    {
+      "slug": "solstice",
+      "name": "Solstice",
+      "dir": "nerf",
+      "change": "Mornfall Damage decreased from 0-50% Total Physical Power to 0-35% Total Physical Power."
+    },
+    {
+      "slug": "tainted-blade",
+      "name": "Tainted Blade",
+      "dir": "buff",
+      "change": "Physical Power increased from 40 to 45."
+    },
+    {
+      "slug": "volcanica",
+      "name": "Volcanica",
+      "dir": "buff",
+      "change": "Physical Power increased from 30 to 40."
+    },
+    {
+      "slug": "astral-catalyst",
+      "name": "Astral Catalyst",
+      "dir": "buff",
+      "change": "Ability Haste increased from 20 to 25."
+    },
+    {
+      "slug": "azure-core",
+      "name": "Azure Core",
+      "dir": "buff",
+      "change": "Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "caustica",
+      "name": "Caustica",
+      "dir": "buff",
+      "change": "Magical Power increased from 75 to 80."
+    },
+    {
+      "slug": "entropy",
+      "name": "Entropy",
+      "dir": "rework",
+      "change": "Ability Haste decreased from 15 to 10; 400 Mana removed; 8 Magical Penetration added; Recipe changed from Dusk Stave + Chronomatic Wand to Diffusal Cane + Chronomatic Wand."
+    },
+    {
+      "slug": "gaussian-greaves",
+      "name": "Gaussian Greaves",
+      "dir": "mixed",
+      "change": "Ability Haste increased from 10 to 15; Magical Power decreased from 55 to 50; Physical Armor increased from 35 to 40; System Shock Slow Duration increased from 1.25s to 1.75s; System Shock Slow increased from 40% to 50%; System Shock Damage increased from 100 to 120; System Shock Magical Power Scaling increased from 50% to 70%."
+    },
+    {
+      "slug": "golems-gift",
+      "name": "Golem's Gift",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "lifebinder",
+      "name": "Lifebinder",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "magnify",
+      "name": "Magnify",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "megacosm",
+      "name": "Megacosm",
+      "dir": "buff",
+      "change": "Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "noxia",
+      "name": "Noxia",
+      "dir": "buff",
+      "change": "Ability Haste increased from 20 to 25."
+    },
+    {
+      "slug": "oathkeeper",
+      "name": "Oathkeeper",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "orion",
+      "name": "Orion",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "prophecy",
+      "name": "Prophecy",
+      "dir": "buff",
+      "change": "Ability Haste increased from 15 to 20."
+    },
+    {
+      "slug": "shadebinder",
+      "name": "Shadebinder",
+      "dir": "buff",
+      "change": "Attack Speed increased from 25% to 30%; [Bugfix] Now procs on the next on-hit once the empowered glow appears (low on-hit Heroes such as Lt. Belica could glow for several hits before procing); [Bugfix] Stacks no longer round down for Heroes with reduced on-hit effectiveness (e.g. Lt. Belica now procs on her 7th shot; 100% On-Hit Heroes still proc on the 3rd)."
+    },
+    {
+      "slug": "soulbinder",
+      "name": "Soulbinder",
+      "dir": "buff",
+      "change": "Ability Haste increased from 20 to 25."
+    },
+    {
+      "slug": "spectral-schematics",
+      "name": "Spectral Schematics",
+      "dir": "buff",
+      "change": "Ability Haste increased from 20 to 25."
+    },
+    {
+      "slug": "spellbreaker",
+      "name": "Spellbreaker",
+      "dir": "buff",
+      "change": "Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "spirit-of-amir",
+      "name": "Spirit Of Amir",
+      "dir": "buff",
+      "change": "Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "tainted-scepter",
+      "name": "Tainted Scepter",
+      "dir": "buff",
+      "change": "Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "elysia",
+      "name": "Elysia",
+      "dir": "buff",
+      "change": "Cost decreased from 2350g to 2300g; Verdant Bloom Cooldown Progression increased from 40% to 50%."
+    },
+    {
+      "slug": "galaxy-greaves",
+      "name": "Galaxy Greaves",
+      "dir": "mixed",
+      "change": "Cost decreased from 2500g to 2350g; Base Mana Regen decreased from 100% to 75%; Ability Haste increased from 10 to 15."
+    },
+    {
+      "slug": "luxforge-lantern",
+      "name": "Luxforge Lantern",
+      "dir": "buff",
+      "change": "Cost decreased from 2400g to 2300g."
+    },
+    {
+      "slug": "catalytic-drive",
+      "name": "Catalytic Drive",
+      "dir": "buff",
+      "change": "Magical Armor increased from 40 to 45."
+    },
+    {
+      "slug": "cursed-scroll",
+      "name": "Cursed Scroll",
+      "dir": "nerf",
+      "change": "Curse of Pain Max Health Scaling decreased from 3.5% to 2%."
+    },
+    {
+      "slug": "cybernetic-drive",
+      "name": "Cybernetic Drive",
+      "dir": "buff",
+      "change": "Magical Armor increased from 45 to 50."
+    },
+    {
+      "slug": "elafrost",
+      "name": "Elafrost",
+      "dir": "nerf",
+      "change": "Frostblade Base Damage decreased from 70 to 50."
+    },
+    {
+      "slug": "fist-of-razuul",
+      "name": "Fist Of Razuul",
+      "dir": "nerf",
+      "change": "Razuul’s Might Empowered Attack Damage against Heroes and Monsters decreased from 2x to 1.5x."
+    },
+    {
+      "slug": "forticus",
+      "name": "Forticus",
+      "dir": "nerf",
+      "change": "Health decreased from 325 to 275; Tenacity decreased from 25 to 20."
+    },
+    {
+      "slug": "inquisition",
+      "name": "Inquisition",
+      "dir": "mixed",
+      "change": "Magical Armor increased from 40 to 45; Wave Base Damage decreased from 65 to 45."
+    },
+    {
+      "slug": "tainted-bastion",
+      "name": "Tainted Bastion",
+      "dir": "buff",
+      "change": "Magical Armor increased from 45 to 50."
+    }
+  ],
+  "aram": null,
+  "ranked": null,
+  "heroes": [
+    {
+      "slug": "faith",
+      "trend": "new",
+      "changes": [
+        "NEW HERO, ranged magical healer. 655 health (+123), 400 mana (+40), 1.75 mana regen (+0.1), 52 physical power (+4.2), 130 attack speed (+1.4), 24 physical armor (+5.15), 29 magical armor (+1.15), 670 movement speed, BAT 1.45.",
+        "Providence (passive): double jump that twirls her 800u upward (22/17/12/7s by level). Damaging enemy heroes can drop Heavenly Shards (12% from basic attacks, 30% from abilities); picking one up grants 30% decaying movement speed and 4% max mana regen for 2s.",
+        "Illumere (basic): ranged, 1500u, 52 (+55% bonus physical power).",
+        "Binding Verse (primary): an 1800u piercing sigil for 80-220 (+60% magical power) that roots for 1.45-1.65s. 13-11s cooldown.",
+        "Kindred Light (secondary): channels a heal into an ally within 1050u for 42-140 (+35% magical power) over 1.4s, then 35-135 (+35% magical power) more and 40% decaying movement speed for both. 12-8s cooldown.",
+        "Sacred Tome (alternate): a wall-bouncing tome for 55-155 (+35% magical power) in 200u, slowing 35-45% and cutting damage dealt by 6-10%, then expanding to 350u for more damage. 12-8s cooldown.",
+        "Benediction (ultimate): a 650u shockwave for 100/200/300 (+50% magical power) that knocks back and stuns 0.6s and heals allies 125/250/375 (+65% magical power), then a 5.5s aura healing 440/704/968 (+110% magical power) within 1200u. 135/125/115s cooldown.",
+        "Augments: Libellus (abilities charge small tomes that fly at basic attack targets and cut her basic cooldowns 1s on hero hits), Book Buddy (missed tomes linger and chase enemies), Soul Shards (+2% heal and shield power per 5 shards picked up)."
+      ]
+    },
+    {
+      "slug": "adele",
+      "trend": "mixed",
+      "changes": [
+        "Court of Roses [Augment]: [Bugfix] Fixed an issue where Court of Roses would not scale the Damage dealt correctly",
+        "Base stats: Health decreased from 680 to 675",
+        "Base stats: Health Growth decreased from 130 to 126",
+        "Royal Flourish [Primary]: Mesmerize Duration increased from 1s to 1.25s",
+        "Royal Flourish [Primary]: Slam Bonus Health Scaling decreased from 8% to 6%",
+        "Imperial Lash [Alternate]: Root Duration increased from 0.6s to 0.75s",
+        "Imperial Lash [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "akeron",
+      "trend": "buff",
+      "changes": [
+        "Hellfire [Primary]: Can now be CC buffered",
+        "Web Lash [Secondary]: Root Duration increased from 1s to 1.25s",
+        "Web Lash [Secondary]: Stun Duration increased from 1s to 1.25s",
+        "Web Lash [Secondary]: Can now be CC buffered",
+        "Crushing Maw [Alternate]: Can now be CC buffered",
+        "Consume [Ultimate]: Execute Threshold decreased from 12% to 10% of maximum Health"
+      ]
+    },
+    {
+      "slug": "argus",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 650 to 640",
+        "Base stats: Health Growth decreased from 127 to 108",
+        "Dread Nova [Primary]: Stun Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Dread Nova [Primary]: Speed decreased from 2800 to 2400",
+        "Dread Nova [Primary]: Explosion Impact increased from 235 to 260",
+        "Dread Nova [Primary]: Projectile Width increased from 35 to 50",
+        "Dread Nova [Primary]: Projectile Gravity decreased from 1 to 0.95",
+        "Dread Nova [Primary]: Projectile Pitch Offset increased from 7 to 8",
+        "Dread Nova [Primary]: Can now be CC buffered",
+        "Ether Crystal [Secondary]: Slow Duration increased from 0.5s to 1s",
+        "Synaptic Obliterator [Ultimate]: Slow Duration increased from 0.5s to 1s",
+        "Synaptic Obliterator [Ultimate]: Projectile Width increased from 55 to 75",
+        "Synaptic Obliterator [Ultimate]: Projectile Speed decreased from 13500 to 12000"
+      ]
+    },
+    {
+      "slug": "aurora",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 680 to 640",
+        "Base stats: Health Growth decreased from 136 to 120",
+        "Base stats: Physical Power Growth increased from 4.3 to 4.8",
+        "Base stats: Physical Armor decreased from 36 to 34",
+        "Base stats: Health Regeneration decreased from 2.3 to 1.9",
+        "Base stats: Mana decreased from 520 to 460",
+        "Base stats: Mana Growth increased from 34 to 42",
+        "Frozen Simulacrum [Passive]: [Bugfix] Fixed an issue where Aurora’s Frost Storm would deal an additional Tick of Damage",
+        "Glacial Charge [Primary]: Can now be CC buffered",
+        "Hoarfrost [Secondary]: Root Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Boreal Sweep [Alternate]: Slow Duration increased from 0.9s to 1.25s",
+        "Boreal Sweep [Alternate]: Mana Cost decreased from 60/65/70/75/80 to 50/55/60/65/70",
+        "Boreal Sweep [Alternate]: Can now be CC buffered",
+        "Cryoseism [Ultimate]: Stun Duration increased from 1s to 1.5s"
+      ]
+    },
+    {
+      "slug": "bayle",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 680 to 675",
+        "Base stats: Health Growth decreased from 130 to 127",
+        "Cursed Edge [Primary]: Stun Duration increased from 0.65s to 1s",
+        "Dire Howl [Secondary]: Slow increased from 30% to 40%",
+        "Dire Howl [Secondary]: Slow Duration increased from 1.25s to 1.5s",
+        "Kingslayer [Ultimate]: Now CC Immune while casting"
+      ]
+    },
+    {
+      "slug": "boris",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 650 to 645",
+        "Base stats: Health Growth decreased from 135 to 127",
+        "Detection Protocol [Primary]: Slow increased from 35% to 40%",
+        "Detection Protocol [Primary]: Slow Duration increased from 1.25s to 1.5s",
+        "Detection Protocol [Primary]: Can now be CC buffered",
+        "Primeval Roar [Secondary]: Minimum Fear Duration increased from 0.5s to 0.75s",
+        "Primeval Roar [Secondary]: Maximum Fear Duration increased from 1.1s to 1.5s",
+        "Ursine Burst [Ultimate]: Now CC Immune while casting"
+      ]
+    },
+    {
+      "slug": "countess",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 685 to 675",
+        "Base stats: Health Growth decreased from 132 to 121",
+        "Shadow Slip [Primary]: Damage increased from 40/60/80/100/120 to 45/70/95/120/145",
+        "Shadow Slip [Primary]: Magical Power Scaling increased from 35% to 40%",
+        "Shadow Slip [Primary]: Slow increased from 25% to 35%",
+        "Shadow Slip [Primary]: Slow Duration increased from 1.25s to 1.5s",
+        "Shadow Slip [Primary]: Damage Radius increased from 315 to 350",
+        "Eventide [Secondary]: Damage increased from 105/145/185/225/265 to 120/165/210/255/300",
+        "Eventide [Secondary]: Magical Power Scaling increased from 80% to 90%",
+        "Eventide [Secondary]: Projectile Speed decreased from 2750 to 2500",
+        "Eventide [Secondary]: Projectile Width increased from 120 to 125",
+        "Eventide [Secondary]: Can now be CC buffered",
+        "Blade Siphon [Alternate]: Damage increased from 80/110/140/170/200 to 90/125/160/195/230",
+        "Blade Siphon [Alternate]: Magical Power Scaling increased from 60% to 70%"
+      ]
+    },
+    {
+      "slug": "crunch",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 700 to 695",
+        "Base stats: Health Growth decreased from 141 to 138",
+        "Left Crunch [Primary]: Can now be CC buffered",
+        "Right Crunch [Secondary]: Stun Duration increased from 0.75s to 1s",
+        "Right Crunch [Secondary]: Can now be CC buffered",
+        "Forward Crunch [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "dekker",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 685 to 665",
+        "Base stats: Health Growth decreased from 137 to 123",
+        "Photon Disruptor [Primary]: Slow increased from 30/32.5/35/37.5/40% to 35/37.5/40/42.5/45%",
+        "Photon Disruptor [Primary]: Width increased from 260 to 300",
+        "Photon Disruptor [Primary]: Max Range Travel Time increased from 1.1s to 1.25s",
+        "Containment Fence [Secondary]: Can now be CC buffered",
+        "Stasis Bomb [Alternate]: Minimum Stun Duration increased from 0.9s to 1s",
+        "Stasis Bomb [Alternate]: Projectile Speed decreased from 3300 to 2550",
+        "Stasis Bomb [Alternate]: Explosion Radius increased from 200 to 325",
+        "Stasis Bomb [Alternate]: Bounciness decreased from 0.75 to 0.65",
+        "Stasis Bomb [Alternate]: Projectile Radius increased from 48 to 70",
+        "Stasis Bomb [Alternate]: Gravity decreased from 1.1 to 0.93",
+        "Stasis Bomb [Alternate]: Projectile Pitch increased from 6 to 7",
+        "Stasis Bomb [Alternate]: [QoL] Projectile VFX improved",
+        "Ion Strike [Ultimate]: Stun Duration increased from 1.5s to 1.6s"
+      ]
+    },
+    {
+      "slug": "drongo",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 680 to 660",
+        "Base stats: Health Growth decreased from 134 to 115",
+        "Gag Grenade [Primary]: Silence Duration increased from 0.8/0.9/1/1.1/1.2s to 1.05/1.15/1.25/1.35/1.45s",
+        "Gag Grenade [Primary]: Projectile Speed decreased from 2500 to 2100",
+        "Gag Grenade [Primary]: Explosion Radius increased from 300 to 375",
+        "Gag Grenade [Primary]: Can now be CC buffered",
+        "Old Rusty [Alternate]: Slow increased from 30/32.5/35/37.5/40% to 35/37.5/40/42.5/45%",
+        "Old Rusty [Alternate]: Slow Duration increased from 1.25s to 1.5s",
+        "Old Rusty [Alternate]: Projectile Radius increased from 65 to 80",
+        "Old Rusty [Alternate]: Speed decreased from 20000 to 10000",
+        "Old Rusty [Alternate]: Can now be CC buffered",
+        "Shrapnel Cannon [Ultimate]: Range increased from 1380 to 1550",
+        "Shrapnel Cannon [Ultimate]: Now always launches Drongo backwards",
+        "Shrapnel Cannon [Ultimate]: [Bugfix] Fixed an issue where Drongo could be Stunned for a short moment at the start of the cast while in the air, cancelling the Ability and leaving him without Unstoppable"
+      ]
+    },
+    {
+      "slug": "eden",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 665 to 655",
+        "Base stats: Health Growth decreased from 128 to 121",
+        "Base stats: Physical Power increased from 49 to 51",
+        "Base stats: Physical Power Growth increased from 4 to 4.2",
+        "Tachyon Lance [Primary - Ranged]: Damage increased from 70/95/120/145/170 to 80/105/130/155/180",
+        "Tachyon Lance [Primary - Ranged]: Bonus Physical Power Scaling increased from 70/75/80/85/90% to 80/85/90/95/100%",
+        "Tachyon Lance [Primary - Ranged]: Can now be CC buffered",
+        "Axiom Strike [Primary - Melee]: Damage increased from 15/20/25/30/35 to 16/22/28/34/40",
+        "Axiom Strike [Primary - Melee]: Final Damage increased from 60/80/100/120/140 to 70/90/110/130/150",
+        "Axiom Strike [Primary - Melee]: Final Damage Bonus Physical Power Scaling increased from 45% to 50%",
+        "Axiom Strike [Primary - Melee]: Slow Duration increased from 0.75s to 1.25s",
+        "Sidewind [Alternate - Ranged]: Damage increased from 70/100/130/160/190 to 75/110/145/180/215",
+        "Sidewind [Alternate - Ranged]: Bonus Physical Power Scaling increased from 70% to 75%",
+        "Sidewind [Alternate - Ranged]: Explosion Radius increased from 275 to 340",
+        "Sidewind [Alternate - Ranged]: Projectile Speed decreased from 8000 to 5000",
+        "Talon Drive [Alternate - Melee]: Damage increased from 80/105/130/155/180 to 85/115/145/175/205",
+        "Talon Drive [Alternate - Melee]: Damage Bonus Physical Power Scaling increased from 90% to 100%",
+        "Talon Drive [Alternate - Melee]: Slow Duration increased from 0.5s to 1s",
+        "Talon Drive [Alternate - Melee]: Can now be CC buffered",
+        "Limit Break [Ultimate - Ranged]: Damage increased from 50/100/150/200 to 55/110/165/220",
+        "Limit Break [Ultimate - Ranged]: Bonus Physical Power Scaling increased from 65% to 70%",
+        "Limit Break [Ultimate - Ranged]: Slow Duration increased from 1.5s to 2s",
+        "Limit Break [Ultimate - Ranged]: Projectile Width increased from 100 to 125",
+        "Limit Break [Ultimate - Melee]: Damage increased from 30/42/54/66 to 30/45/60/75",
+        "Limit Break [Ultimate - Melee]: Damage Bonus Physical Power Scaling increased from 27% to 30%",
+        "Limit Break [Ultimate - Melee]: Final Damage increased from 100/195/290/385 to 110/215/320/425",
+        "Limit Break [Ultimate - Melee]: Final Damage Bonus Physical Power Scaling increased from 150% to 165%"
+      ]
+    },
+    {
+      "slug": "feng-mao",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 725 to 710",
+        "Base stats: Health Growth decreased from 132 to 116",
+        "Hamstring [Secondary]: Damage increased from 45/60/75/90/105 to 55/70/85/100/115",
+        "Hamstring [Secondary]: Bonus Physical Power Scaling increased from 40% to 45%",
+        "Hamstring [Secondary]: Slow increased from 30% to 40%",
+        "Hamstring [Secondary]: Slow Duration increased from 1s to 1.25s",
+        "Reaping Dash [Alternate]: Damage increased from 55/75/95/115/135 to 60/85/110/135/160",
+        "Reaping Dash [Alternate]: Bonus Physical Power Scaling increased from 40% to 45%",
+        "Earth Shatter [Ultimate]: Base Damage changed from 225/300/375 to 200/300/400",
+        "Earth Shatter [Ultimate]: Scaling decreased from 40% to 30%",
+        "Earth Shatter [Ultimate]: Execute Threshold decreased from 250/475/600 to 200/380/480",
+        "Earth Shatter [Ultimate]: Execute Threshold Bonus Physical Power Scaling decreased from 40% to 30%"
+      ]
+    },
+    {
+      "slug": "gadget",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 630 to 620",
+        "Base stats: Health Growth decreased from 124 to 105",
+        "Sticky Mine [Primary]: [Bugfix] Fixed an issue where Sticky Mine behaved inconsistently when attaching to Pets and Deployables, such as Wukong’s Clones, Aurora’s Statue and Iggy’s Flame Turret",
+        "Security Gate [Secondary]: Root Duration increased from 1s to 1.35s",
+        "Seek and Destroy [Alternate]: Slow increased from 20% to 30%",
+        "Seek and Destroy [Alternate]: Slow Duration increased from 0.6s to 1s",
+        "Tesla Dome [Ultimate]: [Bugfix] Fixed an issue where Tesla Dome would deal an extra Tick of Damage"
+      ]
+    },
+    {
+      "slug": "gideon",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health Growth decreased from 134 to 118",
+        "Cosmic Power [Passive]: Root Duration increased from 1s to 1.25s",
+        "Cosmic Rift [Primary]: Damage Radius increased from 320 to 350",
+        "Cosmic Rift [Primary]: Can now be CC buffered",
+        "Torn Space [Secondary]: Can now be CC buffered",
+        "Void Breach [Alternate]: Slow increased from 35% to 40%",
+        "Void Breach [Alternate]: Slow Duration increased from 1.25s to 1.5s",
+        "Void Breach [Alternate]: Speed decreased from 1400 to 1150",
+        "Void Breach [Alternate]: Projectile Width increased from 70 to 90",
+        "Void Breach [Alternate]: Explosion Radius increased from 220 to 280",
+        "Void Breach [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "greystone",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 680 to 675",
+        "Base stats: Health Growth decreased from 135 to 132",
+        "Sacred Oath [Secondary]: Slow increased from 22/26/30/34/38% to 25/30/35/40/45%",
+        "Sacred Oath [Secondary]: Slow Duration increased from 1.25s to 1.75s",
+        "Sacred Oath [Secondary]: Can now be CC buffered",
+        "Stone Forged Soul [Ultimate]: [Bugfix] Fixed an issue where Tainted Charm could reduce the Healing Greystone received during Stone Forged Soul, which should be immune to Anti-Heal"
+      ]
+    },
+    {
+      "slug": "grim-exe",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 690 to 675",
+        "Base stats: Health Growth decreased from 137 to 124",
+        "Displacement Blast [Primary]: Projectile Radius increased from 60 to 75",
+        "Displacement Blast [Primary]: Projectile Speed decreased from 6000 to 5000",
+        "Displacement Blast [Primary]: Empowered Projectile Speed decreased from 2500 to 2200",
+        "Displacement Blast [Primary]: Empowered Radius increased from 330 to 360"
+      ]
+    },
+    {
+      "slug": "grux",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 680 to 675",
+        "Base stats: Health Growth decreased from 136 to 133",
+        "Smash 'n Grab [Primary]: Damage increased from 60/85/110/135/160 to 70/95/120/145/170",
+        "Smash 'n Grab [Primary]: Bonus Physical Power Scaling increased from 100% to 110%",
+        "Smash 'n Grab [Primary]: Stun Duration increased from 0.75s to 1s",
+        "Smash 'n Grab [Primary]: [Bugfix] Fixed an issue where Grux could pull Targets above or behind him, instead of placing them in front of him",
+        "Stampede [Secondary]: Damage increased from 80/125/170/215/260 to 85/135/185/235/285",
+        "Stampede [Secondary]: Bonus Physical Power Scaling increased from 120% to 130%",
+        "Stampede [Secondary]: Slow increased from 40% to 45%",
+        "Stampede [Secondary]: Slow Duration increased from 1.2s to 1.5s",
+        "Stampede [Secondary]: Can now be CC buffered",
+        "Double Pain [Alternate]: Can now be CC buffered",
+        "Warlord's Challenge [Ultimate]: Stun Duration increased from 0.75s to 1s",
+        "Warlord's Challenge [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "howitzer",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 675 to 670",
+        "Base stats: Health Growth decreased from 141 to 120",
+        "R2000 Missile [Primary]: Projectile Radius increased from 50 to 65",
+        "R2000 Missile [Primary]: Explosion Radius increased from 260 to 320",
+        "Land Mine [Secondary]: Speed decreased from 2650 to 2400",
+        "Land Mine [Secondary]: [Bugfix] Now correctly spawns the projectile from Howitzer’s barrel, instead of from above",
+        "H11 Cluster Grenades [Alternate]: Slow increased from 30/32.5/35/37.5/40% to 30/35/40/45/50%",
+        "H11 Cluster Grenades [Alternate]: Slow Duration increased from 1s to 1.5s"
+      ]
+    },
+    {
+      "slug": "iggy-scorch",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 655 to 645",
+        "Base stats: Health Growth decreased from 131 to 111",
+        "Flame Turret [Primary]: Damage increased from 11/16/21/26/31 to 13/18/23/28/33",
+        "Flame Turret [Primary]: Magical Power Scaling increased from 30% to 35%",
+        "Flame Turret [Primary]: Can now be CC buffered",
+        "Oil Spill [Secondary]: Damage increased from 70/105/140/175/210 to 75/115/155/195/235",
+        "Oil Spill [Secondary]: Magical Power Scaling increased from 50% to 55%",
+        "Oil Spill [Secondary]: DoT Damage increased from 10/15/20/25/30 to 10/16/22/28/34",
+        "Oil Spill [Secondary]: DoT Damage Magical Power Scaling increased from 12% to 15%",
+        "Oil Spill [Secondary]: Slow Duration increased from 0.5s to 1s",
+        "Oil Spill [Secondary]: Projectile Width increased from 60 to 80",
+        "Oil Spill [Secondary]: Can now be CC buffered",
+        "Molotov [Alternate]: Damage increased from 50/70/90/110/130 to 60/80/100/120/140",
+        "Molotov [Alternate]: Magical Power Scaling increased from 40% to 45%",
+        "Molotov [Alternate]: Burn Damage increased from 60/95/130/165/200 to 65/105/145/185/225",
+        "Molotov [Alternate]: Burn Damage Magical Power Scaling increased from 60% to 65%",
+        "Molotov [Alternate]: Explosion Radius increased from 310 to 340",
+        "Molotov [Alternate]: Projectile Speed decreased from 2250 to 2000",
+        "Molotov [Alternate]: Gravity decreased from 1.2 to 1.05",
+        "Molotov [Alternate]: Can now be CC buffered",
+        "Inferno [Ultimate]: Damage increased from 120/180/240 to 135/200/265",
+        "Inferno [Ultimate]: Magical Power Scaling increased from 60% to 65%",
+        "Inferno [Ultimate]: [Bugfix] Fixed an issue where Inferno would deal one extra tick of Damage"
+      ]
+    },
+    {
+      "slug": "ikra",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health Growth decreased from 134 to 121",
+        "Narcosis [Primary]: Suspension Duration increased from 1.2s to 1.4s",
+        "Narcosis [Primary]: Projectile Radius increased from 100 to 110",
+        "Narcosis [Primary]: Projectile Speed decreased from 2250 to 2000",
+        "Narcosis [Primary]: Can now be CC buffered",
+        "Hydroclasm [Secondary]: Can now be CC buffered",
+        "Brine [Alternate]: Projectile Radius increased from 45 to 60",
+        "Brine [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "kaelen",
+      "trend": "nerf",
+      "changes": [
+        "Base stats: Health Growth decreased from 128 to 126",
+        "Heart of Ice [Passive]: Rimeglass Duration decreased from 6s to 5s",
+        "Heart of Ice [Passive]: Max Health Damage decreased from 0.5% to 0.4%",
+        "Razorstorm [Primary]: Total Physical Power Scaling decreased from 8%/10%/12%/14%/16% to 8%/9.5%/11%/12.5%/14%",
+        "Razorstorm [Primary]: Bonus Armors decreased from 4%/6%/8%/10%/12% to 4%/5.5%/7%/8.5%/10%",
+        "Razorstorm [Primary]: Max Health Scaling decreased from 0.5%/0.825%/1.15%/1.475%/1.8% to 0.5%/0.7%/0.9%/1.1%/1.3%",
+        "Razorstorm [Primary]: Minion Damage decreased from 60% to 50%",
+        "Winter's Pursuit [Secondary]: Can now be CC buffered",
+        "Rimefang [Alternate]: Can now be CC buffered",
+        "Frostfall [Ultimate]: Rimestorm Duration decreased from 8s to 7s",
+        "Frostfall [Ultimate]: Cooldown increased from 130/115/100 to 135/120/105"
+      ]
+    },
+    {
+      "slug": "kallari",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 660 to 645",
+        "Base stats: Health Growth decreased from 131 to 115",
+        "Crippling Dagger [Alternate]: Slow increased from 30% to 40%",
+        "Crippling Dagger [Alternate]: Slow Duration increased from 0.75s to 1s",
+        "Crippling Dagger [Alternate]: Projectile Speed decreased from 5400 to 4500",
+        "Crippling Dagger [Alternate]: Projectile Radius increased from 47 to 65",
+        "Crippling Dagger [Alternate]: Can now be CC buffered",
+        "Guillotine [Ultimate]: Now CC Immune while casting"
+      ]
+    },
+    {
+      "slug": "khaimera",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 650 to 645",
+        "Base stats: Health Growth decreased from 130 to 127",
+        "Unleash [Primary]: [Bugfix] Fixed an issue where stopping holding Basic Attack briefly after the final Unleash Basic Attack would cause a delay before the next Basic Attack",
+        "Ambush [Alternate]: Slow increased from 40% to 45%",
+        "Ambush [Alternate]: Slow Duration increased from 1.35s to 1.8s",
+        "Cull [Ultimate]: Stun Duration increased from 1.25s to 1.5s",
+        "Cull [Ultimate]: Slow Duration increased from 1.25s to 1.5s",
+        "Cull [Ultimate]: Now CC Immune while casting",
+        "Cull [Ultimate]: Now only Stuns on the initial hit instead of on every tick of its Damage over Time, allowing for better counterplay with Cleanse and CC buffering"
+      ]
+    },
+    {
+      "slug": "kira",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 680 to 665",
+        "Base stats: Health Growth decreased from 130 to 117",
+        "Base stats: Armor increased from 28 to 31",
+        "Dusk [Primary]: Slow increased from 10/15/20/25/30% to 30%",
+        "Dusk [Primary]: Slow Duration increased from 1s to 1.5s",
+        "Dusk [Primary]: Base Damage increased from 45/65/85/105/125 to 50/70/90/110/130",
+        "Dusk [Primary]: Damage Per Stack increased from 6/8/10/12/14 to 8/10/12/14/16",
+        "Dusk [Primary]: Can now be CC buffered",
+        "Shadow Glide [Secondary]: Cooldown decreased from 22/21/20/19/18 to 20/19/18/17/16",
+        "Mercy [Alternate]: Projectile Radius increased from 50 to 60",
+        "Mercy [Alternate]: Range increased from 1550 to 1600",
+        "Mercy [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "kwang",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 690 to 685",
+        "Base stats: Health Growth decreased from 139 to 136",
+        "Judgement of the Heavens [Primary]: [Bugfix] Fixed an issue where disconnecting and reconnecting while the Sword was in the world would stop Kwang from picking it up with Basic Attack and leave the original Sword in place when using this Ability again",
+        "Surge of the Heavens [Secondary]: Stun Duration increased from 0.25s to 0.5s",
+        "Fury of the Heavens [Ultimate]: [Bugfix] Fixed an issue where the Animation could fail to play for the Player after being Grounded"
+      ]
+    },
+    {
+      "slug": "legion",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 660 to 640",
+        "Base stats: Health Growth decreased from 132 to 114",
+        "Saturation Charge [Primary]: Slow Duration increased from 1s to 1.5s",
+        "Saturation Charge [Primary]: Mine Spread Radius increased from 150 to 220",
+        "Saturation Charge [Primary]: Projectile Speed decreased from 3000 to 2600",
+        "Rally Point [Secondary]: [Bugfix] Healing now correctly increases from Ballistic Calibration if Legion crosses 100 Magical Power after the Banner has been placed",
+        "Orbital Sanction [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "lt-belica",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health Growth decreased from 140 to 119",
+        "Seismic Assault [Primary]: Stun Duration increased from 1s to 1.2s",
+        "Seismic Assault [Primary]: Innovation Stun Duration increased from 1.45s to 1.5s",
+        "Seismic Assault [Primary]: Initial Explosion Delay decreased from 0.48s to 0.35s",
+        "Seismic Assault [Primary]: Width increased from 135 to 160",
+        "Seismic Assault [Primary]: Now explodes down the line over 0.3s to the end point",
+        "Seismic Assault [Primary]: [Bugfix] Fixed an issue where the ground indicator could visually turn when the Player pinged during the cast",
+        "Void Bomb [Alternate]: Damage Radius increased from 375 to 430",
+        "Void Bomb [Alternate]: Explosion Delay increased from 0.9s to 1s",
+        "Neural Disruptor [Ultimate]: Silence Duration increased from 0.5s to 1s",
+        "Neural Disruptor [Ultimate]: Projectile Radius increased from 75 to 100",
+        "Neural Disruptor [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "maco",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 650 to 640",
+        "Base stats: Health Growth decreased from 128 to 121",
+        "Maco Gift! [Primary]: Heal increased from 50/70/80/110/130 to 50/75/100/125/150",
+        "Maco Gift! [Primary]: Healing Explosion Radius increased from 375 to 430",
+        "Maco Gift! [Primary]: Damage Explosion Radius increased from 275 to 300",
+        "Maco Gift! [Primary]: Projectile Speed decreased from 3800 to 3000",
+        "Maco Gift! [Primary]: Heal Magical Power Scaling increased from 40% to 45%",
+        "Maco Fly! [Secondary]: Shield increased from 60/115/170/225/280 to 65/125/185/245/305",
+        "Maco Fly! [Secondary]: Slow increased from 30% to 40%",
+        "Maco Fly! [Secondary]: Slow Magical Power Scaling decreased from 5% to 4%",
+        "Maco Fly! [Secondary]: Shield Magical Power Scaling increased from 60% to 70%",
+        "Maco Fly! [Secondary]: [Bugfix] Fixed an issue where Maco Fly! would Net Correct at most ping values, causing the Player to jitter back and forth",
+        "Maco Sparkle! [Alternate]: Stun Duration increased from 1/1.05/1.1/1.15/1.2s to 1.2/1.25/1.3/1.35/1.4s",
+        "Maco Sparkle! [Alternate]: Cooldown decreased from 17 to 16",
+        "Maco Sparkle! [Alternate]: Can now be CC buffered",
+        "Maco Strike! [Ultimate]: Stun Duration increased from 1.4s to 1.5s"
+      ]
+    },
+    {
+      "slug": "morigesh",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 640 to 635",
+        "Base stats: Health Growth decreased from 134 to 128",
+        "Pestilence [Passive]: Monster Damage Cap changed from 4 (+2 per Level) to 10 (+1 per Level)",
+        "Hive [Primary]: Projectile Radius increased from 25 to 50",
+        "Hive [Primary]: Explosion Radius increased from 280 to 320",
+        "Hive [Primary]: Projectile Speed decreased from 2300 to 2050",
+        "Hive [Primary]: Cooldown increased from 12/11.25/10.5/9.75/9 to 12.5/11.75/11/10.25/9.5",
+        "Mark [Alternate]: Cooldown increased from 8.5/7.5/6.5/5.5/4.5 to 8.5/7.75/7/6.25/5.5"
+      ]
+    },
+    {
+      "slug": "mourn",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 695 to 685",
+        "Base stats: Health Growth decreased from 132 to 125",
+        "Contagion [Primary]: Heal per Tick increased from 4/6.5/9/11.5/14 to 4.5/7/9.5/12/14.5",
+        "Beguile [Secondary]: Mesmerize Duration increased from 1.25s to 1.5s",
+        "Abduct [Alternate]: Slow Duration increased from 0.75s to 1.25s",
+        "Abduct [Alternate]: Projectile Radius increased from 40 to 60",
+        "Abduct [Alternate]: Projectile Speed decreased from 6000 to 5200"
+      ]
+    },
+    {
+      "slug": "murdock",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 670 to 645",
+        "Base stats: Health Growth decreased from 132 to 109",
+        "The Enforcer [Basic Attack]: Bonus Physical Power Scaling increased from 85% to 90%",
+        "Static Trap [Primary]: Root Duration increased from 1.25s to 1.5s",
+        "Static Trap [Primary]: Can now be CC buffered",
+        "Buckshot [Alternate]: Range increased from 1400 to 1550"
+      ]
+    },
+    {
+      "slug": "muriel",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 650 to 640",
+        "Base stats: Health Growth decreased from 124 to 117",
+        "Consecrated Ground [Primary]: Heal increased from 70/90/110/130/150 to 80/100/120/140/160",
+        "Consecrated Ground [Primary]: Can now be CC buffered",
+        "Consecrated Ground [Primary]: [Bugfix] Fixed an issue where Consecrated Ground would deal an extra tick of damage and healing",
+        "Alacrity [Secondary]: Shield increased from 80/120/160/200/240 to 85/125/165/205/245",
+        "Alacrity [Secondary]: Can now be CC buffered",
+        "Serenity [Alternate]: Stun Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Serenity [Alternate]: Slow Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Serenity [Alternate]: Projectile Radius increased from 85 to 100",
+        "Serenity [Alternate]: Projectile Speed decreased from 3900 to 3250",
+        "Serenity [Alternate]: Can now be CC buffered",
+        "Reversal of Fortune [Ultimate]: Stun Duration increased from 0.5s to 1s"
+      ]
+    },
+    {
+      "slug": "neon",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health Growth decreased from 131 to 124",
+        "L.I.N.X [Primary]: Projectile Speed decreased from 15000 to 13000",
+        "L.I.N.X [Primary]: Projectile Radius increased from 145 to 160",
+        "L.I.N.X [Primary]: Magical Power Scaling decreased from 42.5% to 40%",
+        "L.I.N.X [Primary]: Can now be CC buffered",
+        "L.I.N.X [Primary]: [Bugfix] Fixed an issue where L.I.N.X would pass through Abilities that block Projectiles, such as Argus’ Ether Crystal and Aurora’s Statue",
+        "Data Burst [Secondary]: Projectile Speed decreased from 3650 to 2450",
+        "Data Burst [Secondary]: Explosion Radius increased from 400 to 475",
+        "Data Burst [Secondary]: Gravity increased from 1.35 to 1.6",
+        "Data Burst [Secondary]: Projectile Pitch Offset increased from 7 to 13",
+        "Data Burst [Secondary]: Can now be CC buffered",
+        "Erase Vector [Alternate]: Slow increased from 20% to 30%",
+        "Erase Vector [Alternate]: Slow Duration increased from 0.5s to 1s",
+        "Erase Vector [Alternate]: Projectile Radius increased from 60 to 80",
+        "Erase Vector [Alternate]: Magical Power Scaling decreased from 40% to 35%",
+        "Final Thread [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "narbash",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 675 to 665",
+        "Base stats: Health Growth decreased from 129 to 122",
+        "March! [Primary]: Health Regeneration increased from 15/20/25/30/35 to 15/23/31/39/47",
+        "March! [Primary]: Can now be CC buffered",
+        "Song of My People [Secondary]: Can now be CC buffered",
+        "Thunk [Alternate]: Stun Duration increased from 1.1/1.15/1.2/1.25/1.3s to 1.35/1.4/1.45/1.5/1.55s",
+        "Thunk [Alternate]: Projectile Speed decreased from 4200 to 3500",
+        "Thunk [Alternate]: Projectile Radius increased from 70 to 90",
+        "Thunk [Alternate]: Can now be CC buffered",
+        "Crash Bang Boom! [Ultimate]: Stun Duration increased from 0.5s to 1s"
+      ]
+    },
+    {
+      "slug": "phase",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 660 to 650",
+        "Base stats: Health Growth decreased from 127 to 120",
+        "Base stats: [Bugfix] Fixed an issue where Phase’s Blink Cooldown would be restored on death",
+        "Energy Lance [Secondary]: Root Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Psychic Flare [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "rampage",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 695 to 665",
+        "Base stats: Health Growth decreased from 127 to 118",
+        "Boulder Throw [Primary]: Stun Duration increased from 1.2/1.25/1.3/1.35/1.4s to 1.45/1.5/1.55/1.6/1.65s",
+        "Boulder Throw [Primary]: Cooldown decreased from 20/18.5/17/15.5/14 to 17/16/15/14/13",
+        "Rumble [Secondary]: Slow increased from 30% to 40%",
+        "Rumble [Secondary]: Slow Duration increased from 1s to 1.5s",
+        "Pounce [Alternate]: Cooldown decreased from 20/19/18/17/16 to 18/17/16/15/14",
+        "Behemoth [Ultimate]: Max Health Healing increased from 1.5%/2.8%/4% to 1.5%/3%/4.5%"
+      ]
+    },
+    {
+      "slug": "renna",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health Growth decreased from 133 to 127",
+        "Echoes of the Damned [Passive]: Average Essence per Minute before 7:00 increased from 8 to 9",
+        "Echoes of the Damned [Passive]: Maximum Essence Comeback Drop Chance increased from 75% to 80%",
+        "Echoes of the Damned [Passive]: Heroes Essence Dropped on Death increased from 1 to 3",
+        "Echoes of the Damned [Passive]: Essence catch-up formula adjusted: Renna catches up faster when behind her average and slows down faster when ahead of it",
+        "Mortal Coil [Primary]: Execute Threshold decreased from 8% to 6%",
+        "Mortal Coil [Primary]: Projectile Speed decreased from 3000 to 2600",
+        "Mortal Coil [Primary]: Can now be CC buffered",
+        "Mortal Coil [Primary]: [Bugfix] Fixed an issue where Mortal Coil would deal one more tick of Damage than intended",
+        "Stupor [Secondary]: Mesmerize Duration increased from 1s to 1.2/1.25/1.3/1.35/1.4s",
+        "Stupor [Secondary]: Projectile Speed decreased from 2700 to 2350",
+        "Stupor [Secondary]: Explosion Radius increased from 275 to 330",
+        "Stupor [Secondary]: Projectile Radius increased from 50 to 60",
+        "Stupor [Secondary]: Projectile Pitch Offset increased from 8 to 11",
+        "Soulfire [Alternate]: Range increased from 1100 to 1250",
+        "Abyssal Rift [Ultimate]: Damage Radius increased from 850 to 950",
+        "Abyssal Rift [Ultimate]: Magical Power Scaling decreased from 24% to 21%"
+      ]
+    },
+    {
+      "slug": "revenant",
+      "trend": "nerf",
+      "changes": [
+        "Base stats: Health decreased from 680 to 665",
+        "Base stats: Health Growth decreased from 138 to 114",
+        "Base stats: Physical Power increased from 53 to 56",
+        "Base stats: Physical Power Growth increased from 3.4 to 3.55",
+        "Fate [Basic Attack]: Bonus Physical Power Scaling increased from 85% to 90%",
+        "Obliterate [Primary]: Can now be CC buffered",
+        "Scar [Secondary]: Root Duration increased from 1s to 1.2/1.25/1.3/1.35/1.4s",
+        "Scar [Secondary]: Projectile Radius increased from 60 to 80",
+        "Scar [Secondary]: Can now be CC buffered",
+        "Hellfire Rounds [Alternate]: Critical Damage Modifier decreased from 150%/152%/154%/156%/158%/160% to 140%/142%/144%/146%/148%/150%",
+        "Reckoning [Ultimate]: Can now be CC buffered",
+        "Reckoning [Ultimate]: [Bugfix] Fixed an issue where Nether Realm’s Bonus Gold would not be granted if the Target died before they were pulled into the Realm"
+      ]
+    },
+    {
+      "slug": "riktor",
+      "trend": "nerf",
+      "changes": [
+        "Base stats: Health decreased from 695 to 650",
+        "Base stats: Health Growth decreased from 140 to 120",
+        "Shock Therapy [Primary]: Silence Duration increased from 0.8s to 1.25s",
+        "Electrocute [Secondary]: Shield Max Health Scaling decreased from 8%/9.5%/11%/12.5%/14% to 8%/9%/10%/11%/12%",
+        "Riplash [Alternate]: Projectile Radius increased from 40 to 65",
+        "Riplash [Alternate]: Projectile Speed decreased from 3900 to 3500",
+        "Riplash [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "scarlett",
+      "trend": "nerf",
+      "changes": [
+        "Coup De Grace [Augment]: [Bugfix] Fixed an issue where Coup De Grace’s Healing field would tick one extra time, healing for more than intended",
+        "Last Light [Passive]: Mana Conversion Threshold decreased from 35 to 30",
+        "Ashen Vow [Primary]: Slow increased from 35/37.5/40/42.5/45% to 40/42.5/45/47.5/50%",
+        "Ashen Vow [Primary]: Slow Duration increased from 1.25s to 1.75s",
+        "Ashen Vow [Primary]: Empowered Cindara Max Health Damage decreased from 3%/3.5%/4%/4.5%/5% to 2.5%/3%/3.5%/4%/4.5%",
+        "Ashen Vow [Primary]: Empowered Cindara Energy Restore decreased from 35/45/55 to 30/40/50",
+        "First Intent [Secondary]: Shield decreased from 30/80/130/180/230 to 30/75/120/165/210",
+        "First Intent [Secondary]: Cooldown increased from 16/15/14/13/12 to 17/16/15/14/13",
+        "Swan Song [Ultimate]: Physical Power Buff decreased from 20/32/44 to 20/30/40",
+        "Swan Song [Ultimate]: [Bugfix] Damage changed from 180/280/350 to 180/270/360"
+      ]
+    },
+    {
+      "slug": "serath",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 680 to 665",
+        "Base stats: Health Growth decreased from 136 to 120",
+        "Heaven's Fury [Primary]: Damage increased from 40/60/80/100/120 to 45/70/95/120/145",
+        "Heaven's Fury [Primary]: Bonus Physical Power Scaling increased from 20% to 25%",
+        "Ascend [Secondary]: Damage increased from 80/100/120/140/160 to 90/115/140/165/190",
+        "Ascend [Secondary]: Bonus Physical Power Scaling increased from 80% to 90%",
+        "Ascend [Secondary]: Magical Power Scaling increased from 50% to 55%",
+        "Chastise [Alternate]: Damage increased from 80/105/130/155/180 to 90/120/150/180/210",
+        "Chastise [Alternate]: Bonus Physical Power Scaling increased from 50% to 55%",
+        "Chastise [Alternate]: Magical Power Scaling increased from 40% to 45%",
+        "Chastise [Alternate]: Slow increased from 40% to 45%",
+        "Chastise [Alternate]: Slow Duration increased from 1.25s to 1.5s",
+        "Chastise [Alternate]: Can now be CC buffered",
+        "Heresy [Ultimate]: Damage increased from 60/90/120 to 70/105/140",
+        "Heresy [Ultimate]: Bonus Physical Power Scaling increased from 50% to 55%",
+        "Heresy [Ultimate]: Magical Power Scaling increased from 80% to 90%",
+        "Heresy [Ultimate]: True Damage increased from 15/30/45 to 20/35/50",
+        "Heresy [Ultimate]: True Damage Bonus Physical Power Scaling increased from 25% to 30%",
+        "Heresy [Ultimate]: True Damage Magical Power Scaling increased from 20% to 25%"
+      ]
+    },
+    {
+      "slug": "sevarog",
+      "trend": "nerf",
+      "changes": [
+        "Base stats: Health decreased from 660 to 640",
+        "Base stats: Health Growth decreased from 108 to 98",
+        "Siphon [Primary]: Range increased from 450 to 500",
+        "Siphon [Primary]: Bonus Health Scaling decreased from 4.5% to 3%",
+        "Siphon [Primary]: Can now be CC buffered",
+        "Subjugate [Secondary]: Stun Duration increased from 1.25s to 1.5s",
+        "Subjugate [Secondary]: Can now be CC buffered",
+        "Phantom Rush [Alternate]: Fear Duration increased from 1s to 1.25s",
+        "Colossal Blow [Ultimate]: Damage decreased from 240/350/460 to 220/320/420",
+        "Colossal Blow [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "shinbi",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 695 to 685",
+        "Base stats: Health Growth decreased from 134 to 123",
+        "Line Tempo [Primary]: Damage increased from 85/125/165/205/245 to 100/145/190/235/280",
+        "Line Tempo [Primary]: Magical Power Scaling increased from 60% to 70%",
+        "Line Tempo [Primary]: Size increased from 85 to 95",
+        "Line Tempo [Primary]: Projectile Speed decreased from 4200 to 3800",
+        "Line Tempo [Primary]: Range decreased from 1700 to 1650",
+        "Line Tempo [Primary]: Can now be CC buffered",
+        "Circle Rhythm [Secondary]: Damage increased from 30/42/54/66/78 to 35/50/65/80/95",
+        "Circle Rhythm [Secondary]: Magical Power Scaling increased from 22% to 25%",
+        "Rushing Beat [Alternate]: Damage increased from 50/85/120/155/190 to 60/100/140/180/220",
+        "Rushing Beat [Alternate]: Magical Power Scaling increased from 55% to 65%",
+        "All-Kill! [Ultimate]: Damage increased from 44/68/92 to 50/80/110",
+        "All-Kill! [Ultimate]: Magical Power Scaling increased from 16% to 20%"
+      ]
+    },
+    {
+      "slug": "skylar",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 680 to 655",
+        "Base stats: Health Growth decreased from 137 to 113",
+        "Base stats: Physical Power increased from 54 to 57",
+        "Starfire [Basic Attack]: Bonus Physical Power Scaling increased from 70% to 75%",
+        "Plasma Grenade [Primary]: Damage increased from 20/30/40/50/60 to 25/35/45/55/65",
+        "Plasma Grenade [Primary]: Explosion Damage increased from 70/100/130/160/190 to 75/110/145/180/215",
+        "Plasma Grenade [Primary]: Explosion Damage Bonus Physical Power Scaling increased from 145% to 160%",
+        "Plasma Grenade [Primary]: Explosion Damage Magical Power Scaling increased from 80% to 90%",
+        "Plasma Grenade [Primary]: Slow Duration increased from 1s to 1.5s",
+        "Plasma Grenade [Primary]: Speed decreased from 3200 to 2900",
+        "Plasma Grenade [Primary]: Projectile Radius increased from 100 to 125",
+        "Air Assault [Secondary]: Damage increased from 15/20/25/30/35 to 16/22/28/34/40",
+        "Air Assault [Secondary]: Bonus Physical Power Scaling increased from 25% to 30%",
+        "Hypercharge [Alternate]: Damage increased from 4/8/12/16/20 to 5/9/13/17/21",
+        "Hypercharge [Alternate]: Beam Radius increased from 40 to 60",
+        "Atomiser [Ultimate]: Damage increased from 200/330/460 to 220/365/510",
+        "Atomiser [Ultimate]: Bonus Physical Power Scaling increased from 150% to 165%",
+        "Atomiser [Ultimate]: Magical Power Scaling increased from 90% to 100%",
+        "Atomiser [Ultimate]: Projectile Speed decreased from 6000 to 3900",
+        "Atomiser [Ultimate]: Explosion Radius increased from 330 to 450",
+        "Atomiser [Ultimate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "sparrow",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 680 to 660",
+        "Base stats: Health Growth decreased from 138 to 119",
+        "Base stats: Physical Power increased from 57 to 60",
+        "Base stats: Physical Power Growth increased from 3.6 to 3.8",
+        "Heartpiercer [Basic Attack]: Bonus Physical Power Scaling increased from 80% to 85%",
+        "Hail of Arrows [Primary]: Damage increased from 100/130/160/190/220 to 105/140/175/210/245",
+        "Hail of Arrows [Primary]: Bonus Physical Power Scaling increased from 100% to 110%",
+        "Hail of Arrows [Primary]: Magical Power Scaling increased from 80% to 90%",
+        "Hail of Arrows [Primary]: Slow Duration increased from 0.5s to 1s",
+        "Piercing Shot [Alternate]: Damage increased from 80/115/150/185/220 to 85/125/165/205/245",
+        "Piercing Shot [Alternate]: Bonus Physical Power Scaling increased from 140/148/156/164/172% to 158/166/174/182/190%",
+        "Piercing Shot [Alternate]: Projectile Radius increased from 40 to 75",
+        "Piercing Shot [Alternate]: Projectile Speed decreased from 25000 to 9000",
+        "Inner Fury [Augment]: Bonus Range increased from 8% to 10%",
+        "Sun Shards [Augment]: [Bugfix] Fixed an issue where Ricochets could fail to hit the intended number of times if the Targets were moving"
+      ]
+    },
+    {
+      "slug": "steel",
+      "trend": "mixed",
+      "changes": [
+        "Heavy Metal [Augment]: Bonus Physical Armor Scaling decreased from 10% to 8%",
+        "Base stats: Health decreased from 695 to 660",
+        "Base stats: Health Growth decreased from 132 to 118",
+        "Bull Rush [Primary]: Stun Duration on Impact increased from 0.5s to 0.75s",
+        "Bull Rush [Primary]: Bonus Health Scaling decreased from 6% to 5%",
+        "Force Shield [Secondary]: Slow Duration increased from 0.75s to 1s",
+        "Shield Bash [Alternate]: Stun Duration increased from 0.5s to 1s",
+        "Shield Bash [Alternate]: Max Health Damage decreased from 5%/5.75%/6.5%/7.25%/8% to 5%/5.5%/6%/6.5%/7%",
+        "Shield Bash [Alternate]: Can now be CC buffered",
+        "Shield Slam [Ultimate]: Stun Duration increased from 1.5s to 2s"
+      ]
+    },
+    {
+      "slug": "terra",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 710 to 705",
+        "Base stats: Health Growth decreased from 130 to 127",
+        "Ruthless Assault [Primary]: Damage increased from 50/80/110/140/170 to 50/85/120/155/190",
+        "Highland Hurl [Secondary]: Damage increased from 80/115/150/185/220 to 85/125/165/205/245",
+        "Highland Hurl [Secondary]: Root Duration increased from 1.25s to 1.5s",
+        "Highland Hurl [Secondary]: Slow Duration increased from 1.25s to 1.5s",
+        "Highland Hurl [Secondary]: Projectile Radius increased from 65 to 90",
+        "Highland Hurl [Secondary]: Projectile Speed decreased from 3450 to 3000",
+        "Highland Hurl [Secondary]: Fall Off Gravity increased from 1.67 to 1.9",
+        "Wild Rush [Alternate]: Stun Duration increased from 0.25s to 0.5s"
+      ]
+    },
+    {
+      "slug": "the-fey",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health Growth decreased from 137 to 116",
+        "Bramble Patch [Primary]: Slow Duration increased from 0.5s to 1s",
+        "Bramble Patch [Primary]: Width increased from 160 to 180",
+        "Bramble Patch [Primary]: Time to Reach Max Range increased from 0.572s to 0.649s",
+        "Bramble Patch [Primary]: Can now be CC buffered",
+        "Harvest Nettles [Secondary]: Projectile Speed decreased from 8500 to 7000",
+        "Harvest Nettles [Secondary]: Projectile Radius increased from 42 to 55",
+        "Fly Trap [Ultimate]: Stun Duration increased from 1s to 1.4s"
+      ]
+    },
+    {
+      "slug": "twinblast",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 690 to 675",
+        "Base stats: Health Growth decreased from 138 to 114",
+        "Base stats: Physical Power increased from 63 to 69",
+        "Base stats: Physical Power Growth increased from 4 to 4.95",
+        "Lunari 4.0 [Basic Attack]: Bonus Physical Power Scaling increased from 42.5% to 45%",
+        "Vaporize [Primary]: Damage increased from 100/140/180/220/260 to 115/165/215/265/315",
+        "Vaporize [Primary]: Bonus Physical Power Scaling increased from 90% to 110%",
+        "Vaporize [Primary]: Magical Power Scaling increased from 120% to 145%",
+        "Vaporize [Primary]: Projectile Radius increased from 45 to 60",
+        "Vaporize [Primary]: Range decreased from 1450 to 1350",
+        "Vaporize [Primary]: Can now be CC buffered",
+        "Vortex Grenade [Alternate]: Damage increased from 35/60/85/110/135 to 40/70/100/130/160",
+        "Vortex Grenade [Alternate]: Bonus Physical Power Scaling increased from 40% to 50%",
+        "Vortex Grenade [Alternate]: Slow increased from 30% to 40%",
+        "Vortex Grenade [Alternate]: Slow Duration increased from 0.75s to 1.25s",
+        "Vortex Grenade [Alternate]: Explosion Radius increased from 250 to 300",
+        "Vortex Grenade [Alternate]: Projectile Speed decreased from 2750 to 2500",
+        "Vortex Grenade [Alternate]: [Bugfix] Cooldown now correctly updates for the second charge if the Ability is levelled up, or Ability Haste changes, before its Cooldown has started",
+        "Ventilate [Ultimate]: Damage increased from 15/20/25 to 18/24/30",
+        "Ventilate [Ultimate]: Bonus Physical Power Scaling increased from 9% to 10%",
+        "Ventilate [Ultimate]: Magical Power Scaling increased from 9% to 10%"
+      ]
+    },
+    {
+      "slug": "valmont",
+      "trend": "buff",
+      "changes": [
+        "Rupture [Primary]: Explosion Radius increased from 300 to 350",
+        "Rupture [Primary]: Projectile Speed decreased from 4500 to 3800",
+        "Rupture [Primary]: Can now be CC buffered",
+        "Blood Bound [Secondary]: Can now be CC buffered",
+        "Arterial Grip [Alternate]: Projectile Radius increased from 65 to 80",
+        "Arterial Grip [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "wraith",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 655 to 635",
+        "Base stats: Health Growth decreased from 132 to 114",
+        "Base stats: Physical Power increased from 57 to 61",
+        "Base stats: Physical Power Growth increased from 3.2 to 3.45",
+        "The Neutralizer [Basic Attack]: Bonus Physical Power Scaling increased from 90% to 95%",
+        "Peekaboo! [Primary]: Damage increased from 40/60/80/100/120 to 45/70/95/120/145",
+        "Peekaboo! [Primary]: Slow increased from 35% to 40%",
+        "Peekaboo! [Primary]: Slow Duration increased from 1.25s to 1.5s",
+        "Peekaboo! [Primary]: Explosion Radius increased from 300 to 325",
+        "Peekaboo! [Primary]: Projectile Speed decreased from 3500 to 2450",
+        "Peekaboo! [Primary]: Gravity increased from 1 to 1.1",
+        "Peekaboo! [Primary]: Pitch Offset increased from 5 to 10",
+        "Peekaboo! [Primary]: Can now be CC buffered",
+        "Knock, Knock! [Alternate]: Projectile Radius increased from 28 to 45"
+      ]
+    },
+    {
+      "slug": "wukong",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 665 to 660",
+        "Base stats: Health Growth decreased from 132 to 127",
+        "Cyclebreaker [Secondary - Spirit]: Stun Duration increased from 0.8s to 1.25s",
+        "Force Push [Alternate - Body]: Stun Duration increased from 0.5s to 0.75s"
+      ]
+    },
+    {
+      "slug": "yin",
+      "trend": "mixed",
+      "changes": [
+        "Storm of Salvation [Augment]: Missing Health Healing decreased from 0.75% to 0.5%",
+        "Base stats: Health decreased from 670 to 655",
+        "Base stats: Health Growth decreased from 134 to 121",
+        "Base stats: Physical Power increased from 60 to 66",
+        "Base stats: Physical Power Growth increased from 2.5 to 2.75",
+        "Silksong [Basic Attack]: Bonus Physical Power Scaling increased from 75% to 80%",
+        "Lash Kick [Primary]: Damage increased from 30/55/80/105/130 to 35/65/95/125/155",
+        "Lash Kick [Primary]: Bonus Physical Power Scaling increased from 100% to 120%",
+        "Lash Kick [Primary]: Magical Power Scaling increased from 80% to 95%",
+        "Lash Kick [Primary]: Slow Duration increased from 0.6s to 1s",
+        "Backlash [Alternate]: Damage increased from 20/40/60/80/100 to 25/50/75/100/125",
+        "Backlash [Alternate]: Bonus Physical Power Scaling increased from 100% to 120%",
+        "Backlash [Alternate]: Magical Power Scaling increased from 60% to 70%",
+        "Quelling Gale [Ultimate]: Slow increased from 10% to 20%"
+      ]
+    },
+    {
+      "slug": "yurei",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 670 to 660",
+        "Base stats: Health Growth decreased from 131 to 120",
+        "Anima Burst [Primary]: Damage increased from 70/90/110/130/150 to 75/100/125/150/175",
+        "Anima Burst [Primary]: Bonus Physical Power Scaling increased from 70% to 80%",
+        "Anima Burst [Primary]: Can now be CC buffered",
+        "Whispering Echoes [Alternate]: Projectile Radius increased from 50 to 65",
+        "Whispering Echoes [Alternate]: Projectile Speed decreased from 4500 to 4000",
+        "Whispering Echoes [Alternate]: Projectile Range decreased from 1680 to 1580",
+        "Whispering Echoes [Alternate]: Explosion Radius increased from 220 to 310",
+        "Whispering Echoes [Alternate]: Can now be CC buffered",
+        "Soulstorm [Ultimate]: Damage increased from 75/125/175 to 85/145/205",
+        "Soulstorm [Ultimate]: Bonus Physical Power Scaling increased from 50% to 55%",
+        "Soulstorm [Ultimate]: Final Damage increased from 130/215/300 to 150/245/340",
+        "Soulstorm [Ultimate]: Final Damage Bonus Physical Power Scaling increased from 80% to 90%"
+      ]
+    },
+    {
+      "slug": "zarus",
+      "trend": "mixed",
+      "changes": [
+        "Base stats: Health decreased from 695 to 690",
+        "Base stats: Health Growth decreased from 135 to 132",
+        "Barricade [Primary]: Stun Duration increased from 0.75s to 1.25s",
+        "Spear of Nyr [Alternate]: Bonus Damage against Targets below 20% Maximum Health decreased from 100% to 80%",
+        "Spear of Nyr [Alternate]: Projectile Radius increased from 75 to 95",
+        "Spear of Nyr [Alternate]: Projectile Speed decreased from 5250 to 4500",
+        "Spear of Nyr [Alternate]: Can now be CC buffered"
+      ]
+    },
+    {
+      "slug": "zinx",
+      "trend": "buff",
+      "changes": [
+        "Base stats: Health decreased from 670 to 655",
+        "Base stats: Health Growth decreased from 134 to 123",
+        "Ricochet [Primary]: Stun Duration increased from 1/1.05/1.1/1.15/1.2s to 1.25/1.3/1.35/1.4/1.45s",
+        "Ricochet [Primary]: Projectile Radius increased from 72 to 90",
+        "Ricochet [Primary]: Projectile Speed decreased from 3500 to 3200",
+        "Ricochet [Primary]: Can now be CC buffered",
+        "Bad Medicine [Secondary]: Slow increased from 35% to 40%",
+        "Bad Medicine [Secondary]: Slow Duration increased from 0.75s to 1.25s",
+        "Bad Medicine [Secondary]: Projectile Speed decreased from 3400 to 3000",
+        "Bad Medicine [Secondary]: Can now be CC buffered",
+        "Infuse [Alternate]: Heal increased from 60/95/130/165/200 to 75/110/145/180/215"
+      ]
+    }
+  ]
+}

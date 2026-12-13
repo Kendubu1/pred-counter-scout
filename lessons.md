@@ -6116,3 +6116,33 @@ on the draft class, since that is what the ranked lineups count.
   Eternals while it cuts Vesh's Tenth Seal), round 2 found 2 low wording leftovers from its
   own fixes. Core win rates were banned from the copy up front (finishing three items
   correlates with winning); core game counts carry "who builds it".
+
+## 2026-12-13 — Patch 1.19 review, and why the site sat on 2026-11-23 data
+- **The daily refresh died at its first step for 19 days.** 1.18.2 added a new item stat,
+  HYBRID_PENETRATION, and `npm run catalog` throws on any unmapped stat, so nothing after it ran
+  and nothing announced it. Mapped it (hybrid pen counts toward both physical and magical pen in
+  data.ts) and the chain ran again.
+- **pred.gg shipped six of the seven 1.18.2 items with slug null**, and the catalog filter
+  dropped them silently. catalog.ts and icons.ts now derive the slug from the display name
+  (catalog-slug.ts); the rule reproduces pred.gg's slug for all 273 items that carry one.
+- **genstats only queried meta-board lanes**, so about 25 heroes came back with an empty byRole
+  and Morigesh / Eden / Crunch lost their main lanes. It now also takes every lane with 1,000+
+  ranked games from predgg-lane-stats.json.
+- **A catalog refresh moves the pinned fixtures**: catalog-asset-audit (43 points superseded by
+  1.18.2 and 7 items released after the extraction, each backed by the digest), effects.json
+  (14 changed texts; Mutilator's Devour 3 -> 3.5 was the only modeled number), kira sources and
+  Sevarog's Siphon scaling (4% -> 4.5%). pred.gg also dropped the in-game stat-counter lines from
+  item effects, so texts differ without a balance change.
+- **The perks backfill is slow on a 19-day gap**: about 1,000 requests per day of matches at the
+  polite rate, two-hour background runs, so a missed window costs most of a day to recover.
+- Copy: critic round 1 found 9 on the 1.19 predictions (1 high: Grux's Smash 'n Grab is not CC
+  buffered), round 2 found none.
+- **Copy loop after a catalog refresh: reseed, then rework only what broke.** The rebuilt
+  optimizer builds left 30 build explanations and 15 hero coach lines out of step. Seeding
+  builds/herocoach responses from the committed aggregates (ingest re-verifies every line) cut
+  the authoring from 340 tasks to 45. Critic round 1: 34 flags (0 high, 8 medium: Amulet Of Chaos
+  "resets" cooldowns, Re-Crunch "repeats your best hit", Gaussian Greaves after Maco Fly);
+  round 2: none. Alternator buffs the ALTERNATE (right-mouse) ability; all nine named were right.
+- **The early-patch note fired before release.** Publishing the 1.19 review rewrote
+  hero-patch-state.json to 1.19, so the board said it held no 1.19 games two days before 1.19
+  existed. hero-patch-state now carries patchDate and the note waits for it.
