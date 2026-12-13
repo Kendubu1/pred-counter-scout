@@ -6137,3 +6137,12 @@ on the draft class, since that is what the ranked lineups count.
   polite rate, two-hour background runs, so a missed window costs most of a day to recover.
 - Copy: critic round 1 found 9 on the 1.19 predictions (1 high: Grux's Smash 'n Grab is not CC
   buffered), round 2 found none.
+- **Copy loop after a catalog refresh: reseed, then rework only what broke.** The rebuilt
+  optimizer builds left 30 build explanations and 15 hero coach lines out of step. Seeding
+  builds/herocoach responses from the committed aggregates (ingest re-verifies every line) cut
+  the authoring from 340 tasks to 45. Critic round 1: 34 flags (0 high, 8 medium: Amulet Of Chaos
+  "resets" cooldowns, Re-Crunch "repeats your best hit", Gaussian Greaves after Maco Fly);
+  round 2: none. Alternator buffs the ALTERNATE (right-mouse) ability; all nine named were right.
+- **The early-patch note fired before release.** Publishing the 1.19 review rewrote
+  hero-patch-state.json to 1.19, so the board said it held no 1.19 games two days before 1.19
+  existed. hero-patch-state now carries patchDate and the note waits for it.
