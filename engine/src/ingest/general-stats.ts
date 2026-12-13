@@ -75,6 +75,16 @@ async function main() {
   for (const role of ROLES) for (const row of meta.roles[role] ?? []) {
     rolesOf.set(row.slug, [...(rolesOf.get(row.slug) ?? []), role]);
   }
+  // The meta board lists only each lane's leaders, so a hero off the board (12+
+  // heroes on 1.18.2, e.g. Gideon, Kira, Maco) or listed in a minor lane only
+  // (Morigesh offlane, Eden midlane) lost its real lanes. Add every lane the
+  // ranked lane stats show with 1,000+ games.
+  try {
+    const ls = JSON.parse(readFileSync(path.join(ROOT, 'data/aggregates/predgg-lane-stats.json'), 'utf8')) as { heroes: Record<string, { byRole: Record<string, { n: number }> }> };
+    for (const [slug, h] of Object.entries(ls.heroes)) for (const [role, c] of Object.entries(h.byRole)) {
+      if (c.n >= 1000 && !(rolesOf.get(slug) ?? []).includes(role)) rolesOf.set(slug, [...(rolesOf.get(slug) ?? []), role]);
+    }
+  } catch { /* no lane stats: board roles only */ }
 
   console.log(`generalStatistic pull: ${heroes.length} heroes, RANKED, ${label}`);
   const out: Record<string, { name: string; overall: (StatCell & { winrate: number | null }) | null; byRole: Record<string, StatCell & { winrate: number | null }> }> = {};
