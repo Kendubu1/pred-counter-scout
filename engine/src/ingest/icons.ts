@@ -25,6 +25,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gql, hasCredentials } from './predgg.js';
+import { itemSlugFromName } from './catalog-slug.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const UA = { 'User-Agent': 'pred-counter-scout (github.com/Kendubu1/pred-counter-scout)' };
@@ -80,12 +81,14 @@ async function fetchMissing(jobs: Job[]): Promise<{ fetched: number; missing: st
 type Perk = { id: string; data: { slot: string; displayName: string; icon: string | null } | null };
 
 type PredHero = { slug: string; data: { icon: string | null } | null };
-type PredItem = { slug: string; data: { icon: string | null; slotType: string | null; isHidden: boolean } | null };
+type PredItem = { slug: string | null; data: { icon: string | null; slotType: string | null; isHidden: boolean; displayName?: string } | null };
 
 const ASSET = (hash: string) => `https://pred.gg/assets/${hash}.webp`;
 
 async function catalogJobs(): Promise<Job[]> {
-  const d = await gql<{ heroes: PredHero[]; items: PredItem[] }>('{ heroes { slug data { icon } } items { slug data { icon slotType isHidden } } }');
+  const d = await gql<{ heroes: PredHero[]; items: PredItem[] }>('{ heroes { slug data { icon } } items { slug data { icon slotType isHidden displayName } } }');
+  // Same slug fallback as catalog.ts for items pred.gg ships without one.
+  for (const i of d.items) if (!i.slug && i.data?.displayName) i.slug = itemSlugFromName(i.data.displayName);
   const jobs: Job[] = [];
   for (const h of d.heroes) {
     if (h.data?.icon) jobs.push({ url: ASSET(h.data.icon), dest: path.join(ROOT, 'ui/img/heroes', `${h.slug}.webp`), label: `hero ${h.slug}` });

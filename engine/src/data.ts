@@ -563,8 +563,9 @@ export function loadData(): LoadedData {
       magical_power: s.magical_power ?? 0,
       attack_speed: s.attack_speed ?? 0,
       critical_chance: s.critical_chance ?? 0,
-      physical_penetration: s.physical_penetration ?? 0,
-      magical_penetration: s.magical_penetration ?? 0,
+      // Hybrid Penetration (1.18.2) grants that amount of BOTH penetrations.
+      physical_penetration: (s.physical_penetration ?? 0) + (s.hybrid_penetration ?? 0),
+      magical_penetration: (s.magical_penetration ?? 0) + (s.hybrid_penetration ?? 0),
       ability_haste: s.ability_haste ?? 0,
       health: s.max_health ?? 0,
       physical_armor: s.physical_armor ?? 0,

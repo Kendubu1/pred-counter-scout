@@ -35,7 +35,7 @@ export interface ItemTagRow {
 const STATS: [key: string, label: string, pct: boolean][] = [
   ['physical_power', 'Physical power', false], ['magical_power', 'Magical power', false],
   ['attack_speed', 'Attack speed', true], ['critical_chance', 'Crit chance', true],
-  ['physical_penetration', 'Physical pen', false], ['magical_penetration', 'Magical pen', false],
+  ['physical_penetration', 'Physical pen', false], ['magical_penetration', 'Magical pen', false], ['hybrid_penetration', 'Hybrid pen', false],
   ['ability_haste', 'Ability haste', false], ['max_health', 'Health', false],
   ['physical_armor', 'Physical armor', false], ['magical_armor', 'Magical armor', false],
   ['tenacity', 'Tenacity', false], ['lifesteal', 'Lifesteal', true], ['magical_lifesteal', 'Magical lifesteal', true],
