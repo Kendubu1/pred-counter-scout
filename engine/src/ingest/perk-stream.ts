@@ -39,6 +39,7 @@
 // GraphQL call; without creds the previous catalog is kept.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readPatchOverride } from './patch-override.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hasCredentials } from './predgg.js';
@@ -105,6 +106,10 @@ async function main() {
   if (!meta.patchReleasedAt) throw new Error('data/catalog/META.json has no patchReleasedAt — run npm run catalog');
   const heroes = JSON.parse(readFileSync(path.join(ROOT, 'data/catalog/heroes.json'), 'utf8')) as { slug: string; name: string }[];
   const slugByName = new Map(heroes.map((h) => [h.name.toLowerCase(), h.slug]));
+  // A hero the stream plays before pred.gg's catalog has it (patch-override.json pendingHeroes):
+  // counted in the state and the stored lineups now, left out of the build files until it has a kit.
+  const catalogSlugs = new Set(heroes.map((h) => h.slug));
+  for (const [name, slug] of Object.entries(readPatchOverride()?.pendingHeroes ?? {})) if (!slugByName.has(name.toLowerCase())) slugByName.set(name.toLowerCase(), slug);
   const items = JSON.parse(readFileSync(path.join(ROOT, 'data/catalog/items.json'), 'utf8')) as { game_id: number | null; name: string; slug: string; display_name: string; slot_type: string | null; rarity: string | null }[];
   const coreItemByGameId = new Map(items.filter((i) => i.rarity === 'Epic' && i.slot_type === 'Passive' && i.game_id != null).map((i) => [i.game_id!, i]));
   const itemBySlug = new Map(items.map((i) => [i.slug, i]));
@@ -291,6 +296,7 @@ async function main() {
   // floor shows early data without overstating it.
   const MIN_GOLD_GAMES = 20;
   for (const [slug, roles] of Object.entries(st.heroes)) {
+    if (!catalogSlugs.has(slug)) continue;
     for (const [role, c] of Object.entries(roles)) {
       if (c.n < MIN_ROLE_GAMES) continue;
       (out[slug] ??= {})[role] = {
@@ -342,6 +348,7 @@ async function main() {
   const platBuildByRole: Record<string, Record<string, unknown[]>> = {};
   const baselineByRole: Record<string, Record<string, { all: NW; gold: NW | null; plat: NW | null }>> = {};
   for (const [slug, roles] of Object.entries(st.heroes)) {
+    if (!catalogSlugs.has(slug)) continue;
     const all: Record<string, NW> = {};
     for (const [role, c] of Object.entries(roles)) {
       for (const [k, v] of Object.entries(c.cores ?? {})) { const a = (all[k] ??= { n: 0, w: 0 }); a.n += v.n; a.w += v.w; }
@@ -375,6 +382,7 @@ async function main() {
   const MIN_LINK_GAMES = 20;
   const linkOut: Record<string, Record<string, Record<string, unknown>>> = {};
   for (const [slug, roles] of Object.entries(st.heroes)) {
+    if (!catalogSlugs.has(slug)) continue;
     for (const [role, c] of Object.entries(roles)) {
       if (c.n < MIN_ROLE_GAMES) continue;
       for (const [item, l] of Object.entries(c.links ?? {})) {

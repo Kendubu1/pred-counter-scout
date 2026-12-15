@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { loadAggregates, goldAt, itemPlayRate, heroGames, type AggregateSnapshot } from '../src/aggregates.js';
 import { loadData, type LoadedData } from '../src/data.js';
 import { loadCalibration } from '../src/sim.js';
+import { MATURE } from './patch-age.js';
 
 let agg: AggregateSnapshot;
 let data: LoadedData;
@@ -15,7 +16,7 @@ beforeAll(() => {
 
 describe('aggregate snapshot (match-feed evidence)', () => {
   it('has a meaningful sample', () => {
-    expect(agg.meta.matches).toBeGreaterThan(1000);
+    expect(agg.meta.matches).toBeGreaterThan(MATURE ? 1000 : 0); // patch-age.ts
     expect(Object.keys(agg.heroes).length).toBeGreaterThanOrEqual(50);
   });
 

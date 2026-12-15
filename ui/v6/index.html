@@ -2326,7 +2326,7 @@ function renderHero(a, roleParam) {
   const pend = (typeof PENDING === 'object' && PENDING) ? PENDING[a.slug] : null;
   const pendingBanner = !pend ? '' : `
     <div class="pending-note">
-      ${SIM ? `<b>New hero — kit math only.</b> ${esc(a.name)}'s numbers below come from the
+      ${pend.newHero === false ? `<b>Early patch data.</b> ${esc(a.name)}'s games on this patch are still coming in.` : SIM ? `<b>New hero — kit math only.</b> ${esc(a.name)}'s numbers below come from the
       current-patch catalog and our own simulator, so the build, matchups and
       ability breakdown are real.` : `<b>New hero.</b> ${esc(a.name)}'s abilities below come from the current-patch catalog.`} What is missing is the <b>field layer</b>:
       ${esc(pend.missing.join(', '))}. ${esc(pend.reason.charAt(0).toUpperCase() + pend.reason.slice(1))}.
@@ -2387,7 +2387,7 @@ function renderHero(a, roleParam) {
         // Eternal named with "+0%" beside it reads as a recommendation the
         // math did not actually make.
         if (!hr) {
-          const isNew = (typeof PENDING === 'object' && PENDING) ? !!PENDING[a.slug] : false;
+          const isNew = (typeof PENDING === 'object' && PENDING) ? !!PENDING[a.slug] && PENDING[a.slug].newHero !== false : false;
           const lead = isNew
             ? `no augment or Eternal field evidence yet — ${esc(a.name)} released this patch`
             : 'no augment field evidence for this hero yet (thin sample)';

@@ -80,18 +80,19 @@ async function fetchMissing(jobs: Job[]): Promise<{ fetched: number; missing: st
 
 type Perk = { id: string; data: { slot: string; displayName: string; icon: string | null } | null };
 
-type PredHero = { slug: string; data: { icon: string | null } | null };
+type PredHero = { slug: string | null; data: { icon: string | null; displayName?: string } | null };
 type PredItem = { slug: string | null; data: { icon: string | null; slotType: string | null; isHidden: boolean; displayName?: string } | null };
 
 const ASSET = (hash: string) => `https://pred.gg/assets/${hash}.webp`;
 
 async function catalogJobs(): Promise<Job[]> {
-  const d = await gql<{ heroes: PredHero[]; items: PredItem[] }>('{ heroes { slug data { icon } } items { slug data { icon slotType isHidden displayName } } }');
+  const d = await gql<{ heroes: PredHero[]; items: PredItem[] }>('{ heroes { slug data { icon displayName } } items { slug data { icon slotType isHidden displayName } } }');
   // Same slug fallback as catalog.ts for items pred.gg ships without one.
   for (const i of d.items) if (!i.slug && i.data?.displayName) i.slug = itemSlugFromName(i.data.displayName);
+  for (const h of d.heroes) if (!h.slug && h.data?.displayName) h.slug = itemSlugFromName(h.data.displayName);
   const jobs: Job[] = [];
   for (const h of d.heroes) {
-    if (h.data?.icon) jobs.push({ url: ASSET(h.data.icon), dest: path.join(ROOT, 'ui/img/heroes', `${h.slug}.webp`), label: `hero ${h.slug}` });
+    if (h.slug && h.data?.icon) jobs.push({ url: ASSET(h.data.icon), dest: path.join(ROOT, 'ui/img/heroes', `${h.slug}.webp`), label: `hero ${h.slug}` });
   }
   for (const i of d.items) {
     if (!i.data?.icon || i.data.isHidden) continue;

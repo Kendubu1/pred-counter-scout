@@ -1,0 +1,11 @@
+{
+ "note": "Release-day bridge. pred.gg serves a new patch's matches and lane stats under a new version id before it names that version or publishes the patch's catalog. While no NAMED pred.gg version has an id >= versionId, npm run catalog writes this patch / release time into META.json (the perks window, lane stats and every patch label follow it) and keeps the catalog data itself from the newest named version (META.catalogDataPatch). It switches off by itself once pred.gg names the version; delete the file then.",
+ "patch": "1.19",
+ "versionId": 173,
+ "releasedAt": "2026-12-15T11:00:00.000Z",
+ "evidence": "pred.gg public match stream on 2026-12-15: the last Release-1.18 game ended 10:42 UTC, the first Release-1.19 game started 11:22 UTC (servers down between); version 173 is unnamed with no releaseDate; generalStatistic on version 173 already returns 1.19 ranked games.",
+ "pendingHeroes": {
+  "Celestial": "faith"
+ },
+ "pendingHeroesNote": "Heroes the match stream already plays but pred.gg's catalog has no data for yet (internal name -> our slug). npm run perks counts them in perk-stream.json and the stored lineups from day one; the build files leave them out until the catalog has their kit."
+}

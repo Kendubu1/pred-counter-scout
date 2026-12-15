@@ -572,13 +572,22 @@ ui/patch-1.18.2.html. 1.18.2 is in the 1.18 family, so the lane board does not r
 Releases 2026-12-15. Review: data/patches/1.19.json, data/aggregates/patch-1.19-predictions.json,
 ui/patch-1.19.html. New hero Faith, new items Voidbinder and Helix Treads, Krix and Vermis reworks.
 
-- **23a.** Finish the 1.18.2 perks backfill first (perk-stream.json cursor ~2026-11-26 on 12-13;
-  about 8 more two-hour runs). predgg-augments.json / predgg-builds.json still hold the 1.18
-  Nov 3-23 window (archived in past-patches/1.18/) until a run completes. If 1.19 lands first,
-  the run archives the partial 1.18.2 window and starts 1.19.
-- **23b.** After release: `npm run catalog`, `npm run icons` (replaces the Faith, Voidbinder and
-  Helix Treads placeholders), immobilizing-abilities re-review for any changed CC text, re-pin
-  catalog-asset-audit / effects / kira fixtures, Faith hero profile + kit index, artifacts, copy loop.
+- **23a. [DONE 2026-12-15, by maintainer call]** The 1.18.2 backfill stopped at ~11-26 and 1.19
+  started fresh on release day. 1.18's archive (past-patches/1.18/) is the Nov 3-23 window plus the
+  1.18 lane stats, bans and feed matchups; the partial 1.18.2 window is kept in 1.18.2-partial/.
+- **23b. Release-day bridge (data/catalog/patch-override.json).** pred.gg played 1.19 under version
+  173 on 12-15 with no name, no release date and no 1.19 catalog. The override puts 1.19 / 173 /
+  11:00 UTC into META, currentVersion() and so the perks window and lane board; the catalog data
+  stays 1.18.2 (META.catalogDataPatch). It switches off once pred.gg names 173: delete it then.
+- **23e. When pred.gg publishes the 1.19 catalog** (Faith, Voidbinder, Helix Treads, the balance
+  numbers, the new Krix / Vermis minors and Faith's augments in the perk catalog):
+  `npm run catalog && npm run perkcatalog && npm run icons` (Faith and the two items come through
+  even with slug null now), re-review immobilizing abilities (Faith's Binding Verse root,
+  Benediction stun; every changed CC line), re-pin the catalog fixtures, add Faith to
+  hero-profiles / kit index, then RECOUNT the 1.19 perks window from 11:00 (delete
+  perk-stream.json's state and rerun perks) so Faith's builds and the new perks, counted while
+  their names were unknown, are named. Faith is already counted in perk-stream.json and the
+  stored lineups (patch-override pendingHeroes, internal name Celestial).
 - **23c.** Measured 1.19 win rates next to the predictions after about a week.
 - **23d.** The daily refresh session's runs end in seconds and it did not report the 11-23 catalog
   failure. A failing step in the chain should surface, not leave the site silently stale.

@@ -6146,3 +6146,25 @@ on the draft class, since that is what the ranked lineups count.
 - **The early-patch note fired before release.** Publishing the 1.19 review rewrote
   hero-patch-state.json to 1.19, so the board said it held no 1.19 games two days before 1.19
   existed. hero-patch-state now carries patchDate and the note waits for it.
+
+## 2026-12-15 — Starting 1.19 on release day, before pred.gg published it
+- **pred.gg plays a new patch before it names it.** On release day matches reported
+  Release-1.19 and generalStatistic answered on version 173, but 173 had no name or release
+  date and no 1.19 catalog. Everything keyed on the newest NAMED version stayed on 1.18.2.
+  data/catalog/patch-override.json bridges it (catalog META, currentVersion, the match feed's
+  per-match version) and switches itself off once pred.gg names the version.
+- **Find the cutover in the public stream.** The last 1.18 game ended 10:42 UTC and the first
+  1.19 game started 11:22; the window opens at 11:00, in the gap.
+- **A new hero arrives as a nameless placeholder.** Faith was "Celestial" with slug null and
+  data null. The catalog and icon pulls now derive a hero slug from its display name (the item
+  rule), and the perks count maps pendingHeroes so her day-one games (562 on day one, 526 at
+  support) are not lost; the build files leave her out until she has a kit.
+- **Day-one data breaks size floors, not logic.** Five tests asserted a mature window (1,000+
+  sampled matches, 100+ loadout augments, a tank board per lane); they now wait for 3 days of
+  the patch (test/patch-age.ts). The hero page called 45 returning heroes "New hero" because
+  the flag meant "missing field data"; field-data-pending now carries newHero from the last
+  archived patch's lane stats.
+- pred.gg's perk catalog already carried 1.19 augment text (seven re-pins, all unmodeled) but
+  not the new perks: Faith's augments and the Krix / Vermis minors stay unnamed until it does.
+- Copy: critic found 17 of 89 (2 high: Narbash's Exarch line assumed regen counts as healing;
+  his Idrisil line described Cold Hearted's effect as Icy Touch's).
