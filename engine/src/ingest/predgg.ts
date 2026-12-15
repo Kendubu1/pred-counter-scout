@@ -10,6 +10,8 @@
 // and are NEVER written to the repo. Without them, callers degrade
 // gracefully (return null) and the pipeline stays anonymous-tier.
 
+import { activePatchOverride } from './patch-override.js';
+
 const BASE = 'https://pred.gg';
 const UA = { 'User-Agent': 'pred-counter-scout (github.com/Kendubu1/pred-counter-scout)' };
 
@@ -73,6 +75,9 @@ export async function currentVersion(): Promise<{ id: string; name: string; ids:
   const named = d.versions.filter((v) => v.name);
   const last = named[named.length - 1];
   if (!last) throw new Error('pred.gg: no named versions');
+  // Release day: the new patch's version exists but is not named yet (patch-override.json).
+  const o = activePatchOverride(named.map((v) => v.id));
+  if (o) { cachedVersion = { id: String(o.versionId), name: o.patch, ids: [String(o.versionId)] }; return cachedVersion; }
   const base = (last.name!.match(/^\d+\.\d+/) ?? [last.name!])[0];
   const family = named.filter((v) => (v.name!.match(/^\d+\.\d+/) ?? [v.name!])[0] === base);
   cachedVersion = { id: last.id, name: base, ids: family.map((v) => v.id) };

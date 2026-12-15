@@ -31,6 +31,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { itemSlugFromName } from './catalog-slug.js';
+import { activePatchOverride } from './patch-override.js';
 import { gql, hasCredentials } from './predgg.js';
 import { catalogBaseStat, catalogItemStat } from '../catalog-stats.js';
 
@@ -257,6 +258,9 @@ async function main() {
   writeFileSync(path.join(OUT, 'heroes.json'), JSON.stringify(heroes, null, 1));
   writeFileSync(path.join(OUT, 'items.json'), JSON.stringify(items, null, 1));
 
+  // Release day (patch-override.json): the patch, its release time and its version id
+  // come from the override; the catalog data stays the newest named version's.
+  const ov = activePatchOverride(allVersions.filter((v) => v.name).map((v) => v.id));
   const contentHash = createHash('sha256').update(JSON.stringify(heroes)).update(JSON.stringify(items)).digest('hex').slice(0, 16);
   const metaPath = path.join(OUT, 'META.json');
   let contentChangedAt = new Date().toISOString();
@@ -267,12 +271,13 @@ async function main() {
   writeFileSync(metaPath, JSON.stringify({
     source: 'https://pred.gg (GraphQL catalog: heroes, items)',
     attribution: 'Game data via pred.gg',
-    patch: latest?.name ?? null,
-    patchVersionId: latest ? Number(latest.id) : null,
-    patchReleasedAt: latest?.releaseDate ?? null,
-    patchFamily: family,
-    patchFamilyReleasedAt: familyVersions[0]?.releaseDate ?? null,
-    patchFamilyVersionIds: familyVersions.map((v) => Number(v.id)),
+    patch: ov?.patch ?? latest?.name ?? null,
+    patchVersionId: ov ? ov.versionId : latest ? Number(latest.id) : null,
+    patchReleasedAt: ov?.releasedAt ?? latest?.releaseDate ?? null,
+    patchFamily: ov?.patch ?? family,
+    patchFamilyReleasedAt: ov?.releasedAt ?? familyVersions[0]?.releaseDate ?? null,
+    patchFamilyVersionIds: ov ? [ov.versionId] : familyVersions.map((v) => Number(v.id)),
+    ...(ov ? { catalogDataPatch: latest?.name ?? null, patchOverride: 'data/catalog/patch-override.json: pred.gg has not named this version or published its catalog yet' } : {}),
     fetchedAt: new Date().toISOString(),
     contentHash,
     contentChangedAt,
