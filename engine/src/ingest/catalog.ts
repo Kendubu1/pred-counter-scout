@@ -156,6 +156,10 @@ async function main() {
 
   const heroId = idAssigner(loadPrev('heroes.json'));
   const unknownStats = new Set<string>();
+  // pred.gg lists a new hero before it has data, with slug: null (1.19's Faith arrived as
+  // "Celestial" with neither). When the data lands without a slug, derive it from the
+  // display name the way items do, so the hero is not silently dropped.
+  for (const h of pgHeroes) if (!h.slug && h.data?.displayName) (h as { slug: string }).slug = itemSlugFromName(h.data.displayName);
   const heroes = pgHeroes
     .filter((h) => h.slug && h.data)
     .sort((a, b) => a.slug.localeCompare(b.slug))
