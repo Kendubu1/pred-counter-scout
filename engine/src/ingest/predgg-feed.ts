@@ -21,6 +21,7 @@
 // Needs PREDGG_CLIENT_ID / PREDGG_CLIENT_SECRET. Sequential, delayed, UA via gql().
 
 import { readFileSync } from 'node:fs';
+import { readPatchOverride } from './patch-override.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gql } from './predgg.js';
@@ -55,7 +56,9 @@ const PAGE = 20;
 const ALIASES_PER_REQUEST = 5;
 const DELAY_MS = 300;
 
-const MATCH_FIELDS = `uuid startTime duration gameMode winningTeam version { name }
+const OVERRIDE = readPatchOverride();
+
+const MATCH_FIELDS = `uuid startTime duration gameMode winningTeam version { id name }
   matchPlayers { team role level largestCriticalStrike totalDamageTaken totalDamageMitigated
     goldEarnedAtInterval hero { slug } inventoryItemData { gameId } rating { rank { tierIdx divisionIdx } } }`;
 
@@ -68,7 +71,8 @@ function mapMatch(m: any): FeedMatch {
     game_mode: String(m.gameMode).toLowerCase() === 'standard' ? 'pvp' : String(m.gameMode).toLowerCase(),
     winning_team: String(m.winningTeam ?? '').toLowerCase(),
     game_duration: m.duration ?? 0,
-    version: m.version?.name ?? null,
+    // Release day: pred.gg serves the new patch under an unnamed version (patch-override.json).
+    version: m.version?.name ?? (OVERRIDE && Number(m.version?.id) === OVERRIDE.versionId ? OVERRIDE.patch : null),
     players: (m.matchPlayers ?? []).filter((p: any) => p?.hero?.slug).map((p: any): FeedPlayer => {
       const rk = p.rating?.rank;
       return {
