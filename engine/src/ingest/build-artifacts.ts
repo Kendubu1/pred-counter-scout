@@ -2,7 +2,7 @@
 //   npm run artifacts             (all heroes)
 //   npm run artifacts -- gideon murdock
 
-import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadData } from '../data.js';
@@ -88,7 +88,16 @@ const buildSrc = readAgg('predgg-builds.json');
 const has = (src: { heroes?: Record<string, unknown> }, slug: string): boolean =>
   Object.keys((src.heroes?.[slug] ?? {}) as Record<string, unknown>).length > 0;
 
-const fieldPending: Record<string, { name: string; missing: string[]; matchSample: number; reason: string }> = {};
+// A hero is NEW only when the last archived patch has no lane games for it; everyone else
+// with a missing field is just early in a fresh patch window (1.19 day one: 45 heroes).
+const pastLane = (() => {
+  const dir = path.join(ROOT, 'data/aggregates/past-patches');
+  if (!existsSync(dir)) return null;
+  const key = (p: string) => p.split('.').map((x) => x.padStart(4, '0')).join('.');
+  const last = readdirSync(dir).filter((d) => existsSync(path.join(dir, d, 'predgg-lane-stats.json'))).sort((a, b) => key(a).localeCompare(key(b))).pop();
+  return last ? (JSON.parse(readFileSync(path.join(dir, last, 'predgg-lane-stats.json'), 'utf8')) as { heroes?: Record<string, unknown> }).heroes ?? null : null;
+})();
+const fieldPending: Record<string, { name: string; missing: string[]; matchSample: number; reason: string; newHero: boolean }> = {};
 for (const { slug, name } of index) {
   const missing: string[] = [];
   if (!has(augSrc, slug)) missing.push('augment and Eternal win evidence');
@@ -107,6 +116,7 @@ for (const { slug, name } of index) {
     name,
     missing,
     matchSample,
+    newHero: pastLane ? !pastLane[slug] : true,
     reason: matchSample === 0
       ? 'no games in our committed match sample yet — released after the last field pull'
       : onlyGatedFields

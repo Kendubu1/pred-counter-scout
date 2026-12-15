@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readBuild, readPick, type PickCell } from '../src/build-picks.js';
+import { MATURE } from './patch-age.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const lane: PickCell = {
@@ -57,7 +58,7 @@ describe('picks by build', () => {
   const lo = path.join(ROOT, 'data/artifacts/loadouts/index.json');
   it.skipIf(!existsSync(lo))('committed loadouts: augments in the lane order, each with its own Eternal, crest and ordered build', () => {
     const i = JSON.parse(readFileSync(lo, 'utf8'));
-    expect(i.augments).toBeGreaterThan(100);
+    expect(i.augments).toBeGreaterThan(MATURE ? 100 : 0); // patch-age.ts
     const hero = Object.keys(i.heroes)[0]!;
     const a = JSON.parse(readFileSync(path.join(ROOT, `data/artifacts/loadouts/${hero}.json`), 'utf8'));
     for (const rd of Object.values<any>(a.roles)) {

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BANDS, MIN_GAMES, addGame, eternalEffects, inBand, qualifies, rankTanks, tankAgg, tankStats, type TankAgg } from '../src/tank-builds.js';
+import { MATURE } from './patch-age.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const group = (n: number, wins: number, mit: number, taken: number, deaths: number) => { const a = tankAgg(); for (let k = 0; k < n; k++) addGame(a, mit, taken, deaths, 1800, k < wins); return { agg: a }; };
@@ -41,7 +42,7 @@ it.skipIf(!existsSync(f))('committed board: four rank bands, three lanes, every 
       const bd = d.bands[band.key];
       expect(Object.keys(bd.lanes)).toEqual(['offlane', 'jungle', 'support']);
       for (const l of Object.values<any>(bd.lanes)) {
-        if (band.key === 'all') { expect(l.board.length).toBeGreaterThan(0); expect(l.eternals.length).toBeGreaterThan(0); }
+        if (band.key === 'all' && MATURE) { expect(l.board.length).toBeGreaterThan(0); expect(l.eternals.length).toBeGreaterThan(0); }
         for (const e of l.eternals) if (e.verdict === 'wins more') expect(e.winDelta - e.margin).toBeGreaterThan(0);
         for (let k = 0; k < l.board.length; k++) {
           const b = l.board[k];
