@@ -6755,8 +6755,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -6837,10 +6837,10 @@
    "style": "mixed",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "them": {
@@ -6867,7 +6867,11 @@
       "diver",
       "burst",
       "duelist"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1993,
+      "x": 1.6
+     }
     },
     {
      "slug": "wraith",
@@ -6918,7 +6922,7 @@
     "engage": 1
    },
    "tanks": 1,
-   "gameTanks": 1,
+   "gameTanks": 2,
    "divers": 2,
    "engage": 1,
    "mages": 0,
@@ -6926,10 +6930,10 @@
    "style": "brawl",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "tankEdge": {
@@ -6948,8 +6952,8 @@
    },
    {
     "id": "tank-count",
-    "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (1 v 1)."
+    "ok": false,
+    "text": "Matched their tank heroes in the draft (1 v 1), but were out-tanked in the game. In the game, counting heroes who played as tanks: 1 v 2. Theirs: Scarlett (1,993 mitigated a minute, 1.6x an average jungler's)."
    },
    {
     "id": "divers",
@@ -6978,26 +6982,26 @@
    "reason": "Kwang is a second diver",
    "options": [
     {
-     "slug": "kaelen",
-     "name": "Kaelen",
-     "wr": 54.7,
-     "n": 7884
-    },
-    {
-     "slug": "riktor",
-     "name": "Riktor",
-     "wr": 51.3,
-     "n": 5522
-    },
-    {
      "slug": "steel",
      "name": "Steel",
-     "wr": 50.6,
-     "n": 11353
+     "wr": 49.7,
+     "n": 435
+    },
+    {
+     "slug": "aurora",
+     "name": "Aurora",
+     "wr": 47.1,
+     "n": 505
+    },
+    {
+     "slug": "sevarog",
+     "name": "Sevarog",
+     "wr": 45.9,
+     "n": 340
     }
    ]
   },
-  "summary": "Draft: 1 tank, 2 divers vs their 1 tank, 2 divers. In 1.18 ranked, our shape won 49.7% and theirs 49.7%."
+  "summary": "Draft: 1 tank, 2 divers vs their 1 tank, 2 divers. In 1.19 ranked, our shape won 54% and theirs 54%. Scarlett played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -7291,17 +7295,88 @@
    "hero": "Wraith",
    "slug": "wraith",
    "takedowns": 15,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Mystic Marksman",
+     "text": "Knock, Knock! deals Magical Damage instead.",
+     "ability": {
+      "name": "Knock, Knock!",
+      "key": "RMB",
+      "what": "Fire a long-range sniper shot that deals 20/35/50/65/80 (+110%)(+70%) physical damage to the first Enemy Unit hit.",
+      "cd": 6,
+      "cdHaste": 4.7
+     },
+     "numbers": [],
+     "field": {
+      "wr": 34.8,
+      "n": 138,
+      "share": 33,
+      "base": 45.7,
+      "verdict": "below"
+     },
+     "plain": "Knock, Knock! deals magic damage instead of physical. Builds Wraith around magical power, where the sniper shot ignores physical armor stacks."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Demiurge",
+     "text": "Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 40,
+      "n": 40,
+      "share": 10,
+      "base": 45.7,
+      "verdict": "below"
+     },
+     "plain": "Boosts the stats your items give and their damage effects. A generic build-amplifier with no special Wraith link."
+    },
+    {
+     "kind": "minor",
+     "name": "Bio-Mechanical Fusion",
+     "text": "Gain +1 Physical Power per 8 Magical Power you possess.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "minor",
+     "name": "Bloatware",
+     "text": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "A bit more damage and damage reduction per item owned. A generic late-game stat pick."
+    },
+    {
+     "kind": "crest",
+     "name": "Typhoon",
+     "text": "Cyclone: On Successful Basic Attacks: Gain a stack of Cyclone On-Hit for 3s. Each stack increases your Attack Speed by 3 (+3%)%. Stacks up to 4 times. Mirage: When at 4 stacks of Cyclone: Dash a short distance.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "Basic attacks stack attack speed, and at full stacks you dash. Gives Wraith a repositioning dash during sustained fights."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Soulbinder",
       "amount": 20,
+      "note": "bought at 8:22",
       "kind": "item",
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 8:22"
+     },
+     {
+      "what": "Typhoon",
+      "amount": 8,
+      "note": "crest",
+      "kind": "crest",
+      "how": "+8 ability haste"
      }
     ],
-    "total": 20,
+    "total": 28,
     "fightBonus": null,
     "ultOnly": 0
    },
@@ -7309,20 +7384,30 @@
     "name": "Back It Up!",
     "base": 95,
     "rank": 3,
-    "rankKnown": false,
-    "endGame": 79.2,
+    "rankKnown": true,
+    "endGame": 74.2,
     "inFight": null
    },
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 1,183 hero damage a minute, more than 76% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings.",
-    "Back It Up! at top rank: 95s base, about 79.2s by the end (17% shorter) from 20 ability haste: Soulbinder 20.",
+    "Lead story: Damage well above normal. 1,183 hero damage a minute, more than 80% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings.",
+    "Back It Up! at rank 3: 95s base, about 74.2s by the end (22% shorter) from 28 ability haste: Soulbinder 20, Typhoon 8.",
     "Wraith dealt 35,499 hero damage, 32% of their team's, with +0 physical power from items.",
     "Soulbinder (item): Damage Heroes from afar with Abilities: Deal 8% bonus Damage. Activates at 1450+ Range.",
     "Caustica (item): On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage.",
     "Wraith Leggings (item): Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage.",
-    "Stack (Every ability hit set off): 2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 20 ability haste brought them back 17% sooner: more casts, more triggers.",
+    "Demiurge (Eternal): Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%.",
+    "Bloatware (Eternal minor): Gain 0.5% increased Damage and 0.75% Damage Reduction per Item.",
+    "Toughness: +100 health; took 21,007 damage, mitigated 9,755, died 4 times.",
+    "Loadout augment Mystic Marksman: Knock, Knock! deals magic damage instead of physical. Builds Wraith around magical power, where the sniper shot ignores physical armor stacks. (game text: Knock, Knock! deals Magical Damage instead.) (changes Knock, Knock!, 4.7s cooldown with their haste) Field: 34.8% in 138 games, 33% of picks, below the hero-role's 45.7%.",
+    "Loadout Eternal Demiurge: Boosts the stats your items give and their damage effects. A generic build-amplifier with no special Wraith link. (game text: Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%.) Field: 40% in 40 games, 10% of picks, below the hero-role's 45.7%.",
+    "Loadout minor Bio-Mechanical Fusion: Gain +1 Physical Power per 8 Magical Power you possess.",
+    "Loadout minor Bloatware: A bit more damage and damage reduction per item owned. A generic late-game stat pick. (game text: Gain 0.5% increased Damage and 0.75% Damage Reduction per Item.)",
+    "Loadout crest Typhoon: Basic attacks stack attack speed, and at full stacks you dash. Gives Wraith a repositioning dash during sustained fights. (game text: Cyclone: On Successful Basic Attacks: Gain a stack of Cyclone On-Hit for 3s. Each stack increases your Attack Speed by 3 (+3%)%. Stacks up to 4 times. Mirage: When at 4 stacks of Cyclone: Dash a short distance.)",
+    "Stack (Every ability hit set off): 2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 28 ability haste brought them back 22% sooner: more casts, more triggers.",
+    "Stack (Kept alive in fights): 2 effects on one trigger: Caustica, Bloatware. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "The Eternal was part of it: Demiurge (Bio-Mechanical Fusion + Bloatware) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 2 of the 4 players Wraith killed built physical armor (Kwang, Serath). Anti-heal on Serath. We killed Wraith 4 times.",
     "Copy it? Too few Wraith midlane games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
@@ -7331,8 +7416,8 @@
      "name": "Back It Up!",
      "base": 95,
      "rank": 3,
-     "rankKnown": false,
-     "endGame": 79.2,
+     "rankKnown": true,
+     "endGame": 74.2,
      "inFight": null
     },
     "takedowns": {
@@ -7347,7 +7432,13 @@
       "name": "Soulbinder",
       "kind": "item",
       "amount": 20,
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 8:22"
+     },
+     {
+      "name": "Typhoon",
+      "kind": "crest",
+      "amount": 8,
+      "how": "+8 ability haste"
      }
     ],
     "fight": null,
@@ -7369,52 +7460,67 @@
        "more": 0,
        "diedTo": 4,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 18699,
+        "total": 26355
+       }
       },
       {
        "name": "GLockWitDaSwitch",
        "hero": "Kwang",
-       "armor": 194,
-       "after": 194,
+       "armor": 187,
+       "after": 187,
        "more": 0,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 21703,
+        "total": 31664
+       }
       },
       {
        "name": "Mr_Meat31",
        "hero": "Murdock",
-       "armor": 110,
-       "after": 110,
+       "armor": 103,
+       "after": 103,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 12047,
+        "total": 15589
+       }
       },
       {
        "name": "Cuban Noobster",
        "hero": "Serath",
-       "armor": 150,
-       "after": 150,
+       "armor": 144,
+       "after": 144,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 10369,
+        "total": 17710
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Adele",
-       "armor": 178,
-       "after": 178,
+       "armor": 158,
+       "after": 158,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 14,
+       "levelKnown": true,
+       "taken": {
+        "type": 15431,
+        "total": 21188
+       }
       }
      ],
      "level": 17,
@@ -7433,6 +7539,16 @@
        "name": "Wraith Leggings",
        "kind": "item",
        "how": "Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage."
+      },
+      {
+       "name": "Demiurge",
+       "kind": "Eternal",
+       "how": "Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%."
+      },
+      {
+       "name": "Bloatware",
+       "kind": "Eternal minor",
+       "how": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item."
       }
      ],
      "items": [
@@ -7475,14 +7591,21 @@
       "share": 32
      },
      "sustain": null,
-     "tough": null
+     "tough": {
+      "stats": [
+       "+100 health"
+      ],
+      "taken": 21007,
+      "mitigated": 9755,
+      "deaths": 4
+     }
     },
     "powerLesson": null,
     "story": {
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "1,183 hero damage a minute, more than 76% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings."
+      "text": "1,183 hero damage a minute, more than 80% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings."
      },
      "tabs": [
       "damage",
@@ -7492,23 +7615,23 @@
      "vsNorm": {
       "dpm": {
        "value": 1183.3,
-       "pct": 76
+       "pct": 80
       },
       "share": {
        "value": 0.32,
-       "pct": 84
+       "pct": 82
       },
       "kp": {
        "value": 0.52,
-       "pct": 68
+       "pct": 70
       },
       "dp10": {
        "value": 1.33,
-       "pct": 42
+       "pct": 33
       },
       "gpm": {
        "value": 528.97,
-       "pct": 62
+       "pct": 70
       },
       "hpm": {
        "value": 103.17,
@@ -7516,10 +7639,10 @@
       },
       "mpm": {
        "value": 325.17,
-       "pct": 23
+       "pct": 35
       }
      },
-     "normN": 2868
+     "normN": 420
     },
     "worked": {
      "stacks": [
@@ -7538,10 +7661,27 @@
          "text": "Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage."
         }
        ],
-       "text": "2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 20 ability haste brought them back 17% sooner: more casts, more triggers."
+       "text": "2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 28 ability haste brought them back 22% sooner: more casts, more triggers."
+      },
+      {
+       "family": "tough",
+       "title": "Kept alive in fights",
+       "members": [
+        {
+         "name": "Caustica",
+         "kind": "item",
+         "text": "Ignore 35% of Magical Armor."
+        },
+        {
+         "name": "Bloatware",
+         "kind": "Eternal minor",
+         "text": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item."
+        }
+       ],
+       "text": "2 effects on one trigger: Caustica, Bloatware. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Demiurge (Bio-Mechanical Fusion + Bloatware) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
      "countered": [
       {
        "ok": false,
@@ -7561,7 +7701,70 @@
       "text": "Too few Wraith midlane games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Mystic Marksman",
+      "text": "Knock, Knock! deals Magical Damage instead.",
+      "ability": {
+       "name": "Knock, Knock!",
+       "key": "RMB",
+       "what": "Fire a long-range sniper shot that deals 20/35/50/65/80 (+110%)(+70%) physical damage to the first Enemy Unit hit.",
+       "cd": 6,
+       "cdHaste": 4.7
+      },
+      "numbers": [],
+      "field": {
+       "wr": 34.8,
+       "n": 138,
+       "share": 33,
+       "base": 45.7,
+       "verdict": "below"
+      },
+      "plain": "Knock, Knock! deals magic damage instead of physical. Builds Wraith around magical power, where the sniper shot ignores physical armor stacks."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Demiurge",
+      "text": "Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 40,
+       "n": 40,
+       "share": 10,
+       "base": 45.7,
+       "verdict": "below"
+      },
+      "plain": "Boosts the stats your items give and their damage effects. A generic build-amplifier with no special Wraith link."
+     },
+     {
+      "kind": "minor",
+      "name": "Bio-Mechanical Fusion",
+      "text": "Gain +1 Physical Power per 8 Magical Power you possess.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "minor",
+      "name": "Bloatware",
+      "text": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "A bit more damage and damage reduction per item owned. A generic late-game stat pick."
+     },
+     {
+      "kind": "crest",
+      "name": "Typhoon",
+      "text": "Cyclone: On Successful Basic Attacks: Gain a stack of Cyclone On-Hit for 3s. Each stack increases your Attack Speed by 3 (+3%)%. Stacks up to 4 times. Mirage: When at 4 stacks of Cyclone: Dash a short distance.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "Basic attacks stack attack speed, and at full stacks you dash. Gives Wraith a repositioning dash during sustained fights."
+     }
+    ]
    },
    "power": {
     "type": "physical",
@@ -7580,52 +7783,67 @@
       "more": 0,
       "diedTo": 4,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 18699,
+       "total": 26355
+      }
      },
      {
       "name": "GLockWitDaSwitch",
       "hero": "Kwang",
-      "armor": 194,
-      "after": 194,
+      "armor": 187,
+      "after": 187,
       "more": 0,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 21703,
+       "total": 31664
+      }
      },
      {
       "name": "Mr_Meat31",
       "hero": "Murdock",
-      "armor": 110,
-      "after": 110,
+      "armor": 103,
+      "after": 103,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 12047,
+       "total": 15589
+      }
      },
      {
       "name": "Cuban Noobster",
       "hero": "Serath",
-      "armor": 150,
-      "after": 150,
+      "armor": 144,
+      "after": 144,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 10369,
+       "total": 17710
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Adele",
-      "armor": 178,
-      "after": 178,
+      "armor": 158,
+      "after": 158,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 14,
+      "levelKnown": true,
+      "taken": {
+       "type": 15431,
+       "total": 21188
+      }
      }
     ],
     "level": 17,
@@ -7644,6 +7862,16 @@
       "name": "Wraith Leggings",
       "kind": "item",
       "how": "Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage."
+     },
+     {
+      "name": "Demiurge",
+      "kind": "Eternal",
+      "how": "Increase stats gained from Items (excluding passives) by 10%, and damage dealt by Item Effects by 10%."
+     },
+     {
+      "name": "Bloatware",
+      "kind": "Eternal minor",
+      "how": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item."
      }
     ],
     "items": [
@@ -7686,13 +7914,20 @@
      "share": 32
     },
     "sustain": null,
-    "tough": null
+    "tough": {
+     "stats": [
+      "+100 health"
+     ],
+     "taken": 21007,
+     "mitigated": 9755,
+     "deaths": 4
+    }
    },
    "story": {
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "1,183 hero damage a minute, more than 76% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings."
+     "text": "1,183 hero damage a minute, more than 80% of Wraith mid players this patch (32% of the team's). The damage came from Soulbinder, Caustica, Wraith Leggings."
     },
     "tabs": [
      "damage",
@@ -7702,23 +7937,23 @@
     "vsNorm": {
      "dpm": {
       "value": 1183.3,
-      "pct": 76
+      "pct": 80
      },
      "share": {
       "value": 0.32,
-      "pct": 84
+      "pct": 82
      },
      "kp": {
       "value": 0.52,
-      "pct": 68
+      "pct": 70
      },
      "dp10": {
       "value": 1.33,
-      "pct": 42
+      "pct": 33
      },
      "gpm": {
       "value": 528.97,
-      "pct": 62
+      "pct": 70
      },
      "hpm": {
       "value": 103.17,
@@ -7726,10 +7961,10 @@
      },
      "mpm": {
       "value": 325.17,
-      "pct": 23
+      "pct": 35
      }
     },
-    "normN": 2868
+    "normN": 420
    },
    "worked": {
     "stacks": [
@@ -7748,10 +7983,27 @@
         "text": "Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage."
        }
       ],
-      "text": "2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 20 ability haste brought them back 17% sooner: more casts, more triggers."
+      "text": "2 effects on one trigger: Caustica, Wraith Leggings. Wraith has 2 damaging abilities, and 28 ability haste brought them back 22% sooner: more casts, more triggers."
+     },
+     {
+      "family": "tough",
+      "title": "Kept alive in fights",
+      "members": [
+       {
+        "name": "Caustica",
+        "kind": "item",
+        "text": "Ignore 35% of Magical Armor."
+       },
+       {
+        "name": "Bloatware",
+        "kind": "Eternal minor",
+        "text": "Gain 0.5% increased Damage and 0.75% Damage Reduction per Item."
+       }
+      ],
+      "text": "2 effects on one trigger: Caustica, Bloatware. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Demiurge (Bio-Mechanical Fusion + Bloatware) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "countered": [
      {
       "ok": false,
@@ -7777,10 +8029,162 @@
     "nemesis",
     "standout"
    ],
-   "score": 0.72
+   "score": 0.73
   }
  },
- "damageMix": null,
+ "damageMix": {
+  "us": {
+   "physical": 44844,
+   "magical": 49531,
+   "true": 21661,
+   "total": 116036
+  },
+  "them": {
+   "physical": 77911,
+   "magical": 27327,
+   "true": 6228,
+   "total": 111466
+  },
+  "trueFrom": [
+   {
+    "hero": "Adele",
+    "us": true,
+    "amount": 9726,
+    "share": 73,
+    "from": [
+     {
+      "name": "Seeds of Dominion",
+      "kind": "augment"
+     },
+     {
+      "name": "Acacia",
+      "kind": "ability"
+     },
+     {
+      "name": "Imperial Lash",
+      "kind": "ability"
+     },
+     {
+      "name": "Royal Flourish",
+      "kind": "ability"
+     },
+     {
+      "name": "Iron Rose",
+      "kind": "ability"
+     },
+     {
+      "name": "Queen’s Garden",
+      "kind": "ability"
+     },
+     {
+      "name": "Crown of Thorns",
+      "kind": "ability"
+     }
+    ]
+   },
+   {
+    "hero": "Kwang",
+    "us": true,
+    "amount": 6041,
+    "share": 22,
+    "from": [
+     {
+      "name": "Light of the Heavens",
+      "kind": "ability"
+     }
+    ]
+   },
+   {
+    "hero": "Serath",
+    "us": true,
+    "amount": 5060,
+    "share": 24,
+    "from": [
+     {
+      "name": "Weald",
+      "kind": "Eternal"
+     },
+     {
+      "name": "Heresy",
+      "kind": "ability"
+     }
+    ]
+   },
+   {
+    "hero": "Wraith",
+    "us": false,
+    "amount": 2605,
+    "share": 7,
+    "from": []
+   },
+   {
+    "hero": "Legion",
+    "us": false,
+    "amount": 1270,
+    "share": 6,
+    "from": [
+     {
+      "name": "Weald",
+      "kind": "Eternal"
+     }
+    ]
+   },
+   {
+    "hero": "Riktor",
+    "us": false,
+    "amount": 782,
+    "share": 8,
+    "from": []
+   }
+  ],
+  "armor": {
+   "us": {
+    "faced": "physical",
+    "physical": [
+     "Serath",
+     "Adele",
+     "Kwang"
+    ],
+    "magical": [
+     "Adele",
+     "Kwang"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 180,
+     "magical": 105
+    }
+   },
+   "them": {
+    "faced": "mixed",
+    "physical": [
+     "Riktor",
+     "Scarlett"
+    ],
+    "magical": [
+     "Riktor"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 255,
+     "magical": 40
+    }
+   }
+  },
+  "field": {
+   "us": {
+    "wr": 49.9,
+    "n": 2383,
+    "band": "40-50% magical"
+   },
+   "them": {
+    "wr": 51.8,
+    "n": 1473,
+    "band": "20-30% magical"
+   },
+   "best": "30-40% magical (52.1% win)"
+  }
+ },
  "buildNotes": [
   {
    "pid": "7c8ab99c-31c5-4ea5-a6fa-e0d6417c3f1b",
@@ -7789,17 +8193,11 @@
    "lane": {
     "opp": "Legion",
     "oppSlug": "legion",
-    "wr": 45.8,
-    "n": 1833
+    "wr": 48.9,
+    "n": 89
    },
    "adapt": [],
-   "needs": [
-    {
-     "why": "Legion wins this lane 54.2% of the time",
-     "answer": "physical armor",
-     "has": false
-    }
-   ],
+   "needs": [],
    "core": {
     "items": [
      {
@@ -7808,9 +8206,9 @@
       "has": true
      },
      {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
-      "has": false
+      "slug": "vanquisher",
+      "name": "Vanquisher",
+      "has": true
      },
      {
       "slug": "imperator",
@@ -7818,8 +8216,8 @@
       "has": true
      }
     ],
-    "wr": 60.4,
-    "n": 712
+    "wr": 60.5,
+    "n": 76
    },
    "coreVs": {
     "vs": "Legion",
@@ -7840,10 +8238,10 @@
       "has": true
      }
     ],
-    "wr": 52.8,
-    "n": 159,
-    "pairN": 1165,
-    "pairWr": 45.3,
+    "wr": 75,
+    "n": 20,
+    "pairN": 183,
+    "pairWr": 51.9,
     "basis": "most played"
    },
    "built": [
@@ -7869,12 +8267,7 @@
    "pid": "a0c393cc-1437-4bdc-8168-64676ce2166c",
    "hero": "Serath",
    "role": "jungle",
-   "lane": {
-    "opp": "Scarlett",
-    "oppSlug": "scarlett",
-    "wr": 53.2,
-    "n": 233
-   },
+   "lane": null,
    "adapt": [],
    "needs": [],
    "core": {
@@ -7885,18 +8278,18 @@
       "has": true
      },
      {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
+      "slug": "spectra",
+      "name": "Spectra",
       "has": true
      },
      {
-      "slug": "storm-breaker",
-      "name": "Storm Breaker",
-      "has": true
+      "slug": "tyranny",
+      "name": "Tyranny",
+      "has": false
      }
     ],
-    "wr": 64.5,
-    "n": 220
+    "wr": 66,
+    "n": 50
    },
    "coreVs": null,
    "built": [
@@ -7929,10 +8322,41 @@
    "lane": {
     "opp": "Wraith",
     "oppSlug": "wraith",
-    "wr": 51.5,
-    "n": 401
+    "wr": 48.2,
+    "n": 23
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "azure-core",
+     "name": "Azure Core",
+     "into": 85,
+     "usual": 75,
+     "wr": 51.6,
+     "n": 616,
+     "has": true,
+     "vs": "Wraith"
+    },
+    {
+     "slug": "combustion",
+     "name": "Combustion",
+     "into": 90,
+     "usual": 80,
+     "wr": 52.5,
+     "n": 644,
+     "has": false,
+     "vs": "Wraith"
+    },
+    {
+     "slug": "wraith-leggings",
+     "name": "Wraith Leggings",
+     "into": 55,
+     "usual": 46,
+     "wr": 54.9,
+     "n": 317,
+     "has": true,
+     "vs": "Wraith"
+    }
+   ],
    "needs": [
     {
      "why": "Wraith kept killing Gideon",
@@ -7953,39 +8377,15 @@
       "has": false
      },
      {
-      "slug": "oblivion-crown",
-      "name": "Oblivion Crown",
-      "has": true
-     }
-    ],
-    "wr": 65.2,
-    "n": 247
-   },
-   "coreVs": {
-    "vs": "Wraith",
-    "items": [
-     {
-      "slug": "azure-core",
-      "name": "Azure Core",
-      "has": true
-     },
-     {
-      "slug": "combustion",
-      "name": "Combustion",
-      "has": false
-     },
-     {
       "slug": "wraith-leggings",
       "name": "Wraith Leggings",
       "has": true
      }
     ],
-    "wr": 53.9,
-    "n": 89,
-    "pairN": 345,
-    "pairWr": 52.5,
-    "basis": "most played"
+    "wr": 57.1,
+    "n": 163
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "azure-core",
@@ -8012,32 +8412,49 @@
    "lane": {
     "opp": "Riktor",
     "oppSlug": "riktor",
-    "wr": 50.5,
-    "n": 881
+    "wr": 47.3,
+    "n": 37
    },
-   "adapt": [],
-   "needs": [],
-   "core": {
-    "items": [
-     {
-      "slug": "dynamo",
-      "name": "Dynamo",
-      "has": false
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
-      "has": false
-     },
-     {
-      "slug": "vortex-stone",
-      "name": "Vortex Stone",
-      "has": false
-     }
-    ],
-    "wr": 66.2,
-    "n": 77
-   },
+   "adapt": [
+    {
+     "slug": "tainted-bastion",
+     "name": "Tainted Bastion",
+     "into": 14,
+     "usual": 3,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Riktor"
+    },
+    {
+     "slug": "vortex-stone",
+     "name": "Vortex Stone",
+     "into": 27,
+     "usual": 18,
+     "wr": 58.5,
+     "n": 53,
+     "has": false,
+     "vs": "Riktor"
+    },
+    {
+     "slug": "forticus",
+     "name": "Forticus",
+     "into": 41,
+     "usual": 33,
+     "wr": 48.1,
+     "n": 104,
+     "has": false,
+     "vs": "Riktor"
+    }
+   ],
+   "needs": [
+    {
+     "why": "Riktor wins this lane 52.7% of the time",
+     "answer": "magical armor",
+     "has": true
+    }
+   ],
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -8061,38 +8478,49 @@
    "lane": {
     "opp": "Greystone",
     "oppSlug": "greystone",
-    "wr": 46.8,
-    "n": 602
+    "wr": 46.1,
+    "n": 20
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "magnify",
+     "name": "Magnify",
+     "into": 76,
+     "usual": 57,
+     "wr": 49.8,
+     "n": 213,
+     "has": false,
+     "vs": "Greystone"
+    },
+    {
+     "slug": "oathkeeper",
+     "name": "Oathkeeper",
+     "into": 50,
+     "usual": 38,
+     "wr": 55.3,
+     "n": 132,
+     "has": true,
+     "vs": "Greystone"
+    },
+    {
+     "slug": "golems-gift",
+     "name": "Golem's Gift",
+     "into": 26,
+     "usual": 16,
+     "wr": 51.7,
+     "n": 58,
+     "has": true,
+     "vs": "Greystone"
+    }
+   ],
    "needs": [
     {
-     "why": "Greystone wins this lane 53.2% of the time",
+     "why": "Greystone wins this lane 53.9% of the time",
      "answer": "physical armor",
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "magnify",
-      "name": "Magnify",
-      "has": false
-     },
-     {
-      "slug": "oathkeeper",
-      "name": "Oathkeeper",
-      "has": true
-     },
-     {
-      "slug": "flux-matrix",
-      "name": "Flux Matrix",
-      "has": false
-     }
-    ],
-    "wr": 58.8,
-    "n": 102
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {

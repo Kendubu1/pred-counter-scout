@@ -6740,8 +6740,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -6823,10 +6823,10 @@
    "style": "mixed",
    "shape": "2t1d",
    "shapeWr": {
-    "n": 23452,
-    "w": 12383,
-    "wr": 52.8,
-    "ci95": 0.6
+    "n": 295,
+    "w": 154,
+    "wr": 52.2,
+    "ci95": 5.7
    }
   },
   "them": {
@@ -6886,7 +6886,11 @@
       "diver",
       "engage",
       "control"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1402,
+      "x": 2.2
+     }
     }
    ],
    "balance": {
@@ -6899,7 +6903,7 @@
     "dps": 2
    },
    "tanks": 1,
-   "gameTanks": 1,
+   "gameTanks": 2,
    "divers": 2,
    "engage": 2,
    "mages": 1,
@@ -6907,19 +6911,19 @@
    "style": "brawl",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "tankEdge": {
    "diff": 1,
-   "wr": 52.1
+   "wr": 50.6
   },
   "diverEdge": {
    "diff": -1,
-   "wr": 51.7
+   "wr": 48.8
   },
   "checks": [
    {
@@ -6930,7 +6934,7 @@
    {
     "id": "tank-count",
     "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (2 v 1)."
+    "text": "Matched or beat their tank heroes in the draft (2 v 1). In the game, counting heroes who played as tanks: 2 v 2. Theirs: Grux (1,402 mitigated a minute, 2.2x an average support's)."
    },
    {
     "id": "divers",
@@ -6954,7 +6958,7 @@
    }
   ],
   "swap": null,
-  "summary": "Draft: 2 tanks, 1 diver vs their 1 tank, 2 divers. In 1.18 ranked, our shape won 52.8% and theirs 49.7%."
+  "summary": "Draft: 2 tanks, 1 diver vs their 1 tank, 2 divers. In 1.19 ranked, our shape won 52.2% and theirs 54%. Grux played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -7156,13 +7160,19 @@
    "pid": "05f4ec0e-f3d3-4bc7-8461-fac8cf3ebe26",
    "hero": "Skylar",
    "role": "carry",
-   "lane": {
-    "opp": "Kira",
-    "oppSlug": "kira",
-    "wr": 48.3,
-    "n": 482
-   },
-   "adapt": [],
+   "lane": null,
+   "adapt": [
+    {
+     "slug": "scattershot",
+     "name": "Scattershot",
+     "into": 29,
+     "usual": 21,
+     "wr": 64.1,
+     "n": 153,
+     "has": false,
+     "vs": "Kira"
+    }
+   ],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Grux, Kira, Greystone)",
@@ -7171,28 +7181,6 @@
     }
    ],
    "core": {
-    "items": [
-     {
-      "slug": "lightning-hawk",
-      "name": "Lightning Hawk",
-      "has": false
-     },
-     {
-      "slug": "scattershot",
-      "name": "Scattershot",
-      "has": false
-     },
-     {
-      "slug": "equinox",
-      "name": "Equinox",
-      "has": false
-     }
-    ],
-    "wr": 52.9,
-    "n": 527
-   },
-   "coreVs": {
-    "vs": "Kira",
     "items": [
      {
       "slug": "plasma-blade",
@@ -7210,12 +7198,10 @@
       "has": false
      }
     ],
-    "wr": 45.6,
-    "n": 57,
-    "pairN": 402,
-    "pairWr": 45.5,
-    "basis": "most played"
+    "wr": 56.8,
+    "n": 88
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "plasma-blade",
@@ -7246,19 +7232,19 @@
    "lane": {
     "opp": "Grux",
     "oppSlug": "grux",
-    "wr": 51.6,
-    "n": 409
+    "wr": 49.3,
+    "n": 21
    },
    "adapt": [
     {
-     "slug": "tainted-guard",
-     "name": "Tainted Guard",
-     "into": 45,
-     "usual": 29,
-     "wr": 52.7,
-     "n": 7747,
-     "has": false,
-     "vs": "Grux"
+     "slug": "dynamo",
+     "name": "Dynamo",
+     "into": 48,
+     "usual": 39,
+     "wr": 61.8,
+     "n": 309,
+     "has": true,
+     "vs": "Iggy & Scorch"
     }
    ],
    "needs": [
@@ -7276,23 +7262,23 @@
    "core": {
     "items": [
      {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
+      "slug": "xenia",
+      "name": "Xenia",
       "has": false
      },
      {
-      "slug": "forticus",
-      "name": "Forticus",
-      "has": false
+      "slug": "dynamo",
+      "name": "Dynamo",
+      "has": true
      },
      {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
+      "slug": "gaia-greaves",
+      "name": "Gaia Greaves",
       "has": false
      }
     ],
-    "wr": 63.9,
-    "n": 155
+    "wr": 71.2,
+    "n": 52
    },
    "coreVs": null,
    "built": [
@@ -7318,12 +7304,7 @@
    "pid": "10edbf65-457d-48d0-9151-9df5b4fcb40a",
    "hero": "Yin",
    "role": "jungle",
-   "lane": {
-    "opp": "Aurora",
-    "oppSlug": "aurora",
-    "wr": 48.6,
-    "n": 246
-   },
+   "lane": null,
    "adapt": [],
    "needs": [
     {
@@ -7337,27 +7318,7 @@
      "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "sky-splitter",
-      "name": "Sky Splitter",
-      "has": true
-     },
-     {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
-      "has": true
-     },
-     {
-      "slug": "onixian-quiver",
-      "name": "Onixian Quiver",
-      "has": true
-     }
-    ],
-    "wr": 58.5,
-    "n": 147
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -7386,46 +7347,47 @@
    "pid": "f0bb63e4-0dac-4254-80b1-b18226717021",
    "hero": "Neon",
    "role": "midlane",
-   "lane": {
-    "opp": "Iggy & Scorch",
-    "oppSlug": "iggy-scorch",
-    "wr": 47.4,
-    "n": 349
-   },
-   "adapt": [],
+   "lane": null,
+   "adapt": [
+    {
+     "slug": "megacosm",
+     "name": "Megacosm",
+     "into": 22,
+     "usual": 7,
+     "wr": null,
+     "n": null,
+     "has": true,
+     "vs": "Iggy & Scorch"
+    },
+    {
+     "slug": "caustica",
+     "name": "Caustica",
+     "into": 22,
+     "usual": 9,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Iggy & Scorch"
+    },
+    {
+     "slug": "timewarp",
+     "name": "Timewarp",
+     "into": 33,
+     "usual": 23,
+     "wr": 47.2,
+     "n": 89,
+     "has": false,
+     "vs": "Iggy & Scorch"
+    }
+   ],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Grux, Kira, Greystone)",
      "answer": "anti-heal (Tainted Scepter)",
      "has": false
-    },
-    {
-     "why": "Iggy & Scorch wins this lane 52.6% of the time",
-     "answer": "magical armor",
-     "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "combustion",
-      "name": "Combustion",
-      "has": false
-     },
-     {
-      "slug": "tainted-scepter",
-      "name": "Tainted Scepter",
-      "has": false
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": false
-     }
-    ],
-    "wr": 56.4,
-    "n": 163
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -7457,28 +7419,18 @@
    "lane": {
     "opp": "Greystone",
     "oppSlug": "greystone",
-    "wr": 47.5,
-    "n": 485
+    "wr": 45.3,
+    "n": 26
    },
    "adapt": [
     {
      "slug": "fire-blossom",
      "name": "Fire Blossom",
-     "into": 70,
+     "into": 76,
      "usual": 62,
-     "wr": 48.7,
-     "n": 4527,
+     "wr": 50.3,
+     "n": 191,
      "has": true,
-     "vs": "Greystone"
-    },
-    {
-     "slug": "elafrost",
-     "name": "Elafrost",
-     "into": 32,
-     "usual": 24,
-     "wr": 54.4,
-     "n": 1703,
-     "has": false,
      "vs": "Greystone"
     }
    ],
@@ -7489,57 +7441,13 @@
      "has": true
     },
     {
-     "why": "Greystone wins this lane 52.5% of the time",
+     "why": "Greystone wins this lane 54.7% of the time",
      "answer": "physical armor",
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
-      "has": true
-     },
-     {
-      "slug": "fist-of-razuul",
-      "name": "Fist Of Razuul",
-      "has": false
-     },
-     {
-      "slug": "elafrost",
-      "name": "Elafrost",
-      "has": false
-     }
-    ],
-    "wr": 62.4,
-    "n": 85
-   },
-   "coreVs": {
-    "vs": "Greystone",
-    "items": [
-     {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
-      "has": true
-     },
-     {
-      "slug": "elafrost",
-      "name": "Elafrost",
-      "has": false
-     },
-     {
-      "slug": "fist-of-razuul",
-      "name": "Fist Of Razuul",
-      "has": false
-     }
-    ],
-    "wr": 75,
-    "n": 32,
-    "pairN": 320,
-    "pairWr": 53.1,
-    "basis": "best"
-   },
+   "core": null,
+   "coreVs": null,
    "built": [
     {
      "slug": "tainted-guard",
@@ -7658,10 +7566,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 49.9,
-      "n": 5436,
-      "share": 36,
-      "base": 50.7,
+      "wr": 51.3,
+      "n": 267,
+      "share": 34,
+      "base": 51,
       "verdict": "level"
      },
      "plain": "Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up."
@@ -7673,11 +7581,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 50.7,
-      "n": 11323,
-      "share": 75,
-      "base": 50.7,
-      "verdict": "level"
+      "wr": 52.1,
+      "n": 585,
+      "share": 76,
+      "base": 51,
+      "verdict": "above"
      },
      "plain": "Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting."
     }
@@ -7732,7 +7640,7 @@
     "Timewarp (Chime): Every 8s: Subtract 1s from Non-Ultimate Cooldowns."
    ],
    "lines": [
-    "Lead story: Hard to kill. Died 3 times in 37 minutes, fewer deaths than about 80% of Iggy & Scorch mid players this patch. The build added health and armor.",
+    "Lead story: Hard to kill. Died 3 times in 37 minutes, fewer deaths than about 84% of Iggy & Scorch mid players this patch. The build added health and armor.",
     "Inferno at rank 3: 85s base, about 55.6s by the end (35% shorter) from 53 ability haste: Megacosm 10, Timewarp 25, Tainted Scepter 10, Epoch 8.",
     "17 takedowns (10 kills, 7 assists) fed: Tainted Scepter (Malice).",
     "Timewarp (Chime): Every 8s: Subtract 1s from Non-Ultimate Cooldowns.",
@@ -7746,8 +7654,8 @@
     "Caustica (item): On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage.",
     "Toughness: +450 health; took 20,245 damage, mitigated 11,293, died 3 times.",
     "Lesson: Iggy & Scorch's penetration cut through: Steel took about 30% more magical damage than their armor alone allows (estimate: at level 16 their armor was about 98, about 52 after 11 flat + 35% penetration).",
-    "Loadout augment Hold This!: Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up. (game text: Molotov permanently gains +5 Explosion Damage against Heroes each time its Explosion hits one.) (changes Molotov, 5.2s cooldown with their haste) Field: 49.9% in 5436 games, 36% of picks, level the hero-role's 50.7%.",
-    "Loadout crest Epoch: Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting. (game text: Stasis Device:  Enter Stasis for 2.5s.) Field: 50.7% in 11323 games, 75% of picks, level the hero-role's 50.7%.",
+    "Loadout augment Hold This!: Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up. (game text: Molotov permanently gains +5 Explosion Damage against Heroes each time its Explosion hits one.) (changes Molotov, 5.2s cooldown with their haste) Field: 51.3% in 267 games, 34% of picks, level the hero-role's 51%.",
+    "Loadout crest Epoch: Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting. (game text: Stasis Device:  Enter Stasis for 2.5s.) Field: 52.1% in 585 games, 76% of picks, above the hero-role's 51%.",
     "Stack (Every ability hit set off): 3 effects on one trigger: Megacosm, Wraith Leggings, Caustica. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 53 ability haste brought them back 35% sooner: more casts, more triggers.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Megacosm, Caustica. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Countered? 2 of the 5 players Iggy & Scorch killed built magical armor (Steel, Sevarog). We killed Iggy & Scorch 3 times.",
@@ -7998,7 +7906,7 @@
      "lead": {
       "id": "survival",
       "title": "Hard to kill",
-      "text": "Died 3 times in 37 minutes, fewer deaths than about 80% of Iggy & Scorch mid players this patch. The build added health and armor. It came from Megacosm, Caustica."
+      "text": "Died 3 times in 37 minutes, fewer deaths than about 84% of Iggy & Scorch mid players this patch. The build added health and armor. It came from Megacosm, Caustica."
      },
      "tabs": [
       "alive",
@@ -8008,34 +7916,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1029.14,
-       "pct": 62
+       "pct": 65
       },
       "share": {
        "value": 0.26,
-       "pct": 60
+       "pct": 54
       },
       "kp": {
        "value": 0.53,
-       "pct": 84
+       "pct": 81
       },
       "dp10": {
        "value": 0.81,
-       "pct": 20
+       "pct": 16
       },
       "gpm": {
        "value": 506.57,
-       "pct": 52
+       "pct": 55
       },
       "hpm": {
        "value": 73.03,
-       "pct": 47
+       "pct": 48
       },
       "mpm": {
        "value": 305.22,
-       "pct": 20
+       "pct": 24
       }
      },
-     "normN": 4470
+     "normN": 774
     },
     "worked": {
      "stacks": [
@@ -8109,10 +8017,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 49.9,
-       "n": 5436,
-       "share": 36,
-       "base": 50.7,
+       "wr": 51.3,
+       "n": 267,
+       "share": 34,
+       "base": 51,
        "verdict": "level"
       },
       "plain": "Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up."
@@ -8124,11 +8032,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 50.7,
-       "n": 11323,
-       "share": 75,
-       "base": 50.7,
-       "verdict": "level"
+       "wr": 52.1,
+       "n": 585,
+       "share": 76,
+       "base": 51,
+       "verdict": "above"
       },
       "plain": "Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting."
      }
@@ -8334,7 +8242,7 @@
     "lead": {
      "id": "survival",
      "title": "Hard to kill",
-     "text": "Died 3 times in 37 minutes, fewer deaths than about 80% of Iggy & Scorch mid players this patch. The build added health and armor. It came from Megacosm, Caustica."
+     "text": "Died 3 times in 37 minutes, fewer deaths than about 84% of Iggy & Scorch mid players this patch. The build added health and armor. It came from Megacosm, Caustica."
     },
     "tabs": [
      "alive",
@@ -8344,34 +8252,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1029.14,
-      "pct": 62
+      "pct": 65
      },
      "share": {
       "value": 0.26,
-      "pct": 60
+      "pct": 54
      },
      "kp": {
       "value": 0.53,
-      "pct": 84
+      "pct": 81
      },
      "dp10": {
       "value": 0.81,
-      "pct": 20
+      "pct": 16
      },
      "gpm": {
       "value": 506.57,
-      "pct": 52
+      "pct": 55
      },
      "hpm": {
       "value": 73.03,
-      "pct": 47
+      "pct": 48
      },
      "mpm": {
       "value": 305.22,
-      "pct": 20
+      "pct": 24
      }
     },
-    "normN": 4470
+    "normN": 774
    },
    "worked": {
     "stacks": [
@@ -8436,7 +8344,7 @@
     "threat",
     "standout"
    ],
-   "score": 0.56
+   "score": 0.55
   },
   "aurora": {
    "hero": "Aurora",
@@ -8456,10 +8364,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 53.1,
-      "n": 10434,
-      "share": 70,
-      "base": 52.4,
+      "wr": 52.1,
+      "n": 384,
+      "share": 67,
+      "base": 52.2,
       "verdict": "level"
      },
      "plain": "Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost."
@@ -8471,11 +8379,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.1,
-      "n": 6135,
-      "share": 41,
-      "base": 52.4,
-      "verdict": "level"
+      "wr": 50.3,
+      "n": 199,
+      "share": 35,
+      "base": 52.2,
+      "verdict": "below"
      },
      "plain": "Damages up to 3 nearby heroes every second and heals you. Pop it when you dive in with Glacial Charge and stay in the middle of the fight."
     }
@@ -8526,7 +8434,7 @@
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Hard to kill. Died 2 times in 37 minutes, fewer deaths than about 82% of Aurora jungle players this patch. The build added health and armor and healing off damage.",
+    "Lead story: Damage well above normal. 896 hero damage a minute, more than 86% of Aurora jungle players this patch (22% of the team's). The damage came from Spectral Schematics, Fist Of Razuul, World Breaker.",
     "Cryoseism at rank 3: 110s base, about 67.5s by the end (39% shorter) from 63 ability haste: Magnify 15, Spectral Schematics 20, Fist Of Razuul 20, Tempest 8.",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
     "Aurora dealt 33,145 hero damage, 22% of their team's, with +190 magical power from items.",
@@ -8539,8 +8447,8 @@
     "Glacial Thorns (augment): Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.",
     "Sustain: 8% omnivamp; Fist Of Razuul: When dealing or receiving damage: For the next 3s, generate a stack each second. Upon reaching 4 stacks, Empower your next Basic Attack.; Tempest: Deal 15 (+15%) Damage to 3 nearby Heroes every second for 7s. Heal equal to 35% of the damage dealt. Additional hits against the same Target deal 20% Damage.; 14,877 healing recorded.",
     "Toughness: +1950 health, +50 physical armor, +25% tenacity; took 54,253 damage, mitigated 36,630, died 2 times.",
-    "Loadout augment Glacial Thorns: Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost. (game text: Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.) (changes Glacial Charge, 11s cooldown with their haste) Field: 53.1% in 10434 games, 70% of picks, level the hero-role's 52.4%.",
-    "Loadout crest Tempest: Damages up to 3 nearby heroes every second and heals you. Pop it when you dive in with Glacial Charge and stay in the middle of the fight. (game text: Overcharge:  Deal 15 (+15%) Damage to 3 nearby Heroes every second for 7s. Heal equal to 35% of the damage dealt. Additional hits against the same Target deal 20% Damage.) Field: 52.1% in 6135 games, 41% of picks, level the hero-role's 52.4%.",
+    "Loadout augment Glacial Thorns: Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost. (game text: Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.) (changes Glacial Charge, 11s cooldown with their haste) Field: 52.1% in 384 games, 67% of picks, level the hero-role's 52.2%.",
+    "Loadout crest Tempest: Damages up to 3 nearby heroes every second and heals you. Pop it when you dive in with Glacial Charge and stay in the middle of the fight. (game text: Overcharge:  Deal 15 (+15%) Damage to 3 nearby Heroes every second for 7s. Heal equal to 35% of the damage dealt. Additional hits against the same Target deal 20% Damage.) Field: 50.3% in 199 games, 35% of picks, below the hero-role's 52.2%.",
     "Stack (Healing off the damage): 3 effects on one trigger: Magnify, Fist Of Razuul, Tempest.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Magnify, Fist Of Razuul. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Countered? 1 of the 3 players Aurora killed built magical armor (Steel). Anti-heal on Steel, Yin, Sevarog. We killed Aurora 2 times.",
@@ -8811,46 +8719,46 @@
     "powerLesson": null,
     "story": {
      "lead": {
-      "id": "survival",
-      "title": "Hard to kill",
-      "text": "Died 2 times in 37 minutes, fewer deaths than about 82% of Aurora jungle players this patch. The build added health and armor and healing off damage. It came from Tempest, Magnify, Fist Of Razuul."
+      "id": "damage",
+      "title": "Damage well above normal",
+      "text": "896 hero damage a minute, more than 86% of Aurora jungle players this patch (22% of the team's). The damage came from Spectral Schematics, Fist Of Razuul, World Breaker."
      },
      "tabs": [
-      "alive",
       "damage",
-      "cooldowns"
+      "cooldowns",
+      "alive"
      ],
      "vsNorm": {
       "dpm": {
        "value": 895.81,
-       "pct": 78
+       "pct": 86
       },
       "share": {
        "value": 0.22,
-       "pct": 79
+       "pct": 82
       },
       "kp": {
        "value": 0.66,
-       "pct": 86
+       "pct": 89
       },
       "dp10": {
        "value": 0.54,
-       "pct": 18
+       "pct": 15
       },
       "gpm": {
        "value": 477.68,
-       "pct": 60
+       "pct": 73
       },
       "hpm": {
        "value": 402.08,
-       "pct": 29
+       "pct": 36
       },
       "mpm": {
        "value": 990,
-       "pct": 40
+       "pct": 49
       }
      },
-     "normN": 4071
+     "normN": 573
     },
     "worked": {
      "stacks": [
@@ -8928,10 +8836,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 53.1,
-       "n": 10434,
-       "share": 70,
-       "base": 52.4,
+       "wr": 52.1,
+       "n": 384,
+       "share": 67,
+       "base": 52.2,
        "verdict": "level"
       },
       "plain": "Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost."
@@ -8943,11 +8851,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.1,
-       "n": 6135,
-       "share": 41,
-       "base": 52.4,
-       "verdict": "level"
+       "wr": 50.3,
+       "n": 199,
+       "share": 35,
+       "base": 52.2,
+       "verdict": "below"
       },
       "plain": "Damages up to 3 nearby heroes every second and heals you. Pop it when you dive in with Glacial Charge and stay in the middle of the fight."
      }
@@ -9173,46 +9081,46 @@
    },
    "story": {
     "lead": {
-     "id": "survival",
-     "title": "Hard to kill",
-     "text": "Died 2 times in 37 minutes, fewer deaths than about 82% of Aurora jungle players this patch. The build added health and armor and healing off damage. It came from Tempest, Magnify, Fist Of Razuul."
+     "id": "damage",
+     "title": "Damage well above normal",
+     "text": "896 hero damage a minute, more than 86% of Aurora jungle players this patch (22% of the team's). The damage came from Spectral Schematics, Fist Of Razuul, World Breaker."
     },
     "tabs": [
-     "alive",
      "damage",
-     "cooldowns"
+     "cooldowns",
+     "alive"
     ],
     "vsNorm": {
      "dpm": {
       "value": 895.81,
-      "pct": 78
+      "pct": 86
      },
      "share": {
       "value": 0.22,
-      "pct": 79
+      "pct": 82
      },
      "kp": {
       "value": 0.66,
-      "pct": 86
+      "pct": 89
      },
      "dp10": {
       "value": 0.54,
-      "pct": 18
+      "pct": 15
      },
      "gpm": {
       "value": 477.68,
-      "pct": 60
+      "pct": 73
      },
      "hpm": {
       "value": 402.08,
-      "pct": 29
+      "pct": 36
      },
      "mpm": {
       "value": 990,
-      "pct": 40
+      "pct": 49
      }
     },
-    "normN": 4071
+    "normN": 573
    },
    "worked": {
     "stacks": [
@@ -9281,7 +9189,7 @@
     "nemesis",
     "standout"
    ],
-   "score": 0.72
+   "score": 0.68
   },
   "grux": {
    "hero": "Grux",
@@ -9302,13 +9210,7 @@
      "numbers": [
       "5-11.3% by level: about 11.3% at level 18"
      ],
-     "field": {
-      "wr": 46.7,
-      "n": 229,
-      "share": 39,
-      "base": 46.8,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Once a target has full bleed stacks, you heal off all damage you deal to them. Build stacks with basic attacks, then Double Pain heals you in long duels."
     },
     {
@@ -9317,13 +9219,7 @@
      "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 49.2,
-      "n": 130,
-      "share": 22,
-      "base": 46.8,
-      "verdict": "above"
-     },
+     "field": null,
      "plain": "Shields you and nearby allies, and crowd control on them wears off faster while the shield holds. Pop it as you dive so stuns cut your combo short for less time."
     }
    ],
@@ -9359,7 +9255,6 @@
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Hard to kill. Died 4 times in 37 minutes, fewer deaths than about 82% of Grux support players this patch. The build added health and armor and healing off damage.",
     "Warlord's Challenge at rank 3: 90s base, about 69.2s by the end (23% shorter) from 30 ability haste: Dawnstar 10, Basilisk 20.",
     "Grux dealt 14,025 hero damage, 9% of their team's, with +40 physical power from items.",
     "Dawnstar (item): On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks.",
@@ -9367,8 +9262,8 @@
     "Lust For Blood (augment): Heal for 5-11.3% of damage dealt to Enemies afflicted with Max Bloodlust stacks. Increases with Hero Level.",
     "Sustain: Sanctification: Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity.; 10,501 healing recorded.",
     "Toughness: +1545 health, +140 physical armor, +85 magical armor, +30% tenacity; took 45,328 damage, mitigated 51,863, died 4 times.",
-    "Loadout augment Lust For Blood: Once a target has full bleed stacks, you heal off all damage you deal to them. Build stacks with basic attacks, then Double Pain heals you in long duels. (game text: Heal for 5-11.3% of damage dealt to Enemies afflicted with Max Bloodlust stacks. Increases with Hero Level.) (changes Bloodlust) [5-11.3% by level: about 11.3% at level 18] Field: 46.7% in 229 games, 39% of picks, level the hero-role's 46.8%.",
-    "Loadout crest Sanctification: Shields you and nearby allies, and crowd control on them wears off faster while the shield holds. Pop it as you dive so stuns cut your combo short for less time. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 49.2% in 130 games, 22% of picks, above the hero-role's 46.8%.",
+    "Loadout augment Lust For Blood: Once a target has full bleed stacks, you heal off all damage you deal to them. Build stacks with basic attacks, then Double Pain heals you in long duels. (game text: Heal for 5-11.3% of damage dealt to Enemies afflicted with Max Bloodlust stacks. Increases with Hero Level.) (changes Bloodlust) [5-11.3% by level: about 11.3% at level 18]",
+    "Loadout crest Sanctification: Shields you and nearby allies, and crowd control on them wears off faster while the shield holds. Pop it as you dive so stuns cut your combo short for less time. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.)",
     "Stack (Kept alive in fights): 4 effects on one trigger: Unbroken Will, Basilisk, Sanctification, Lust For Blood. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every basic attack set off): 2 effects on one trigger: Dawnstar, Frostguard.",
     "Countered? 1 of the 2 players Grux killed built physical armor (Steel). We killed Grux 4 times.",
@@ -9566,47 +9461,14 @@
     },
     "powerLesson": null,
     "story": {
-     "lead": {
-      "id": "survival",
-      "title": "Hard to kill",
-      "text": "Died 4 times in 37 minutes, fewer deaths than about 82% of Grux support players this patch. The build added health and armor and healing off damage. It came from Lust For Blood, Sanctification, Unbroken Will."
-     },
+     "lead": null,
      "tabs": [
-      "alive",
       "damage",
-      "cooldowns"
+      "cooldowns",
+      "alive"
      ],
-     "vsNorm": {
-      "dpm": {
-       "value": 379.05,
-       "pct": 45
-      },
-      "share": {
-       "value": 0.09,
-       "pct": 38
-      },
-      "kp": {
-       "value": 0.56,
-       "pct": 79
-      },
-      "dp10": {
-       "value": 1.08,
-       "pct": 18
-      },
-      "gpm": {
-       "value": 408.35,
-       "pct": 52
-      },
-      "hpm": {
-       "value": 283.81,
-       "pct": 68
-      },
-      "mpm": {
-       "value": 1401.7,
-       "pct": 80
-      }
-     },
-     "normN": 145
+     "vsNorm": null,
+     "normN": 0
     },
     "worked": {
      "stacks": [
@@ -9686,13 +9548,7 @@
       "numbers": [
        "5-11.3% by level: about 11.3% at level 18"
       ],
-      "field": {
-       "wr": 46.7,
-       "n": 229,
-       "share": 39,
-       "base": 46.8,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Once a target has full bleed stacks, you heal off all damage you deal to them. Build stacks with basic attacks, then Double Pain heals you in long duels."
      },
      {
@@ -9701,13 +9557,7 @@
       "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 49.2,
-       "n": 130,
-       "share": 22,
-       "base": 46.8,
-       "verdict": "above"
-      },
+      "field": null,
       "plain": "Shields you and nearby allies, and crowd control on them wears off faster while the shield holds. Pop it as you dive so stuns cut your combo short for less time."
      }
     ]
@@ -9871,47 +9721,14 @@
     }
    },
    "story": {
-    "lead": {
-     "id": "survival",
-     "title": "Hard to kill",
-     "text": "Died 4 times in 37 minutes, fewer deaths than about 82% of Grux support players this patch. The build added health and armor and healing off damage. It came from Lust For Blood, Sanctification, Unbroken Will."
-    },
+    "lead": null,
     "tabs": [
-     "alive",
      "damage",
-     "cooldowns"
+     "cooldowns",
+     "alive"
     ],
-    "vsNorm": {
-     "dpm": {
-      "value": 379.05,
-      "pct": 45
-     },
-     "share": {
-      "value": 0.09,
-      "pct": 38
-     },
-     "kp": {
-      "value": 0.56,
-      "pct": 79
-     },
-     "dp10": {
-      "value": 1.08,
-      "pct": 18
-     },
-     "gpm": {
-      "value": 408.35,
-      "pct": 52
-     },
-     "hpm": {
-      "value": 283.81,
-      "pct": 68
-     },
-     "mpm": {
-      "value": 1401.7,
-      "pct": 80
-     }
-    },
-    "normN": 145
+    "vsNorm": null,
+    "normN": 0
    },
    "worked": {
     "stacks": [
@@ -9980,7 +9797,7 @@
    "why": [
     "standout"
    ],
-   "score": 0.56
+   "score": 0.57
   }
  },
  "damageMix": {
@@ -10067,16 +9884,16 @@
   },
   "field": {
    "us": {
-    "wr": 50.5,
-    "n": 16612,
+    "wr": 49.9,
+    "n": 2383,
     "band": "40-50% magical"
    },
    "them": {
-    "wr": 50.5,
-    "n": 16612,
+    "wr": 49.9,
+    "n": 2383,
     "band": "40-50% magical"
    },
-   "best": "20-30% magical (52.9% win)"
+   "best": "30-40% magical (52.1% win)"
   }
  },
  "streamMatch": {

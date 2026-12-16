@@ -8140,8 +8140,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -8225,10 +8225,10 @@
    "style": "mixed",
    "shape": "1t1d",
    "shapeWr": {
-    "n": 54954,
-    "w": 27817,
-    "wr": 50.6,
-    "ci95": 0.4
+    "n": 817,
+    "w": 386,
+    "wr": 47.2,
+    "ci95": 3.4
    }
   },
   "them": {
@@ -8243,7 +8243,11 @@
       "diver",
       "duelist",
       "sustain"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1870,
+      "x": 1.7
+     }
     },
     {
      "slug": "greystone",
@@ -8302,7 +8306,7 @@
     "dps": 1
    },
    "tanks": 0,
-   "gameTanks": 0,
+   "gameTanks": 1,
    "divers": 2,
    "engage": 0,
    "mages": 2,
@@ -8310,19 +8314,19 @@
    "style": "mixed",
    "shape": "0t2d",
    "shapeWr": {
-    "n": 62204,
-    "w": 29917,
-    "wr": 48.1,
-    "ci95": 0.4
+    "n": 1139,
+    "w": 555,
+    "wr": 48.7,
+    "ci95": 2.9
    }
   },
   "tankEdge": {
    "diff": 1,
-   "wr": 52.1
+   "wr": 50.6
   },
   "diverEdge": {
    "diff": -1,
-   "wr": 51.7
+   "wr": 48.8
   },
   "checks": [
    {
@@ -8333,7 +8337,7 @@
    {
     "id": "tank-count",
     "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (1 v 0)."
+    "text": "Matched or beat their tank heroes in the draft (1 v 0). In the game, counting heroes who played as tanks: 1 v 1. Theirs: Crunch (1,870 mitigated a minute, 1.7x an average offlaner's)."
    },
    {
     "id": "divers",
@@ -8357,7 +8361,7 @@
    }
   ],
   "swap": null,
-  "summary": "Draft: 1 tank, 1 diver vs their 0 tanks, 2 divers. In 1.18 ranked, our shape won 50.6% and theirs 48.1%."
+  "summary": "Draft: 1 tank, 1 diver vs their 0 tanks, 2 divers. In 1.19 ranked, our shape won 47.2% and theirs 48.7%. Crunch played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -8553,13 +8557,39 @@
    "pid": "cbbac1bf-8799-40e8-9cd9-23f1fc24a7eb",
    "hero": "Gadget",
    "role": "midlane",
-   "lane": {
-    "opp": "Ikra",
-    "oppSlug": "ikra",
-    "wr": 53.5,
-    "n": 323
-   },
-   "adapt": [],
+   "lane": null,
+   "adapt": [
+    {
+     "slug": "azure-core",
+     "name": "Azure Core",
+     "into": 63,
+     "usual": 48,
+     "wr": 51.9,
+     "n": 366,
+     "has": false,
+     "vs": "Ikra"
+    },
+    {
+     "slug": "wraith-leggings",
+     "name": "Wraith Leggings",
+     "into": 26,
+     "usual": 16,
+     "wr": 54.1,
+     "n": 109,
+     "has": true,
+     "vs": "Ikra"
+    },
+    {
+     "slug": "combustion",
+     "name": "Combustion",
+     "into": 33,
+     "usual": 25,
+     "wr": 48.9,
+     "n": 176,
+     "has": true,
+     "vs": "Ikra"
+    }
+   ],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Ikra, Crunch, Greystone)",
@@ -8568,28 +8598,6 @@
     }
    ],
    "core": {
-    "items": [
-     {
-      "slug": "soulbinder",
-      "name": "Soulbinder",
-      "has": true
-     },
-     {
-      "slug": "entropy",
-      "name": "Entropy",
-      "has": true
-     },
-     {
-      "slug": "tainted-scepter",
-      "name": "Tainted Scepter",
-      "has": false
-     }
-    ],
-    "wr": 58,
-    "n": 371
-   },
-   "coreVs": {
-    "vs": "Ikra",
     "items": [
      {
       "slug": "azure-core",
@@ -8607,12 +8615,10 @@
       "has": false
      }
     ],
-    "wr": 60,
-    "n": 25,
-    "pairN": 164,
-    "pairWr": 45.1,
-    "basis": "most played"
+    "wr": 60.3,
+    "n": 58
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "soulbinder",
@@ -8647,8 +8653,8 @@
    "lane": {
     "opp": "Lt. Belica",
     "oppSlug": "lt-belica",
-    "wr": 53.7,
-    "n": 723
+    "wr": 47.6,
+    "n": 25
    },
    "adapt": [],
    "needs": [
@@ -8656,28 +8662,33 @@
      "why": "3 enemy kits heal themselves (Ikra, Crunch, Greystone)",
      "answer": "anti-heal (Tainted Guard or Tainted Bastion)",
      "has": true
+    },
+    {
+     "why": "Lt. Belica wins this lane 52.4% of the time",
+     "answer": "magical armor",
+     "has": true
     }
    ],
    "core": {
     "items": [
      {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
-      "has": true
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
+      "slug": "xenia",
+      "name": "Xenia",
       "has": false
      },
      {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
-      "has": true
+      "slug": "dynamo",
+      "name": "Dynamo",
+      "has": false
+     },
+     {
+      "slug": "gaia-greaves",
+      "name": "Gaia Greaves",
+      "has": false
      }
     ],
-    "wr": 63.9,
-    "n": 155
+    "wr": 71.2,
+    "n": 52
    },
    "coreVs": null,
    "built": [
@@ -8707,12 +8718,7 @@
    "pid": "57cbb699-4895-46ca-95a1-1016c6c36047",
    "hero": "Morigesh",
    "role": "offlane",
-   "lane": {
-    "opp": "Crunch",
-    "oppSlug": "crunch",
-    "wr": 54.2,
-    "n": 59
-   },
+   "lane": null,
    "adapt": [],
    "needs": [
     {
@@ -8721,27 +8727,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "timewarp",
-      "name": "Timewarp",
-      "has": true
-     },
-     {
-      "slug": "lifebinder",
-      "name": "Lifebinder",
-      "has": false
-     },
-     {
-      "slug": "overseer",
-      "name": "Overseer",
-      "has": false
-     }
-    ],
-    "wr": 73.8,
-    "n": 42
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -8777,14 +8763,19 @@
    "lane": {
     "opp": "Sparrow",
     "oppSlug": "sparrow",
-    "wr": 53.4,
-    "n": 2318
+    "wr": 44.6,
+    "n": 125
    },
    "adapt": [],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Ikra, Crunch, Greystone)",
      "answer": "anti-heal (Tainted Rounds)",
+     "has": false
+    },
+    {
+     "why": "Sparrow wins this lane 55.4% of the time",
+     "answer": "physical armor",
      "has": false
     }
    ],
@@ -8796,18 +8787,18 @@
       "has": false
      },
      {
-      "slug": "infernum",
-      "name": "Infernum",
+      "slug": "vanquisher",
+      "name": "Vanquisher",
       "has": true
      },
      {
-      "slug": "the-perforator",
-      "name": "The Perforator",
+      "slug": "infernum",
+      "name": "Infernum",
       "has": true
      }
     ],
-    "wr": 60.5,
-    "n": 583
+    "wr": 61.1,
+    "n": 208
    },
    "coreVs": {
     "vs": "Sparrow",
@@ -8818,20 +8809,20 @@
       "has": false
      },
      {
-      "slug": "deathstalker",
-      "name": "Deathstalker",
-      "has": false
+      "slug": "vanquisher",
+      "name": "Vanquisher",
+      "has": true
      },
      {
-      "slug": "spear-of-desolation",
-      "name": "Spear Of Desolation",
+      "slug": "infernum",
+      "name": "Infernum",
       "has": true
      }
     ],
-    "wr": 46.2,
-    "n": 186,
-    "pairN": 1571,
-    "pairWr": 52.8,
+    "wr": 68.3,
+    "n": 41,
+    "pairN": 272,
+    "pairWr": 48.9,
     "basis": "most played"
    },
    "built": [
@@ -8868,8 +8859,8 @@
    "lane": {
     "opp": "Greystone",
     "oppSlug": "greystone",
-    "wr": 50.6,
-    "n": 872
+    "wr": 47.1,
+    "n": 39
    },
    "adapt": [],
    "needs": [
@@ -8882,29 +8873,14 @@
      "why": "Lt. Belica kept killing Scarlett",
      "answer": "magical armor",
      "has": false
+    },
+    {
+     "why": "Greystone wins this lane 52.9% of the time",
+     "answer": "physical armor",
+     "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "malady",
-      "name": "Malady",
-      "has": true
-     },
-     {
-      "slug": "earthshaker",
-      "name": "Earthshaker",
-      "has": true
-     },
-     {
-      "slug": "nightfall",
-      "name": "Nightfall",
-      "has": true
-     }
-    ],
-    "wr": 58.8,
-    "n": 51
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -9040,11 +9016,11 @@
      },
      "numbers": [],
      "field": {
-      "wr": 47.7,
-      "n": 1608,
-      "share": 13,
-      "base": 47.3,
-      "verdict": "level"
+      "wr": 47.4,
+      "n": 57,
+      "share": 16,
+      "base": 49.9,
+      "verdict": "below"
      },
      "plain": "Void Bomb hits harder on enemies standing alone. Aim bombs at a solo laner or someone separated from their team."
     },
@@ -9055,11 +9031,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 47.3,
-      "n": 1591,
-      "share": 13,
-      "base": 47.3,
-      "verdict": "level"
+      "wr": 56,
+      "n": 50,
+      "share": 14,
+      "base": 49.9,
+      "verdict": "above"
      },
      "plain": "Each spell cast builds mana regen and spell damage to heroes earns gold. Belica casts Void Bomb often, so this keeps her mana up and pays her for poking."
     },
@@ -9070,11 +9046,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 47.9,
-      "n": 1172,
-      "share": 74,
-      "base": 47.3,
-      "verdict": "level"
+      "wr": 57.6,
+      "n": 33,
+      "share": 66,
+      "base": 49.9,
+      "verdict": "above"
      },
      "plain": "Generic: passive gold over time, a bit faster with ability cooldown speed."
     },
@@ -9085,10 +9061,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 48.4,
-      "n": 1098,
-      "share": 69,
-      "base": 47.3,
+      "wr": 64.1,
+      "n": 39,
+      "share": 78,
+      "base": 49.9,
       "verdict": "above"
      },
      "plain": "Basic ability cooldowns tick faster the more mana regen you have. Stacks well with Aion, letting Belica cast Void Bomb and Seismic Assault more often."
@@ -9099,13 +9075,7 @@
      "text": "Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 46.7,
-      "n": 666,
-      "share": 6,
-      "base": 47.3,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "A support crest: speeds up nearby allies and makes them immune to slows, plus extra wards and less minion gold. For a support Belica starting team fights."
     }
    ],
@@ -9151,7 +9121,7 @@
     "Overseer (Exalted): Enhance your Ultimate Ability: Deals 15% more damage. Heals you for 25% of the damage dealt to Heroes."
    ],
    "lines": [
-    "Lead story: Damage well above normal. 890 hero damage a minute, more than 88% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer.",
+    "Lead story: Damage well above normal. 890 hero damage a minute, more than 90% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer.",
     "Neural Disruptor at rank 3: 85s base, about 56.7s by the end (33% shorter) from 50 ability haste: Crescelia 15, Timewarp 25, Megacosm 10.",
     "Timewarp (Chime): Every 8s: Subtract 1s from Non-Ultimate Cooldowns.",
     "Overseer (Exalted): Enhance your Ultimate Ability: Deals 15% more damage. Heals you for 25% of the damage dealt to Heroes.",
@@ -9167,16 +9137,16 @@
     "Devastating Bombs (augment): Void Bomb deals 15% more damage to Isolated Targets.",
     "Sustain: 7% magical lifesteal; Overseer: Ultimate: Deals 15% more damage. Heals you for 25% of the damage dealt to Heroes.; 4,106 healing recorded.",
     "Toughness: +370 health; took 35,782 damage, mitigated 17,771, died 7 times.",
-    "Loadout augment Devastating Bombs: Void Bomb hits harder on enemies standing alone. Aim bombs at a solo laner or someone separated from their team. (game text: Void Bomb deals 15% more damage to Isolated Targets.) (changes Void Bomb, 4.7s cooldown with their haste) Field: 47.7% in 1608 games, 13% of picks, level the hero-role's 47.3%.",
-    "Loadout Eternal Aion: Each spell cast builds mana regen and spell damage to heroes earns gold. Belica casts Void Bomb often, so this keeps her mana up and pays her for poking. (game text: Casting a spell grants 1 Mana Regeneration for 8s (stacks 5x). Spells also grant gold equal to 6% of damage dealt to Enemy Heroes.) Field: 47.3% in 1591 games, 13% of picks, level the hero-role's 47.3%.",
-    "Loadout minor Philosopher: Generic: passive gold over time, a bit faster with ability cooldown speed. (game text: Every 10s, generate 4 gold (faster with Ability Haste).) Field: 47.9% in 1172 games, 74% of picks, level the hero-role's 47.3%.",
-    "Loadout minor Arcane Resonance: Basic ability cooldowns tick faster the more mana regen you have. Stacks well with Aion, letting Belica cast Void Bomb and Seismic Assault more often. (game text: Basic ability cooldowns and Philosopher progress 0.75% faster per 1 Mana Regen, up to 50%.) Field: 48.4% in 1098 games, 69% of picks, above the hero-role's 47.3%.",
-    "Loadout crest Leafsong: A support crest: speeds up nearby allies and makes them immune to slows, plus extra wards and less minion gold. For a support Belica starting team fights. (game text: Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 46.7% in 666 games, 6% of picks, level the hero-role's 47.3%.",
+    "Loadout augment Devastating Bombs: Void Bomb hits harder on enemies standing alone. Aim bombs at a solo laner or someone separated from their team. (game text: Void Bomb deals 15% more damage to Isolated Targets.) (changes Void Bomb, 4.7s cooldown with their haste) Field: 47.4% in 57 games, 16% of picks, below the hero-role's 49.9%.",
+    "Loadout Eternal Aion: Each spell cast builds mana regen and spell damage to heroes earns gold. Belica casts Void Bomb often, so this keeps her mana up and pays her for poking. (game text: Casting a spell grants 1 Mana Regeneration for 8s (stacks 5x). Spells also grant gold equal to 6% of damage dealt to Enemy Heroes.) Field: 56% in 50 games, 14% of picks, above the hero-role's 49.9%.",
+    "Loadout minor Philosopher: Generic: passive gold over time, a bit faster with ability cooldown speed. (game text: Every 10s, generate 4 gold (faster with Ability Haste).) Field: 57.6% in 33 games, 66% of picks, above the hero-role's 49.9%.",
+    "Loadout minor Arcane Resonance: Basic ability cooldowns tick faster the more mana regen you have. Stacks well with Aion, letting Belica cast Void Bomb and Seismic Assault more often. (game text: Basic ability cooldowns and Philosopher progress 0.75% faster per 1 Mana Regen, up to 50%.) Field: 64.1% in 39 games, 78% of picks, above the hero-role's 49.9%.",
+    "Loadout crest Leafsong: A support crest: speeds up nearby allies and makes them immune to slows, plus extra wards and less minion gold. For a support Belica starting team fights. (game text: Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.)",
     "Stack (Kept alive in fights): 3 effects on one trigger: Megacosm, Overseer, Aion. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Megacosm, Wraith Leggings. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 50 ability haste brought them back 33% sooner: more casts, more triggers.",
     "The Eternal was part of it: Aion (Philosopher + Arcane Resonance) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 5 players Lt. Belica killed built magical armor (Steel). We killed Lt. Belica 7 times.",
-    "Copy it? Aion (Philosopher + Arcane Resonance): 47.8% in 916 Lt. Belica support games, level with the hero's 47.3%. A standard setup: what made it work was this game, not a secret build."
+    "Copy it? Too few Lt. Belica support games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": {
@@ -9439,7 +9409,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "890 hero damage a minute, more than 88% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer."
+      "text": "890 hero damage a minute, more than 90% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer."
      },
      "tabs": [
       "damage",
@@ -9449,19 +9419,19 @@
      "vsNorm": {
       "dpm": {
        "value": 889.56,
-       "pct": 88
+       "pct": 90
       },
       "share": {
        "value": 0.21,
-       "pct": 85
+       "pct": 84
       },
       "kp": {
        "value": 0.64,
-       "pct": 91
+       "pct": 94
       },
       "dp10": {
        "value": 1.71,
-       "pct": 52
+       "pct": 45
       },
       "gpm": {
        "value": 593.61,
@@ -9469,14 +9439,14 @@
       },
       "hpm": {
        "value": 100.15,
-       "pct": 59
+       "pct": 58
       },
       "mpm": {
        "value": 433.44,
-       "pct": 62
+       "pct": 78
       }
      },
-     "normN": 3591
+     "normN": 365
     },
     "worked": {
      "stacks": [
@@ -9532,8 +9502,8 @@
       }
      ],
      "copy": {
-      "verdict": "standard",
-      "text": "Aion (Philosopher + Arcane Resonance): 47.8% in 916 Lt. Belica support games, level with the hero's 47.3%. A standard setup: what made it work was this game, not a secret build."
+      "verdict": "unknown",
+      "text": "Too few Lt. Belica support games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
@@ -9550,11 +9520,11 @@
       },
       "numbers": [],
       "field": {
-       "wr": 47.7,
-       "n": 1608,
-       "share": 13,
-       "base": 47.3,
-       "verdict": "level"
+       "wr": 47.4,
+       "n": 57,
+       "share": 16,
+       "base": 49.9,
+       "verdict": "below"
       },
       "plain": "Void Bomb hits harder on enemies standing alone. Aim bombs at a solo laner or someone separated from their team."
      },
@@ -9565,11 +9535,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 47.3,
-       "n": 1591,
-       "share": 13,
-       "base": 47.3,
-       "verdict": "level"
+       "wr": 56,
+       "n": 50,
+       "share": 14,
+       "base": 49.9,
+       "verdict": "above"
       },
       "plain": "Each spell cast builds mana regen and spell damage to heroes earns gold. Belica casts Void Bomb often, so this keeps her mana up and pays her for poking."
      },
@@ -9580,11 +9550,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 47.9,
-       "n": 1172,
-       "share": 74,
-       "base": 47.3,
-       "verdict": "level"
+       "wr": 57.6,
+       "n": 33,
+       "share": 66,
+       "base": 49.9,
+       "verdict": "above"
       },
       "plain": "Generic: passive gold over time, a bit faster with ability cooldown speed."
      },
@@ -9595,10 +9565,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 48.4,
-       "n": 1098,
-       "share": 69,
-       "base": 47.3,
+       "wr": 64.1,
+       "n": 39,
+       "share": 78,
+       "base": 49.9,
        "verdict": "above"
       },
       "plain": "Basic ability cooldowns tick faster the more mana regen you have. Stacks well with Aion, letting Belica cast Void Bomb and Seismic Assault more often."
@@ -9609,13 +9579,7 @@
       "text": "Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 46.7,
-       "n": 666,
-       "share": 6,
-       "base": 47.3,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "A support crest: speeds up nearby allies and makes them immune to slows, plus extra wards and less minion gold. For a support Belica starting team fights."
      }
     ]
@@ -9836,7 +9800,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "890 hero damage a minute, more than 88% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer."
+     "text": "890 hero damage a minute, more than 90% of Lt. Belica support players this patch (21% of the team's). The damage came from Crescelia, Megacosm, Overseer."
     },
     "tabs": [
      "damage",
@@ -9846,19 +9810,19 @@
     "vsNorm": {
      "dpm": {
       "value": 889.56,
-      "pct": 88
+      "pct": 90
      },
      "share": {
       "value": 0.21,
-      "pct": 85
+      "pct": 84
      },
      "kp": {
       "value": 0.64,
-      "pct": 91
+      "pct": 94
      },
      "dp10": {
       "value": 1.71,
-      "pct": 52
+      "pct": 45
      },
      "gpm": {
       "value": 593.61,
@@ -9866,14 +9830,14 @@
      },
      "hpm": {
       "value": 100.15,
-      "pct": 59
+      "pct": 58
      },
      "mpm": {
       "value": 433.44,
-      "pct": 62
+      "pct": 78
      }
     },
-    "normN": 3591
+    "normN": 365
    },
    "worked": {
     "stacks": [
@@ -9929,8 +9893,8 @@
      }
     ],
     "copy": {
-     "verdict": "standard",
-     "text": "Aion (Philosopher + Arcane Resonance): 47.8% in 916 Lt. Belica support games, level with the hero's 47.3%. A standard setup: what made it work was this game, not a secret build."
+     "verdict": "unknown",
+     "text": "Too few Lt. Belica support games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": false,
@@ -9958,10 +9922,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 51.7,
-      "n": 27439,
-      "share": 88,
-      "base": 51.5,
+      "wr": 57.1,
+      "n": 794,
+      "share": 89,
+      "base": 56.6,
       "verdict": "level"
      },
      "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
@@ -9973,11 +9937,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.4,
-      "n": 20345,
-      "share": 66,
-      "base": 51.5,
-      "verdict": "level"
+      "wr": 58.2,
+      "n": 510,
+      "share": 57,
+      "base": 56.6,
+      "verdict": "above"
      },
      "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
     },
@@ -9987,13 +9951,7 @@
      "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 51.6,
-      "n": 18561,
-      "share": 91,
-      "base": 51.5,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
     },
     {
@@ -10003,11 +9961,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.4,
-      "n": 17642,
-      "share": 87,
-      "base": 51.5,
-      "verdict": "level"
+      "wr": 60.5,
+      "n": 430,
+      "share": 92,
+      "base": 56.6,
+      "verdict": "above"
      },
      "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
     },
@@ -10018,10 +9976,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.7,
-      "n": 6288,
+      "wr": 63.3,
+      "n": 177,
       "share": 20,
-      "base": 51.5,
+      "base": 56.6,
       "verdict": "above"
      },
      "plain": "Speeds up nearby allies and makes them immune to slows. Use it when engaging with Bull Rush or Shield Slam so the team arrives together. Support crest with an extra ward slot."
@@ -10061,7 +10019,7 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 562 hero damage a minute, more than 75% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall.",
+    "Lead story: Damage well above normal. 562 hero damage a minute, more than 85% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall.",
     "Shield Slam at rank 3: 95s base, about 80.5s by the end (15% shorter) from 18 ability haste: Tainted Charm 10, Tainted Guard 8.",
     "21 takedowns (4 kills, 17 assists) fed: Cannibalism (minor).",
     "Steel dealt 23,057 hero damage, 14% of their team's, with +0 magical power from items.",
@@ -10070,16 +10028,16 @@
     "Stonewall (item): Mitigate 5 (+5%)% of Physical Damage.",
     "Heavy Metal (augment): Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.",
     "Toughness: +1570 health, +220 physical armor, +40 magical armor, +25% tenacity; took 59,175 damage, mitigated 68,008, died 5 times.",
-    "Loadout augment Heavy Metal: Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch. (game text: Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.) (changes Shield Bash, 6.8s cooldown with their haste) Field: 51.7% in 27439 games, 88% of picks, level the hero-role's 51.5%.",
-    "Loadout Eternal Krix: Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health. (game text: Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.) Field: 51.4% in 20345 games, 66% of picks, level the hero-role's 51.5%.",
-    "Loadout minor Regenerative Tissue: After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base. (game text: After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.) Field: 51.6% in 18561 games, 91% of picks, level the hero-role's 51.5%.",
-    "Loadout minor Cannibalism: Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise. (game text: Takedowns permanently increase your Maximum Health by 25.) Field: 51.4% in 17642 games, 87% of picks, level the hero-role's 51.5%.",
-    "Loadout crest Leafsong: Speeds up nearby allies and makes them immune to slows. Use it when engaging with Bull Rush or Shield Slam so the team arrives together. Support crest with an extra ward slot. (game text: Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 52.7% in 6288 games, 20% of picks, above the hero-role's 51.5%.",
+    "Loadout augment Heavy Metal: Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch. (game text: Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.) (changes Shield Bash, 6.8s cooldown with their haste) Field: 57.1% in 794 games, 89% of picks, level the hero-role's 56.6%.",
+    "Loadout Eternal Krix: Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health. (game text: Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.) Field: 58.2% in 510 games, 57% of picks, above the hero-role's 56.6%.",
+    "Loadout minor Regenerative Tissue: After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base. (game text: After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.)",
+    "Loadout minor Cannibalism: Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise. (game text: Takedowns permanently increase your Maximum Health by 25.) Field: 60.5% in 430 games, 92% of picks, above the hero-role's 56.6%.",
+    "Loadout crest Leafsong: Speeds up nearby allies and makes them immune to slows. Use it when engaging with Bull Rush or Shield Slam so the team arrives together. Support crest with an extra ward slot. (game text: Phantom Rush:  Increase the Movement Speed of nearby Allies by 30% for 4s. They are also immune to Slows and can pass through Heroes for 4s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 63.3% in 177 games, 20% of picks, above the hero-role's 56.6%.",
     "Stack (Kept alive in fights): 4 effects on one trigger: Krix, Regenerative Tissue, Cannibalism, Heavy Metal. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every basic attack set off): 2 effects on one trigger: Tainted Guard, Heavy Metal.",
     "The Eternal was part of it: Krix (Regenerative Tissue + Cannibalism) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 2 players Steel killed built magical armor (Greystone). Anti-heal on Crunch. We killed Steel 5 times.",
-    "Copy it? Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+    "Copy it? Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
@@ -10279,7 +10237,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "562 hero damage a minute, more than 75% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall."
+      "text": "562 hero damage a minute, more than 85% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall."
      },
      "tabs": [
       "damage",
@@ -10289,11 +10247,11 @@
      "vsNorm": {
       "dpm": {
        "value": 562.37,
-       "pct": 75
+       "pct": 85
       },
       "share": {
        "value": 0.14,
-       "pct": 71
+       "pct": 78
       },
       "kp": {
        "value": 0.72,
@@ -10305,7 +10263,7 @@
       },
       "gpm": {
        "value": 386.59,
-       "pct": 45
+       "pct": 64
       },
       "hpm": {
        "value": 395.34,
@@ -10313,10 +10271,10 @@
       },
       "mpm": {
        "value": 1658.73,
-       "pct": 68
+       "pct": 82
       }
      },
-     "normN": 9099
+     "normN": 888
     },
     "worked": {
      "stacks": [
@@ -10381,8 +10339,8 @@
       }
      ],
      "copy": {
-      "verdict": "standard",
-      "text": "Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+      "verdict": "proven",
+      "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
      }
     },
     "loadout": [
@@ -10399,10 +10357,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 51.7,
-       "n": 27439,
-       "share": 88,
-       "base": 51.5,
+       "wr": 57.1,
+       "n": 794,
+       "share": 89,
+       "base": 56.6,
        "verdict": "level"
       },
       "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
@@ -10414,11 +10372,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.4,
-       "n": 20345,
-       "share": 66,
-       "base": 51.5,
-       "verdict": "level"
+       "wr": 58.2,
+       "n": 510,
+       "share": 57,
+       "base": 56.6,
+       "verdict": "above"
       },
       "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
      },
@@ -10428,13 +10386,7 @@
       "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 51.6,
-       "n": 18561,
-       "share": 91,
-       "base": 51.5,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
      },
      {
@@ -10444,11 +10396,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.4,
-       "n": 17642,
-       "share": 87,
-       "base": 51.5,
-       "verdict": "level"
+       "wr": 60.5,
+       "n": 430,
+       "share": 92,
+       "base": 56.6,
+       "verdict": "above"
       },
       "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
      },
@@ -10459,10 +10411,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.7,
-       "n": 6288,
+       "wr": 63.3,
+       "n": 177,
        "share": 20,
-       "base": 51.5,
+       "base": 56.6,
        "verdict": "above"
       },
       "plain": "Speeds up nearby allies and makes them immune to slows. Use it when engaging with Bull Rush or Shield Slam so the team arrives together. Support crest with an extra ward slot."
@@ -10628,7 +10580,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "562 hero damage a minute, more than 75% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall."
+     "text": "562 hero damage a minute, more than 85% of Steel support players this patch (14% of the team's). The damage came from Fire Blossom, Tainted Guard, Stonewall."
     },
     "tabs": [
      "damage",
@@ -10638,11 +10590,11 @@
     "vsNorm": {
      "dpm": {
       "value": 562.37,
-      "pct": 75
+      "pct": 85
      },
      "share": {
       "value": 0.14,
-      "pct": 71
+      "pct": 78
      },
      "kp": {
       "value": 0.72,
@@ -10654,7 +10606,7 @@
      },
      "gpm": {
       "value": 386.59,
-      "pct": 45
+      "pct": 64
      },
      "hpm": {
       "value": 395.34,
@@ -10662,10 +10614,10 @@
      },
      "mpm": {
       "value": 1658.73,
-      "pct": 68
+      "pct": 82
      }
     },
-    "normN": 9099
+    "normN": 888
    },
    "worked": {
     "stacks": [
@@ -10730,15 +10682,15 @@
      }
     ],
     "copy": {
-     "verdict": "standard",
-     "text": "Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+     "verdict": "proven",
+     "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.91
+   "score": 0.93
   },
   "crunch": {
    "hero": "Crunch",
@@ -10758,10 +10710,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 48.7,
-      "n": 9226,
-      "share": 87,
-      "base": 48.5,
+      "wr": 45.5,
+      "n": 369,
+      "share": 88,
+      "base": 46.4,
       "verdict": "level"
      },
      "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -10775,10 +10727,10 @@
       "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
      ],
      "field": {
-      "wr": 50.1,
-      "n": 975,
+      "wr": 51.3,
+      "n": 39,
       "share": 9,
-      "base": 48.5,
+      "base": 46.4,
       "verdict": "above"
      },
      "plain": "Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl."
@@ -10790,10 +10742,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 50.4,
-      "n": 832,
-      "share": 85,
-      "base": 48.5,
+      "wr": 52.8,
+      "n": 36,
+      "share": 92,
+      "base": 46.4,
       "verdict": "above"
      },
      "plain": "Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights."
@@ -10804,13 +10756,7 @@
      "text": "The major also deals 2% of the target's current health as bonus damage.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 42.5,
-      "n": 174,
-      "share": 18,
-      "base": 48.5,
-      "verdict": "below"
-     },
+     "field": null,
      "plain": "Your Vesh burn also deals damage based on the target's current health, so ability hits on healthy, tanky heroes hurt more."
     },
     {
@@ -10820,11 +10766,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 48.8,
-      "n": 685,
-      "share": 6,
-      "base": 48.5,
-      "verdict": "level"
+      "wr": 50,
+      "n": 36,
+      "share": 9,
+      "base": 46.4,
+      "verdict": "above"
      },
      "plain": "Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo."
     }
@@ -10868,7 +10814,7 @@
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Soaked the fights. 1,870 damage mitigated a minute, more than 94% of Crunch offlane players this patch.",
+    "Lead story: Soaked the fights. 1,870 damage mitigated a minute, more than 98% of Crunch offlane players this patch.",
     "Re-Crunch at rank 3: 20s base, about 13.8s by the end (31% shorter) from 45 ability haste: Augmentation 20, Mistmeadow Buckler 15, Tainted Blade 10.",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
     "Crunch dealt 42,941 hero damage, 25% of their team's, with +257 physical power from items.",
@@ -10882,17 +10828,17 @@
     "Combo Crunch (augment): Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.",
     "Sustain: 4% omnivamp; Salvation: On going below 30% Health: Gain a (+25%) Shield for 6s. Reduced to 50% Effectiveness for Ranged Heroes. Gain 10% Omnivamp for 6s.; Lich: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.; 23,080 healing recorded.",
     "Toughness: +1525 health, +40 physical armor, +40 magical armor, +25% tenacity; took 72,926 damage, mitigated 76,666, died 4 times.",
-    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 48.7% in 9226 games, 87% of picks, level the hero-role's 48.5%.",
-    "Loadout Eternal Vesh: Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 23.4% by the end (41 min)] Field: 50.1% in 975 games, 9% of picks, above the hero-role's 48.5%.",
-    "Loadout minor Lich: Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 50.4% in 832 games, 85% of picks, above the hero-role's 48.5%.",
-    "Loadout minor Mind Rot: Your Vesh burn also deals damage based on the target's current health, so ability hits on healthy, tanky heroes hurt more. (game text: The major also deals 2% of the target's current health as bonus damage.) Field: 42.5% in 174 games, 18% of picks, below the hero-role's 48.5%.",
-    "Loadout crest Gravitum: Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 48.8% in 685 games, 6% of picks, level the hero-role's 48.5%.",
+    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 45.5% in 369 games, 88% of picks, level the hero-role's 46.4%.",
+    "Loadout Eternal Vesh: Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 23.4% by the end (41 min)] Field: 51.3% in 39 games, 9% of picks, above the hero-role's 46.4%.",
+    "Loadout minor Lich: Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 52.8% in 36 games, 92% of picks, above the hero-role's 46.4%.",
+    "Loadout minor Mind Rot: Your Vesh burn also deals damage based on the target's current health, so ability hits on healthy, tanky heroes hurt more. (game text: The major also deals 2% of the target's current health as bonus damage.)",
+    "Loadout crest Gravitum: Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 50% in 36 games, 9% of picks, above the hero-role's 46.4%.",
     "Stack (Every ability hit set off): 3 effects on one trigger: Tainted Blade, Vesh, Mind Rot. Crunch has 3 damaging abilities (Forward Crunch, Left Crunch, Right Crunch hit an area, so one cast sets them off on several heroes), and 45 ability haste brought them back 31% sooner: more casts, more triggers.",
     "Stack (Healing off the damage): 3 effects on one trigger: Salvation, Gravitum, Lich.",
     "Stack (Kept alive in fights): 3 effects on one trigger: Mistmeadow Buckler, Salvation, Citadel. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same triggers as the items (every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
     "Countered? 1 of the 4 players Crunch killed built physical armor (Steel). Anti-heal on Steel, Morigesh. We killed Crunch 4 times.",
-    "Copy it? Vesh (Lich + Mind Rot): 43.3% in 141 Crunch offlane games, below the hero's 48.5%. It wins less than usual elsewhere: it beat us, not the field."
+    "Copy it? Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": {
@@ -10944,8 +10890,8 @@
       {
        "name": "Fallen",
        "hero": "Scarlett",
-       "armor": 120,
-       "after": 120,
+       "armor": 117,
+       "after": 117,
        "more": 0,
        "diedTo": 3,
        "level": 18,
@@ -11168,7 +11114,7 @@
      "lead": {
       "id": "tough",
       "title": "Soaked the fights",
-      "text": "1,870 damage mitigated a minute, more than 94% of Crunch offlane players this patch. It came from the Eternal setup (Lich) plus Salvation, Gravitum, Mistmeadow Buckler."
+      "text": "1,870 damage mitigated a minute, more than 98% of Crunch offlane players this patch. It came from the Eternal setup (Lich) plus Salvation, Gravitum, Mistmeadow Buckler."
      },
      "tabs": [
       "alive",
@@ -11178,34 +11124,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1047.34,
-       "pct": 71
+       "pct": 78
       },
       "share": {
        "value": 0.25,
-       "pct": 65
+       "pct": 66
       },
       "kp": {
        "value": 0.48,
-       "pct": 87
+       "pct": 88
       },
       "dp10": {
        "value": 0.98,
-       "pct": 23
+       "pct": 24
       },
       "gpm": {
        "value": 564.85,
-       "pct": 83
+       "pct": 87
       },
       "hpm": {
        "value": 562.93,
-       "pct": 92
+       "pct": 93
       },
       "mpm": {
        "value": 1869.9,
-       "pct": 94
+       "pct": 98
       }
      },
-     "normN": 3316
+     "normN": 418
     },
     "worked": {
      "stacks": [
@@ -11292,8 +11238,8 @@
       }
      ],
      "copy": {
-      "verdict": "beat-us",
-      "text": "Vesh (Lich + Mind Rot): 43.3% in 141 Crunch offlane games, below the hero's 48.5%. It wins less than usual elsewhere: it beat us, not the field."
+      "verdict": "unknown",
+      "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
@@ -11310,10 +11256,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 48.7,
-       "n": 9226,
-       "share": 87,
-       "base": 48.5,
+       "wr": 45.5,
+       "n": 369,
+       "share": 88,
+       "base": 46.4,
        "verdict": "level"
       },
       "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -11327,10 +11273,10 @@
        "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
       ],
       "field": {
-       "wr": 50.1,
-       "n": 975,
+       "wr": 51.3,
+       "n": 39,
        "share": 9,
-       "base": 48.5,
+       "base": 46.4,
        "verdict": "above"
       },
       "plain": "Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl."
@@ -11342,10 +11288,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 50.4,
-       "n": 832,
-       "share": 85,
-       "base": 48.5,
+       "wr": 52.8,
+       "n": 36,
+       "share": 92,
+       "base": 46.4,
        "verdict": "above"
       },
       "plain": "Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights."
@@ -11356,13 +11302,7 @@
       "text": "The major also deals 2% of the target's current health as bonus damage.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 42.5,
-       "n": 174,
-       "share": 18,
-       "base": 48.5,
-       "verdict": "below"
-      },
+      "field": null,
       "plain": "Your Vesh burn also deals damage based on the target's current health, so ability hits on healthy, tanky heroes hurt more."
      },
      {
@@ -11372,11 +11312,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 48.8,
-       "n": 685,
-       "share": 6,
-       "base": 48.5,
-       "verdict": "level"
+       "wr": 50,
+       "n": 36,
+       "share": 9,
+       "base": 46.4,
+       "verdict": "above"
       },
       "plain": "Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo."
      }
@@ -11394,8 +11334,8 @@
      {
       "name": "Fallen",
       "hero": "Scarlett",
-      "armor": 120,
-      "after": 120,
+      "armor": 117,
+      "after": 117,
       "more": 0,
       "diedTo": 3,
       "level": 18,
@@ -11617,7 +11557,7 @@
     "lead": {
      "id": "tough",
      "title": "Soaked the fights",
-     "text": "1,870 damage mitigated a minute, more than 94% of Crunch offlane players this patch. It came from the Eternal setup (Lich) plus Salvation, Gravitum, Mistmeadow Buckler."
+     "text": "1,870 damage mitigated a minute, more than 98% of Crunch offlane players this patch. It came from the Eternal setup (Lich) plus Salvation, Gravitum, Mistmeadow Buckler."
     },
     "tabs": [
      "alive",
@@ -11627,34 +11567,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1047.34,
-      "pct": 71
+      "pct": 78
      },
      "share": {
       "value": 0.25,
-      "pct": 65
+      "pct": 66
      },
      "kp": {
       "value": 0.48,
-      "pct": 87
+      "pct": 88
      },
      "dp10": {
       "value": 0.98,
-      "pct": 23
+      "pct": 24
      },
      "gpm": {
       "value": 564.85,
-      "pct": 83
+      "pct": 87
      },
      "hpm": {
       "value": 562.93,
-      "pct": 92
+      "pct": 93
      },
      "mpm": {
       "value": 1869.9,
-      "pct": 94
+      "pct": 98
      }
     },
-    "normN": 3316
+    "normN": 418
    },
    "worked": {
     "stacks": [
@@ -11741,15 +11681,15 @@
      }
     ],
     "copy": {
-     "verdict": "beat-us",
-     "text": "Vesh (Lich + Mind Rot): 43.3% in 141 Crunch offlane games, below the hero's 48.5%. It wins less than usual elsewhere: it beat us, not the field."
+     "verdict": "unknown",
+     "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": false,
    "why": [
     "standout"
    ],
-   "score": 0.99
+   "score": 0.95
   },
   "legion": {
    "hero": "Legion",
@@ -11769,10 +11709,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 51.9,
-      "n": 15957,
-      "share": 50,
-      "base": 52.8,
+      "wr": 51.6,
+      "n": 735,
+      "share": 53,
+      "base": 52.2,
       "verdict": "level"
      },
      "plain": "Every takedown drops a free Rally Point where the enemy died. It stops healing but speeds up your rifle and your team's attacks, so one kill in a teamfight snowballs into the next."
@@ -11784,11 +11724,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 55.7,
-      "n": 5247,
-      "share": 16,
-      "base": 52.8,
-      "verdict": "above"
+      "wr": 52.8,
+      "n": 250,
+      "share": 18,
+      "base": 52.2,
+      "verdict": "level"
      },
      "plain": "Bonus damage that grows as you kill minions and monsters. Saturation Charge clears waves quickly, so farming hard early ramps it up for later fights."
     },
@@ -11799,11 +11739,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 56.2,
-      "n": 4024,
-      "share": 77,
-      "base": 52.8,
-      "verdict": "above"
+      "wr": 51.5,
+      "n": 194,
+      "share": 78,
+      "base": 52.2,
+      "verdict": "level"
      },
      "plain": "Rifle shots heal you a little, more on critical hits. Small sustain that pays off in long trades and crit builds."
     },
@@ -11814,11 +11754,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 55.6,
-      "n": 3809,
-      "share": 73,
-      "base": 52.8,
-      "verdict": "above"
+      "wr": 49.7,
+      "n": 149,
+      "share": 60,
+      "base": 52.2,
+      "verdict": "below"
      },
      "plain": "After you farm 150 units, your rifle gets a permanent chunk of critical chance. A farming payoff for crit builds."
     },
@@ -11828,13 +11768,7 @@
      "text": "Eviction Grenade:  Lob a grenade that pierces Enemy Units. Explodes upon hitting Terrain. Deals 90 (+80%) Damage and Stuns for 0.1s. Launches Back Enemy Heroes. Launched Heroes take 20% more damage from you for 1s.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 57.3,
-      "n": 220,
-      "share": 1,
-      "base": 52.8,
-      "verdict": "above"
-     },
+     "field": null,
      "plain": "A grenade that knocks enemies back and makes launched heroes take more of your damage briefly. Use it to peel a diver off you, then follow with rifle shots or Frag Order."
     }
    ],
@@ -11889,7 +11823,7 @@
     "Spear Of Desolation (Razor's Edge): Gain 25 Ultimate Haste."
    ],
    "lines": [
-    "Lead story: Damage well above normal. 1,161 hero damage a minute, more than 76% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum.",
+    "Lead story: Damage well above normal. 1,161 hero damage a minute, more than 86% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum.",
     "Orbital Sanction at rank 3: 110s base, about 73.3s by the end (33% shorter) from 50 ability haste: Mutilator 15, Infernum 10, Spear Of Desolation 10, The Perforator 15.",
     "22 takedowns (12 kills, 10 assists) fed: Press the Advantage (augment).",
     "Spear Of Desolation (Final Hour): On casting your Ultimate: Deal 10% increased damage for 6s.",
@@ -11908,11 +11842,11 @@
     "Iron Will (Eternal minor): Restore Health equal to 3% of Basic Attack damage dealt, increased to 6% for Critical Strikes.",
     "Sustain: 7% lifesteal; 12% omnivamp; 5,989 healing recorded.",
     "Lesson: Legion's penetration cut through: Sparrow took about 66% more physical damage than their armor alone allows (estimate: at level 18 their armor was about 109, about 26 after 50 flat + 30% penetration).",
-    "Loadout augment Press the Advantage: Every takedown drops a free Rally Point where the enemy died. It stops healing but speeds up your rifle and your team's attacks, so one kill in a teamfight snowballs into the next. (game text: Upon achieving a Takedown, a Rally Point is spawned at the dead Targets location. Rally Point no longer grants Health Regeneration but increases Legions Rate of Fire by 14/18/22/26/30% and grants Allies 10/12.5/15/17.5/20% Attack Speed.) (changes Rally Point, 16s cooldown with their haste) Field: 51.9% in 15957 games, 50% of picks, level the hero-role's 52.8%.",
-    "Loadout Eternal Xyris: Bonus damage that grows as you kill minions and monsters. Saturation Charge clears waves quickly, so farming hard early ramps it up for later fights. (game text: Deal 3% bonus damage, increased by 0.4% per 10 units killed, up to 400 units.) Field: 55.7% in 5247 games, 16% of picks, above the hero-role's 52.8%.",
-    "Loadout minor Iron Will: Rifle shots heal you a little, more on critical hits. Small sustain that pays off in long trades and crit builds. (game text: Restore Health equal to 3% of Basic Attack damage dealt, increased to 6% for Critical Strikes.) Field: 56.2% in 4024 games, 77% of picks, above the hero-role's 52.8%.",
-    "Loadout minor Bone Collector: After you farm 150 units, your rifle gets a permanent chunk of critical chance. A farming payoff for crit builds. (game text: After killing 150 units, permanently gain 20% Critical Chance.) Field: 55.6% in 3809 games, 73% of picks, above the hero-role's 52.8%.",
-    "Loadout crest Exodus: A grenade that knocks enemies back and makes launched heroes take more of your damage briefly. Use it to peel a diver off you, then follow with rifle shots or Frag Order. (game text: Eviction Grenade:  Lob a grenade that pierces Enemy Units. Explodes upon hitting Terrain. Deals 90 (+80%) Damage and Stuns for 0.1s. Launches Back Enemy Heroes. Launched Heroes take 20% more damage from you for 1s.) Field: 57.3% in 220 games, 1% of picks, above the hero-role's 52.8%.",
+    "Loadout augment Press the Advantage: Every takedown drops a free Rally Point where the enemy died. It stops healing but speeds up your rifle and your team's attacks, so one kill in a teamfight snowballs into the next. (game text: Upon achieving a Takedown, a Rally Point is spawned at the dead Targets location. Rally Point no longer grants Health Regeneration but increases Legions Rate of Fire by 14/18/22/26/30% and grants Allies 10/12.5/15/17.5/20% Attack Speed.) (changes Rally Point, 16s cooldown with their haste) Field: 51.6% in 735 games, 53% of picks, level the hero-role's 52.2%.",
+    "Loadout Eternal Xyris: Bonus damage that grows as you kill minions and monsters. Saturation Charge clears waves quickly, so farming hard early ramps it up for later fights. (game text: Deal 3% bonus damage, increased by 0.4% per 10 units killed, up to 400 units.) Field: 52.8% in 250 games, 18% of picks, level the hero-role's 52.2%.",
+    "Loadout minor Iron Will: Rifle shots heal you a little, more on critical hits. Small sustain that pays off in long trades and crit builds. (game text: Restore Health equal to 3% of Basic Attack damage dealt, increased to 6% for Critical Strikes.) Field: 51.5% in 194 games, 78% of picks, level the hero-role's 52.2%.",
+    "Loadout minor Bone Collector: After you farm 150 units, your rifle gets a permanent chunk of critical chance. A farming payoff for crit builds. (game text: After killing 150 units, permanently gain 20% Critical Chance.) Field: 49.7% in 149 games, 60% of picks, below the hero-role's 52.2%.",
+    "Loadout crest Exodus: A grenade that knocks enemies back and makes launched heroes take more of your damage briefly. Use it to peel a diver off you, then follow with rifle shots or Frag Order. (game text: Eviction Grenade:  Lob a grenade that pierces Enemy Units. Explodes upon hitting Terrain. Deals 90 (+80%) Damage and Stuns for 0.1s. Launches Back Enemy Heroes. Launched Heroes take 20% more damage from you for 1s.)",
     "Stack (Every basic attack set off): 4 effects on one trigger: Resolution, Mutilator, Infernum, Iron Will.",
     "Stack (Kept alive in fights): 4 effects on one trigger: Mutilator, Infernum, The Perforator, Press the Advantage. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Mutilator, The Perforator. Legion has 4 damaging abilities (Frag Order, Saturation Charge, Rally Point hit an area, so one cast sets them off on several heroes), and 50 ability haste brought them back 33% sooner: more casts, more triggers.",
@@ -11920,7 +11854,7 @@
     "Stack (Healing off the damage): 2 effects on one trigger: Mutilator, Exodus.",
     "The Eternal was part of it: Xyris (Iron Will + Bone Collector) sits on the same trigger as the items (every basic attack set off), so the same hits paid out twice.",
     "Countered? 2 of the 5 players Legion killed built physical armor (Crunch, Greystone). Anti-heal on Crunch. Health items on Ikra, Crunch, Greystone raised the %-health damage they took. We killed Legion 5 times.",
-    "Copy it? Xyris (Iron Will + Bone Collector): 55.8% in 3,223 Legion carry games, above the hero's 52.8%. Proven this patch: worth copying."
+    "Copy it? Xyris (Iron Will + Bone Collector): 50.4% in 131 Legion carry games, below the hero's 52.2%. It wins less than usual elsewhere: it beat us, not the field."
    ],
    "card": {
     "ult": {
@@ -12204,7 +12138,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "1,161 hero damage a minute, more than 76% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum."
+      "text": "1,161 hero damage a minute, more than 86% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum."
      },
      "tabs": [
       "damage",
@@ -12214,11 +12148,11 @@
      "vsNorm": {
       "dpm": {
        "value": 1160.68,
-       "pct": 76
+       "pct": 86
       },
       "share": {
        "value": 0.28,
-       "pct": 75
+       "pct": 78
       },
       "kp": {
        "value": 0.76,
@@ -12226,22 +12160,22 @@
       },
       "dp10": {
        "value": 1.22,
-       "pct": 25
+       "pct": 22
       },
       "gpm": {
        "value": 521.56,
-       "pct": 58
+       "pct": 72
       },
       "hpm": {
        "value": 146.07,
-       "pct": 55
+       "pct": 60
       },
       "mpm": {
        "value": 466.24,
-       "pct": 76
+       "pct": 82
       }
      },
-     "normN": 8668
+     "normN": 1380
     },
     "worked": {
      "stacks": [
@@ -12306,7 +12240,7 @@
         {
          "name": "Mutilator",
          "kind": "item",
-         "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+         "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
         },
         {
          "name": "The Perforator",
@@ -12371,8 +12305,8 @@
       }
      ],
      "copy": {
-      "verdict": "proven",
-      "text": "Xyris (Iron Will + Bone Collector): 55.8% in 3,223 Legion carry games, above the hero's 52.8%. Proven this patch: worth copying."
+      "verdict": "beat-us",
+      "text": "Xyris (Iron Will + Bone Collector): 50.4% in 131 Legion carry games, below the hero's 52.2%. It wins less than usual elsewhere: it beat us, not the field."
      }
     },
     "loadout": [
@@ -12389,10 +12323,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 51.9,
-       "n": 15957,
-       "share": 50,
-       "base": 52.8,
+       "wr": 51.6,
+       "n": 735,
+       "share": 53,
+       "base": 52.2,
        "verdict": "level"
       },
       "plain": "Every takedown drops a free Rally Point where the enemy died. It stops healing but speeds up your rifle and your team's attacks, so one kill in a teamfight snowballs into the next."
@@ -12404,11 +12338,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 55.7,
-       "n": 5247,
-       "share": 16,
-       "base": 52.8,
-       "verdict": "above"
+       "wr": 52.8,
+       "n": 250,
+       "share": 18,
+       "base": 52.2,
+       "verdict": "level"
       },
       "plain": "Bonus damage that grows as you kill minions and monsters. Saturation Charge clears waves quickly, so farming hard early ramps it up for later fights."
      },
@@ -12419,11 +12353,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 56.2,
-       "n": 4024,
-       "share": 77,
-       "base": 52.8,
-       "verdict": "above"
+       "wr": 51.5,
+       "n": 194,
+       "share": 78,
+       "base": 52.2,
+       "verdict": "level"
       },
       "plain": "Rifle shots heal you a little, more on critical hits. Small sustain that pays off in long trades and crit builds."
      },
@@ -12434,11 +12368,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 55.6,
-       "n": 3809,
-       "share": 73,
-       "base": 52.8,
-       "verdict": "above"
+       "wr": 49.7,
+       "n": 149,
+       "share": 60,
+       "base": 52.2,
+       "verdict": "below"
       },
       "plain": "After you farm 150 units, your rifle gets a permanent chunk of critical chance. A farming payoff for crit builds."
      },
@@ -12448,13 +12382,7 @@
       "text": "Eviction Grenade:  Lob a grenade that pierces Enemy Units. Explodes upon hitting Terrain. Deals 90 (+80%) Damage and Stuns for 0.1s. Launches Back Enemy Heroes. Launched Heroes take 20% more damage from you for 1s.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 57.3,
-       "n": 220,
-       "share": 1,
-       "base": 52.8,
-       "verdict": "above"
-      },
+      "field": null,
       "plain": "A grenade that knocks enemies back and makes launched heroes take more of your damage briefly. Use it to peel a diver off you, then follow with rifle shots or Frag Order."
      }
     ]
@@ -12690,7 +12618,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "1,161 hero damage a minute, more than 76% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum."
+     "text": "1,161 hero damage a minute, more than 86% of Legion carry players this patch (28% of the team's). The damage came from Resolution, Mutilator, Infernum."
     },
     "tabs": [
      "damage",
@@ -12700,11 +12628,11 @@
     "vsNorm": {
      "dpm": {
       "value": 1160.68,
-      "pct": 76
+      "pct": 86
      },
      "share": {
       "value": 0.28,
-      "pct": 75
+      "pct": 78
      },
      "kp": {
       "value": 0.76,
@@ -12712,22 +12640,22 @@
      },
      "dp10": {
       "value": 1.22,
-      "pct": 25
+      "pct": 22
      },
      "gpm": {
       "value": 521.56,
-      "pct": 58
+      "pct": 72
      },
      "hpm": {
       "value": 146.07,
-      "pct": 55
+      "pct": 60
      },
      "mpm": {
       "value": 466.24,
-      "pct": 76
+      "pct": 82
      }
     },
-    "normN": 8668
+    "normN": 1380
    },
    "worked": {
     "stacks": [
@@ -12792,7 +12720,7 @@
        {
         "name": "Mutilator",
         "kind": "item",
-        "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+        "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
        },
        {
         "name": "The Perforator",
@@ -12857,15 +12785,15 @@
      }
     ],
     "copy": {
-     "verdict": "proven",
-     "text": "Xyris (Iron Will + Bone Collector): 55.8% in 3,223 Legion carry games, above the hero's 52.8%. Proven this patch: worth copying."
+     "verdict": "beat-us",
+     "text": "Xyris (Iron Will + Bone Collector): 50.4% in 131 Legion carry games, below the hero's 52.2%. It wins less than usual elsewhere: it beat us, not the field."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.8
+   "score": 0.83
   }
  },
  "streamMatch": {
@@ -13713,16 +13641,16 @@
   },
   "field": {
    "us": {
-    "wr": 50.5,
-    "n": 16612,
+    "wr": 49.9,
+    "n": 2383,
     "band": "40-50% magical"
    },
    "them": {
-    "wr": 50.5,
-    "n": 16612,
+    "wr": 49.9,
+    "n": 2383,
     "band": "40-50% magical"
    },
-   "best": "20-30% magical (52.9% win)"
+   "best": "30-40% magical (52.1% win)"
   }
  },
  "loadoutCoach": {

@@ -7849,8 +7849,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -7878,7 +7878,7 @@
      ],
      "playedTank": {
       "mpm": 2339,
-      "x": 1.7
+      "x": 1.9
      }
     },
     {
@@ -7937,10 +7937,10 @@
    "style": "mixed",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "them": {
@@ -7958,7 +7958,7 @@
      ],
      "playedTank": {
       "mpm": 2649,
-      "x": 1.9
+      "x": 2.5
      }
     },
     {
@@ -8027,10 +8027,10 @@
    "style": "brawl",
    "shape": "1t1d",
    "shapeWr": {
-    "n": 54954,
-    "w": 27817,
-    "wr": 50.6,
-    "ci95": 0.4
+    "n": 817,
+    "w": 386,
+    "wr": 47.2,
+    "ci95": 3.4
    }
   },
   "tankEdge": {
@@ -8039,7 +8039,7 @@
   },
   "diverEdge": {
    "diff": 1,
-   "wr": 48.3
+   "wr": 51.2
   },
   "checks": [
    {
@@ -8050,7 +8050,7 @@
    {
     "id": "tank-count",
     "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (1 v 1). In the game, counting heroes who played as tanks: 2 v 2. Ours: Shinbi (2,339 mitigated a minute, 1.7x an average jungler's). Theirs: Greystone (2,649 mitigated a minute, 1.9x an average offlaner's)."
+    "text": "Matched or beat their tank heroes in the draft (1 v 1). In the game, counting heroes who played as tanks: 2 v 2. Ours: Shinbi (2,339 mitigated a minute, 1.9x an average jungler's). Theirs: Greystone (2,649 mitigated a minute, 2.5x an average offlaner's)."
    },
    {
     "id": "divers",
@@ -8079,26 +8079,26 @@
    "reason": "Grux is a second diver",
    "options": [
     {
-     "slug": "kaelen",
-     "name": "Kaelen",
-     "wr": 54.7,
-     "n": 7884
-    },
-    {
-     "slug": "riktor",
-     "name": "Riktor",
-     "wr": 51.3,
-     "n": 5522
-    },
-    {
      "slug": "steel",
      "name": "Steel",
-     "wr": 50.6,
-     "n": 11353
+     "wr": 49.7,
+     "n": 435
+    },
+    {
+     "slug": "aurora",
+     "name": "Aurora",
+     "wr": 47.1,
+     "n": 505
+    },
+    {
+     "slug": "sevarog",
+     "name": "Sevarog",
+     "wr": 45.9,
+     "n": 340
     }
    ]
   },
-  "summary": "Draft: 1 tank, 2 divers vs their 1 tank, 1 diver. In 1.18 ranked, our shape won 49.7% and theirs 50.6%. Shinbi, Greystone played as tanks without being tank heroes."
+  "summary": "Draft: 1 tank, 2 divers vs their 1 tank, 1 diver. In 1.19 ranked, our shape won 54% and theirs 47.2%. Shinbi, Greystone played as tanks without being tank heroes."
  },
  "kitRead": {
   "cc": {
@@ -8420,23 +8420,116 @@
    "hero": "Iggy & Scorch",
    "slug": "iggy-scorch",
    "takedowns": 11,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Hold This!",
+     "text": "Molotov permanently gains +5 Explosion Damage against Heroes each time its Explosion hits one.",
+     "ability": {
+      "name": "Molotov",
+      "key": "RMB",
+      "what": "Iggy flings a Molotov that deals 50/70/90/110/130 (+40%) magical damage to enemies hit by the explosion.",
+      "cd": 8,
+      "cdHaste": 6
+     },
+     "numbers": [],
+     "field": {
+      "wr": 51.3,
+      "n": 267,
+      "share": 34,
+      "base": 51,
+      "verdict": "level"
+     },
+     "plain": "Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Vesh",
+     "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.",
+     "ability": null,
+     "numbers": [
+      "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
+     ],
+     "field": {
+      "wr": 52.4,
+      "n": 515,
+      "share": 67,
+      "base": 51,
+      "verdict": "above"
+     },
+     "plain": "Every ability that hits a hero adds a burn. Turret fireballs, Molotov's fire and Inferno all hit repeatedly, so the burn stays up."
+    },
+    {
+     "kind": "minor",
+     "name": "Lich",
+     "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 51.7,
+      "n": 439,
+      "share": 85,
+      "base": 51,
+      "verdict": "level"
+     },
+     "plain": "Heals you from magic damage. Turrets, fire fields and Inferno are all magic damage, so it gives steady sustain."
+    },
+    {
+     "kind": "minor",
+     "name": "Mind Rot",
+     "text": "The major also deals 2% of the target's current health as bonus damage.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 50.8,
+      "n": 441,
+      "share": 86,
+      "base": 51,
+      "verdict": "level"
+     },
+     "plain": "Your Vesh burn also deals damage based on the target's current health, so your fire hurts healthy, tanky heroes more."
+    },
+    {
+     "kind": "crest",
+     "name": "Epoch",
+     "text": "Stasis Device:  Enter Stasis for 2.5s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.1,
+      "n": 585,
+      "share": 76,
+      "base": 51,
+      "verdict": "above"
+     },
+     "plain": "Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Tainted Scepter",
       "amount": 10,
+      "note": "bought at 15:59",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 15:59"
      },
      {
       "what": "Entropy",
       "amount": 15,
+      "note": "bought at 27:03",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 27:03"
+     },
+     {
+      "what": "Epoch",
+      "amount": 8,
+      "note": "crest",
+      "kind": "crest",
+      "how": "+8 ability haste"
      }
     ],
-    "total": 25,
+    "total": 33,
     "fightBonus": null,
     "ultOnly": 0
    },
@@ -8444,8 +8537,8 @@
     "name": "Inferno",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
-    "endGame": 68,
+    "rankKnown": true,
+    "endGame": 63.9,
     "inFight": null
    },
    "fedBy": [
@@ -8453,30 +8546,38 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Soaked the fights. 597 damage mitigated a minute, more than 86% of Iggy & Scorch mid players this patch.",
-    "Inferno at top rank: 85s base, about 68s by the end (20% shorter) from 25 ability haste: Tainted Scepter 10, Entropy 15.",
+    "Lead story: Soaked the fights. 597 damage mitigated a minute, more than 92% of Iggy & Scorch mid players this patch.",
+    "Inferno at rank 3: 85s base, about 63.9s by the end (25% shorter) from 33 ability haste: Tainted Scepter 10, Entropy 15, Epoch 8.",
     "11 takedowns (8 kills, 3 assists) fed: Tainted Scepter (Malice).",
-    "Iggy & Scorch dealt 51,402 hero damage, 26% of their team's, with +520 magical power from items.",
-    "Penetration: Combustion 9, Wraith Leggings 11; against Revenant (level 17 estimated: about 47 magical armor, 27 after penetration) and Shinbi (level 17 estimated: about 60 magical armor, 40 after penetration) that is about 16% and 14% more damage (estimate: percent penetration taken before flat).",
+    "Iggy & Scorch dealt 51,402 hero damage, 26% of their team's, with +550 magical power from items.",
+    "Penetration: Combustion 9, Wraith Leggings 11; against Revenant (level 18: about 49 magical armor, 29 after penetration; took 19,394 magical damage from heroes, 59% of all hero damage they took) and Shinbi (level 18: about 62 magical armor, 42 after penetration; took 25,337 magical damage from heroes, 54% of all hero damage they took) that is about 16% and 14% more damage (estimate: percent penetration taken before flat).",
     "Tainted Scepter (item): On Dealing Magical Damage: Reduce the Target's Healing by 45% for 4s.",
     "Tainted Scepter (item): Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack.",
     "Combustion (item): On dealing Ability Damage: Deal 50 (+18%) Damage to the Target and nearby Enemies.",
     "Wraith Leggings (item): Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage.",
     "Entropy (item): On dealing Ability Damage: Deal 3 (+3.5%) additional Damage. Each Ability can only trigger this effect once every 0.2s, per Target.",
-    "Sustain: Orb Of Enlightenment: On Ability Cast: Restore 3% Missing Health over 5s.; 1,379 healing recorded.",
+    "Vesh (Eternal): Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s.",
+    "Mind Rot (Eternal minor): The major also deals 2% of the target's current health as bonus damage.",
+    "Sustain: Orb Of Enlightenment: On Ability Cast: Restore 3% Missing Health over 5s.; Lich: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.; 1,379 healing recorded.",
     "Toughness: +450 health; took 38,598 damage, mitigated 24,458, died 6 times.",
-    "Lesson: Iggy & Scorch's penetration cut through: Revenant took about 16% more magical damage than their armor alone allows (estimate: at level 17 (estimated) their armor was about 47, about 27 after 20 flat penetration).",
-    "Stack (Every ability hit set off): 3 effects on one trigger: Combustion, Wraith Leggings, Entropy. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 25 ability haste brought them back 20% sooner: more casts, more triggers.",
+    "Lesson: Iggy & Scorch's penetration cut through: Revenant took about 16% more magical damage than their armor alone allows (estimate: at level 18 their armor was about 49, about 29 after 20 flat penetration).",
+    "Loadout augment Hold This!: Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up. (game text: Molotov permanently gains +5 Explosion Damage against Heroes each time its Explosion hits one.) (changes Molotov, 6s cooldown with their haste) Field: 51.3% in 267 games, 34% of picks, level the hero-role's 51%.",
+    "Loadout Eternal Vesh: Every ability that hits a hero adds a burn. Turret fireballs, Molotov's fire and Inferno all hit repeatedly, so the burn stays up. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 23.4% by the end (41 min)] Field: 52.4% in 515 games, 67% of picks, above the hero-role's 51%.",
+    "Loadout minor Lich: Heals you from magic damage. Turrets, fire fields and Inferno are all magic damage, so it gives steady sustain. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 51.7% in 439 games, 85% of picks, level the hero-role's 51%.",
+    "Loadout minor Mind Rot: Your Vesh burn also deals damage based on the target's current health, so your fire hurts healthy, tanky heroes more. (game text: The major also deals 2% of the target's current health as bonus damage.) Field: 50.8% in 441 games, 86% of picks, level the hero-role's 51%.",
+    "Loadout crest Epoch: Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting. (game text: Stasis Device:  Enter Stasis for 2.5s.) Field: 52.1% in 585 games, 76% of picks, above the hero-role's 51%.",
+    "Stack (Every ability hit set off): 5 effects on one trigger: Combustion, Wraith Leggings, Entropy, Vesh, Mind Rot. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 33 ability haste brought them back 25% sooner: more casts, more triggers.",
+    "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same trigger as the items (every ability hit set off), so the same hits paid out twice.",
     "Countered? 1 of the 4 players Iggy & Scorch killed built magical armor (Steel). We killed Iggy & Scorch 6 times.",
-    "Copy it? Too few Iggy & Scorch midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Copy it? Vesh (Lich + Mind Rot): 51.3% in 400 Iggy & Scorch midlane games, level with the hero's 51%. A standard setup: what made it work was this game, not a secret build."
    ],
    "card": {
     "ult": {
      "name": "Inferno",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
-     "endGame": 68,
+     "rankKnown": true,
+     "endGame": 63.9,
      "inFight": null
     },
     "takedowns": {
@@ -8485,26 +8586,32 @@
      "assists": 3
     },
     "heals": false,
-    "lesson": null,
+    "lesson": "Inferno came back about every 64s instead of 85s by the end (25% shorter). Count it, and take fights while it is down.",
     "haste": [
      {
       "name": "Tainted Scepter",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 15:59"
      },
      {
       "name": "Entropy",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 27:03"
+     },
+     {
+      "name": "Epoch",
+      "kind": "crest",
+      "amount": 8,
+      "how": "+8 ability haste"
      }
     ],
     "fight": null,
     "extras": [],
     "power": {
      "type": "magical",
-     "power": 520,
+     "power": 550,
      "pen": {
       "flat": 20,
       "pct": 0,
@@ -8517,57 +8624,72 @@
       {
        "name": "🎮 private",
        "hero": "Revenant",
-       "armor": 47,
-       "after": 27,
+       "armor": 49,
+       "after": 29,
        "more": 16,
        "diedTo": 4,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 19394,
+        "total": 32900
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Shinbi",
-       "armor": 60,
-       "after": 40,
+       "armor": 62,
+       "after": 42,
        "more": 14,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 25337,
+        "total": 47260
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Grux",
-       "armor": 60,
-       "after": 40,
+       "armor": 62,
+       "after": 42,
        "more": 14,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 15137,
+        "total": 42516
+       }
       },
       {
        "name": "Xeebs",
        "hero": "Steel",
-       "armor": 155,
-       "after": 135,
-       "more": 9,
+       "armor": 157,
+       "after": 137,
+       "more": 8,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 23703,
+        "total": 51141
+       }
       },
       {
        "name": "Mr_Meat31",
        "hero": "Murdock",
-       "armor": 46,
-       "after": 26,
+       "armor": 48,
+       "after": 28,
        "more": 16,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 15165,
+        "total": 25816
+       }
       }
      ],
      "level": 17,
@@ -8596,6 +8718,16 @@
        "name": "Entropy",
        "kind": "item",
        "how": "On dealing Ability Damage: Deal 3 (+3.5%) additional Damage. Each Ability can only trigger this effect once every 0.2s, per Target."
+      },
+      {
+       "name": "Vesh",
+       "kind": "Eternal",
+       "how": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s."
+      },
+      {
+       "name": "Mind Rot",
+       "kind": "Eternal minor",
+       "how": "The major also deals 2% of the target's current health as bonus damage."
       }
      ],
      "items": [
@@ -8661,6 +8793,15 @@
        "pen": 0,
        "penPct": 0,
        "effects": []
+      },
+      {
+       "slug": "epoch",
+       "name": "Epoch",
+       "kind": "crest",
+       "power": 30,
+       "pen": 0,
+       "penPct": 0,
+       "effects": []
       }
      ],
      "dealt": {
@@ -8674,6 +8815,11 @@
         "name": "Orb Of Enlightenment",
         "kind": "item",
         "how": "On Ability Cast: Restore 3% Missing Health over 5s."
+       },
+       {
+        "name": "Lich",
+        "kind": "Eternal minor",
+        "how": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
        }
       ],
       "healing": 1379
@@ -8687,12 +8833,12 @@
       "deaths": 6
      }
     },
-    "powerLesson": "Iggy & Scorch's penetration cut through: Revenant took about 16% more magical damage than their armor alone allows (estimate: at level 17 (estimated) their armor was about 47, about 27 after 20 flat penetration).",
+    "powerLesson": "Iggy & Scorch's penetration cut through: Revenant took about 16% more magical damage than their armor alone allows (estimate: at level 18 their armor was about 49, about 29 after 20 flat penetration).",
     "story": {
      "lead": {
       "id": "tough",
       "title": "Soaked the fights",
-      "text": "597 damage mitigated a minute, more than 86% of Iggy & Scorch mid players this patch."
+      "text": "597 damage mitigated a minute, more than 92% of Iggy & Scorch mid players this patch."
      },
      "tabs": [
       "alive",
@@ -8702,34 +8848,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1253.71,
-       "pct": 79
+       "pct": 82
       },
       "share": {
        "value": 0.26,
-       "pct": 62
+       "pct": 56
       },
       "kp": {
        "value": 0.48,
-       "pct": 75
+       "pct": 72
       },
       "dp10": {
        "value": 1.46,
-       "pct": 45
+       "pct": 42
       },
       "gpm": {
        "value": 558.41,
-       "pct": 72
+       "pct": 75
       },
       "hpm": {
        "value": 33.63,
-       "pct": 8
+       "pct": 11
       },
       "mpm": {
        "value": 596.54,
-       "pct": 86
+       "pct": 92
       }
      },
-     "normN": 4470
+     "normN": 774
     },
     "worked": {
      "stacks": [
@@ -8751,12 +8897,22 @@
          "name": "Entropy",
          "kind": "item",
          "text": "On dealing Ability Damage: Deal 3 (+3.5%) additional Damage. Each Ability can only trigger this effect once every 0.2s, per Target."
+        },
+        {
+         "name": "Vesh",
+         "kind": "Eternal",
+         "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s."
+        },
+        {
+         "name": "Mind Rot",
+         "kind": "Eternal minor",
+         "text": "The major also deals 2% of the target's current health as bonus damage."
         }
        ],
-       "text": "3 effects on one trigger: Combustion, Wraith Leggings, Entropy. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 25 ability haste brought them back 20% sooner: more casts, more triggers."
+       "text": "5 effects on one trigger: Combustion, Wraith Leggings, Entropy, Vesh, Mind Rot. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 33 ability haste brought them back 25% sooner: more casts, more triggers."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same trigger as the items (every ability hit set off), so the same hits paid out twice.",
      "countered": [
       {
        "ok": false,
@@ -8768,15 +8924,99 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Iggy & Scorch midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "standard",
+      "text": "Vesh (Lich + Mind Rot): 51.3% in 400 Iggy & Scorch midlane games, level with the hero's 51%. A standard setup: what made it work was this game, not a secret build."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Hold This!",
+      "text": "Molotov permanently gains +5 Explosion Damage against Heroes each time its Explosion hits one.",
+      "ability": {
+       "name": "Molotov",
+       "key": "RMB",
+       "what": "Iggy flings a Molotov that deals 50/70/90/110/130 (+40%) magical damage to enemies hit by the explosion.",
+       "cd": 8,
+       "cdHaste": 6
+      },
+      "numbers": [],
+      "field": {
+       "wr": 51.3,
+       "n": 267,
+       "share": 34,
+       "base": 51,
+       "verdict": "level"
+      },
+      "plain": "Every Molotov explosion that hits a hero makes future Molotovs permanently stronger. Land it on heroes early and often in lane to scale it up."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Vesh",
+      "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.",
+      "ability": null,
+      "numbers": [
+       "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
+      ],
+      "field": {
+       "wr": 52.4,
+       "n": 515,
+       "share": 67,
+       "base": 51,
+       "verdict": "above"
+      },
+      "plain": "Every ability that hits a hero adds a burn. Turret fireballs, Molotov's fire and Inferno all hit repeatedly, so the burn stays up."
+     },
+     {
+      "kind": "minor",
+      "name": "Lich",
+      "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 51.7,
+       "n": 439,
+       "share": 85,
+       "base": 51,
+       "verdict": "level"
+      },
+      "plain": "Heals you from magic damage. Turrets, fire fields and Inferno are all magic damage, so it gives steady sustain."
+     },
+     {
+      "kind": "minor",
+      "name": "Mind Rot",
+      "text": "The major also deals 2% of the target's current health as bonus damage.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 50.8,
+       "n": 441,
+       "share": 86,
+       "base": 51,
+       "verdict": "level"
+      },
+      "plain": "Your Vesh burn also deals damage based on the target's current health, so your fire hurts healthy, tanky heroes more."
+     },
+     {
+      "kind": "crest",
+      "name": "Epoch",
+      "text": "Stasis Device:  Enter Stasis for 2.5s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.1,
+       "n": 585,
+       "share": 76,
+       "base": 51,
+       "verdict": "above"
+      },
+      "plain": "Your panic button. When divers jump you, freeze yourself to wait out their burst while your turrets keep shooting."
+     }
+    ]
    },
    "power": {
     "type": "magical",
-    "power": 520,
+    "power": 550,
     "pen": {
      "flat": 20,
      "pct": 0,
@@ -8789,57 +9029,72 @@
      {
       "name": "🎮 private",
       "hero": "Revenant",
-      "armor": 47,
-      "after": 27,
+      "armor": 49,
+      "after": 29,
       "more": 16,
       "diedTo": 4,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 19394,
+       "total": 32900
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Shinbi",
-      "armor": 60,
-      "after": 40,
+      "armor": 62,
+      "after": 42,
       "more": 14,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 25337,
+       "total": 47260
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Grux",
-      "armor": 60,
-      "after": 40,
+      "armor": 62,
+      "after": 42,
       "more": 14,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 15137,
+       "total": 42516
+      }
      },
      {
       "name": "Xeebs",
       "hero": "Steel",
-      "armor": 155,
-      "after": 135,
-      "more": 9,
+      "armor": 157,
+      "after": 137,
+      "more": 8,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 23703,
+       "total": 51141
+      }
      },
      {
       "name": "Mr_Meat31",
       "hero": "Murdock",
-      "armor": 46,
-      "after": 26,
+      "armor": 48,
+      "after": 28,
       "more": 16,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 15165,
+       "total": 25816
+      }
      }
     ],
     "level": 17,
@@ -8868,6 +9123,16 @@
       "name": "Entropy",
       "kind": "item",
       "how": "On dealing Ability Damage: Deal 3 (+3.5%) additional Damage. Each Ability can only trigger this effect once every 0.2s, per Target."
+     },
+     {
+      "name": "Vesh",
+      "kind": "Eternal",
+      "how": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s."
+     },
+     {
+      "name": "Mind Rot",
+      "kind": "Eternal minor",
+      "how": "The major also deals 2% of the target's current health as bonus damage."
      }
     ],
     "items": [
@@ -8933,6 +9198,15 @@
       "pen": 0,
       "penPct": 0,
       "effects": []
+     },
+     {
+      "slug": "epoch",
+      "name": "Epoch",
+      "kind": "crest",
+      "power": 30,
+      "pen": 0,
+      "penPct": 0,
+      "effects": []
      }
     ],
     "dealt": {
@@ -8946,6 +9220,11 @@
        "name": "Orb Of Enlightenment",
        "kind": "item",
        "how": "On Ability Cast: Restore 3% Missing Health over 5s."
+      },
+      {
+       "name": "Lich",
+       "kind": "Eternal minor",
+       "how": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
       }
      ],
      "healing": 1379
@@ -8963,7 +9242,7 @@
     "lead": {
      "id": "tough",
      "title": "Soaked the fights",
-     "text": "597 damage mitigated a minute, more than 86% of Iggy & Scorch mid players this patch."
+     "text": "597 damage mitigated a minute, more than 92% of Iggy & Scorch mid players this patch."
     },
     "tabs": [
      "alive",
@@ -8973,34 +9252,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1253.71,
-      "pct": 79
+      "pct": 82
      },
      "share": {
       "value": 0.26,
-      "pct": 62
+      "pct": 56
      },
      "kp": {
       "value": 0.48,
-      "pct": 75
+      "pct": 72
      },
      "dp10": {
       "value": 1.46,
-      "pct": 45
+      "pct": 42
      },
      "gpm": {
       "value": 558.41,
-      "pct": 72
+      "pct": 75
      },
      "hpm": {
       "value": 33.63,
-      "pct": 8
+      "pct": 11
      },
      "mpm": {
       "value": 596.54,
-      "pct": 86
+      "pct": 92
      }
     },
-    "normN": 4470
+    "normN": 774
    },
    "worked": {
     "stacks": [
@@ -9022,12 +9301,22 @@
         "name": "Entropy",
         "kind": "item",
         "text": "On dealing Ability Damage: Deal 3 (+3.5%) additional Damage. Each Ability can only trigger this effect once every 0.2s, per Target."
+       },
+       {
+        "name": "Vesh",
+        "kind": "Eternal",
+        "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s."
+       },
+       {
+        "name": "Mind Rot",
+        "kind": "Eternal minor",
+        "text": "The major also deals 2% of the target's current health as bonus damage."
        }
       ],
-      "text": "3 effects on one trigger: Combustion, Wraith Leggings, Entropy. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 25 ability haste brought them back 20% sooner: more casts, more triggers."
+      "text": "5 effects on one trigger: Combustion, Wraith Leggings, Entropy, Vesh, Mind Rot. Iggy & Scorch has 4 damaging abilities (Molotov, Oil Spill, Inferno hit an area, so one cast sets them off on several heroes), and 33 ability haste brought them back 25% sooner: more casts, more triggers."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same trigger as the items (every ability hit set off), so the same hits paid out twice.",
     "countered": [
      {
       "ok": false,
@@ -9039,8 +9328,8 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Iggy & Scorch midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "standard",
+     "text": "Vesh (Lich + Mind Rot): 51.3% in 400 Iggy & Scorch midlane games, level with the hero's 51%. A standard setup: what made it work was this game, not a secret build."
     }
    },
    "us": false,
@@ -9055,26 +9344,83 @@
    "hero": "Aurora",
    "slug": "aurora",
    "takedowns": 8,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Glacial Thorns",
+     "text": "Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.",
+     "ability": {
+      "name": "Glacial Charge",
+      "key": "Q",
+      "what": "Aurora dashes forward, leaving behind a wall of ice that other Heroes can walk on for the next 5s.",
+      "cd": 18,
+      "cdHaste": 12.9
+     },
+     "numbers": [],
+     "field": {
+      "wr": 63.4,
+      "n": 93,
+      "share": 94,
+      "base": 63.6,
+      "verdict": "level"
+     },
+     "plain": "Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Pilow",
+     "text": "Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "minor",
+     "name": "Diffusion",
+     "text": "Increases the radius of Pilow’s debuff pulse by 50% and its duration by 1.5s.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "minor",
+     "name": "Neurotoxin",
+     "text": "Pilow additionally increases damage enemies take by 1.5% per stack.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "crest",
+     "name": "Rift Walkers",
+     "text": "Rift Snatcher:  Dash forward a short distance. Pull nearby Heroes towards you. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Tainted Charm",
       "amount": 10,
+      "note": "bought at 8:18",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:18"
      },
      {
       "what": "Tainted Scepter",
       "amount": 10,
+      "note": "bought at 29:20",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 29:20"
      },
      {
       "what": "Astral Catalyst",
       "amount": 20,
+      "note": "bought at 38:49",
       "kind": "item",
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 38:49"
      }
     ],
     "total": 40,
@@ -9085,32 +9431,39 @@
     "name": "Cryoseism",
     "base": 110,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 78.6,
     "inFight": null
    },
    "fedBy": [
-    "Tainted Scepter (Malice): Once every second: Gain a stack of Malice.• Stacks up to 15 times.• Takedowns grant 15 stacks instantly.• Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack.",
-    "Astral Catalyst: Damage Dealt: Takedowns:"
+    "Tainted Scepter (Malice): Once every second: Gain a stack of Malice.• Stacks up to 15 times.• Takedowns grant 15 stacks instantly.• Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack."
    ],
    "ultPlus": [
     "Astral Catalyst (Ravenous): Hero Kills reduce your Ultimate Cooldown by 25%.• Hero Assists reduce your Ultimate Cooldown by 15%."
    ],
    "lines": [
-    "Lead story: Damage well above normal. 789 hero damage a minute, more than 93% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter.",
-    "Cryoseism at top rank: 110s base, about 78.6s by the end (29% shorter) from 40 ability haste: Tainted Charm 10, Tainted Scepter 10, Astral Catalyst 20.",
-    "8 takedowns (5 kills, 3 assists) fed: Tainted Scepter (Malice), Astral Catalyst.",
+    "Lead story: Damage well above normal. 789 hero damage a minute, more than 98% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter.",
+    "Cryoseism at rank 3: 110s base, about 78.6s by the end (29% shorter) from 40 ability haste: Tainted Charm 10, Tainted Scepter 10, Astral Catalyst 20.",
+    "8 takedowns (5 kills, 3 assists) fed: Tainted Scepter (Malice).",
     "Astral Catalyst (Ravenous): Hero Kills reduce your Ultimate Cooldown by 25%.• Hero Assists reduce your Ultimate Cooldown by 15%.",
     "Aurora dealt 32,368 hero damage, 16% of their team's, with +260 magical power from items.",
-    "Penetration: Wraith Leggings 11; against Murdock (level 17 estimated: about 46 magical armor, 35 after penetration) and Revenant (level 17 estimated: about 47 magical armor, 36 after penetration) that is about 8% and 8% more damage (estimate: percent penetration taken before flat).",
-    "Forticus (item): Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size.",
+    "Penetration: Wraith Leggings 11; against Murdock (level 18: about 48 magical armor, 37 after penetration; took 15,165 magical damage from heroes, 59% of all hero damage they took) and Revenant (level 18: about 49 magical armor, 38 after penetration; took 19,394 magical damage from heroes, 59% of all hero damage they took) that is about 8% and 8% more damage (estimate: percent penetration taken before flat).",
+    "Forticus (item): Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size.",
     "Wraith Leggings (item): Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage.",
     "Tainted Scepter (item): On Dealing Magical Damage: Reduce the Target's Healing by 45% for 4s.",
     "Tainted Scepter (item): Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack.",
     "Astral Catalyst (item): On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield.",
-    "Sustain: Forticus: Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.; Forticus: Shield Activations: Hero Combat Time:; Astral Catalyst: On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield.; 4,366 healing recorded.",
-    "Toughness: +1100 health, +100 physical armor, +40 magical armor, +50% tenacity; took 48,807 damage, mitigated 50,372, died 5 times.",
+    "Pilow (Eternal): Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.",
+    "Neurotoxin (Eternal minor): Pilow additionally increases damage enemies take by 1.5% per stack.",
+    "Glacial Thorns (augment): Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.",
+    "Sustain: Forticus: Upon taking Hero damage: Gain a (+6%) Shield for 3s.; Astral Catalyst: On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield.; 4,366 healing recorded.",
+    "Toughness: +1220 health, +100 physical armor, +40 magical armor, +50% tenacity; took 48,807 damage, mitigated 50,372, died 5 times.",
+    "Loadout augment Glacial Thorns: Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost. (game text: Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.) (changes Glacial Charge, 12.9s cooldown with their haste) Field: 63.4% in 93 games, 94% of picks, level the hero-role's 63.6%.",
+    "Loadout Eternal Pilow: Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.",
+    "Loadout minor Diffusion: Increases the radius of Pilow’s debuff pulse by 50% and its duration by 1.5s.",
+    "Loadout minor Neurotoxin: Pilow additionally increases damage enemies take by 1.5% per stack.",
+    "Loadout crest Rift Walkers: Rift Snatcher:  Dash forward a short distance. Pull nearby Heroes towards you. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Forticus, Astral Catalyst. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Countered? 0 of the 3 players Aurora killed built magical armor. We killed Aurora 5 times.",
     "Copy it? Too few Aurora support games with this Eternal or core this patch to say whether it wins elsewhere."
@@ -9120,7 +9473,7 @@
      "name": "Cryoseism",
      "base": 110,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 78.6,
      "inFight": null
     },
@@ -9136,19 +9489,19 @@
       "name": "Tainted Charm",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:18"
      },
      {
       "name": "Tainted Scepter",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 29:20"
      },
      {
       "name": "Astral Catalyst",
       "kind": "item",
       "amount": 20,
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 38:49"
      }
     ],
     "fight": null,
@@ -9167,57 +9520,72 @@
       {
        "name": "Mr_Meat31",
        "hero": "Murdock",
-       "armor": 46,
-       "after": 35,
+       "armor": 48,
+       "after": 37,
        "more": 8,
        "diedTo": 3,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 15165,
+        "total": 25816
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Revenant",
-       "armor": 47,
-       "after": 36,
+       "armor": 49,
+       "after": 38,
        "more": 8,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 19394,
+        "total": 32900
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Shinbi",
-       "armor": 60,
-       "after": 49,
+       "armor": 62,
+       "after": 51,
        "more": 7,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 25337,
+        "total": 47260
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Grux",
-       "armor": 60,
-       "after": 49,
+       "armor": 62,
+       "after": 51,
        "more": 7,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 15137,
+        "total": 42516
+       }
       },
       {
        "name": "Xeebs",
        "hero": "Steel",
-       "armor": 155,
-       "after": 144,
-       "more": 5,
+       "armor": 157,
+       "after": 146,
+       "more": 4,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 23703,
+        "total": 51141
+       }
       }
      ],
      "level": 17,
@@ -9225,12 +9593,12 @@
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       },
       {
        "name": "Wraith Leggings",
@@ -9251,6 +9619,21 @@
        "name": "Astral Catalyst",
        "kind": "item",
        "how": "On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield."
+      },
+      {
+       "name": "Pilow",
+       "kind": "Eternal",
+       "how": "Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times."
+      },
+      {
+       "name": "Neurotoxin",
+       "kind": "Eternal minor",
+       "how": "Pilow additionally increases damage enemies take by 1.5% per stack."
+      },
+      {
+       "name": "Glacial Thorns",
+       "kind": "augment",
+       "how": "Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s."
       }
      ],
      "items": [
@@ -9262,8 +9645,8 @@
        "pen": 0,
        "penPct": 0,
        "effects": [
-        "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+        "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
        ]
       },
       {
@@ -9311,12 +9694,7 @@
        {
         "name": "Forticus",
         "kind": "item",
-        "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
-       },
-       {
-        "name": "Forticus",
-        "kind": "item",
-        "how": "Shield Activations: Hero Combat Time:"
+        "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
        },
        {
         "name": "Astral Catalyst",
@@ -9328,7 +9706,7 @@
      },
      "tough": {
       "stats": [
-       "+1100 health",
+       "+1220 health",
        "+100 physical armor",
        "+40 magical armor",
        "+50% tenacity"
@@ -9343,7 +9721,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "789 hero damage a minute, more than 93% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter."
+      "text": "789 hero damage a minute, more than 98% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter."
      },
      "tabs": [
       "damage",
@@ -9353,34 +9731,34 @@
      "vsNorm": {
       "dpm": {
        "value": 789.46,
-       "pct": 93
+       "pct": 98
       },
       "share": {
        "value": 0.16,
-       "pct": 84
+       "pct": 89
       },
       "kp": {
        "value": 0.35,
-       "pct": 29
+       "pct": 34
       },
       "dp10": {
        "value": 1.22,
-       "pct": 50
+       "pct": 39
       },
       "gpm": {
        "value": 461.61,
-       "pct": 85
+       "pct": 90
       },
       "hpm": {
        "value": 106.49,
-       "pct": 39
+       "pct": 58
       },
       "mpm": {
        "value": 1228.59,
-       "pct": 76
+       "pct": 84
       }
      },
-     "normN": 1128
+     "normN": 99
     },
     "worked": {
      "stacks": [
@@ -9391,7 +9769,7 @@
         {
          "name": "Forticus",
          "kind": "item",
-         "text": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+         "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
         },
         {
          "name": "Astral Catalyst",
@@ -9418,7 +9796,61 @@
       "text": "Too few Aurora support games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Glacial Thorns",
+      "text": "Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s.",
+      "ability": {
+       "name": "Glacial Charge",
+       "key": "Q",
+       "what": "Aurora dashes forward, leaving behind a wall of ice that other Heroes can walk on for the next 5s.",
+       "cd": 18,
+       "cdHaste": 12.9
+      },
+      "numbers": [],
+      "field": {
+       "wr": 63.4,
+       "n": 93,
+       "share": 94,
+       "base": 63.6,
+       "verdict": "level"
+      },
+      "plain": "Glacial Charge leaves crystals at its start that damage and briefly root. Dash past enemies so they are stuck right where you started, then follow with Hoarfrost."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Pilow",
+      "text": "Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "minor",
+      "name": "Diffusion",
+      "text": "Increases the radius of Pilow’s debuff pulse by 50% and its duration by 1.5s.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "minor",
+      "name": "Neurotoxin",
+      "text": "Pilow additionally increases damage enemies take by 1.5% per stack.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "crest",
+      "name": "Rift Walkers",
+      "text": "Rift Snatcher:  Dash forward a short distance. Pull nearby Heroes towards you. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     }
+    ]
    },
    "power": {
     "type": "magical",
@@ -9434,57 +9866,72 @@
      {
       "name": "Mr_Meat31",
       "hero": "Murdock",
-      "armor": 46,
-      "after": 35,
+      "armor": 48,
+      "after": 37,
       "more": 8,
       "diedTo": 3,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 15165,
+       "total": 25816
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Revenant",
-      "armor": 47,
-      "after": 36,
+      "armor": 49,
+      "after": 38,
       "more": 8,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 19394,
+       "total": 32900
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Shinbi",
-      "armor": 60,
-      "after": 49,
+      "armor": 62,
+      "after": 51,
       "more": 7,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 25337,
+       "total": 47260
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Grux",
-      "armor": 60,
-      "after": 49,
+      "armor": 62,
+      "after": 51,
       "more": 7,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 15137,
+       "total": 42516
+      }
      },
      {
       "name": "Xeebs",
       "hero": "Steel",
-      "armor": 155,
-      "after": 144,
-      "more": 5,
+      "armor": 157,
+      "after": 146,
+      "more": 4,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 23703,
+       "total": 51141
+      }
      }
     ],
     "level": 17,
@@ -9492,12 +9939,12 @@
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+      "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
      },
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
      },
      {
       "name": "Wraith Leggings",
@@ -9518,6 +9965,21 @@
       "name": "Astral Catalyst",
       "kind": "item",
       "how": "On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield."
+     },
+     {
+      "name": "Pilow",
+      "kind": "Eternal",
+      "how": "Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times."
+     },
+     {
+      "name": "Neurotoxin",
+      "kind": "Eternal minor",
+      "how": "Pilow additionally increases damage enemies take by 1.5% per stack."
+     },
+     {
+      "name": "Glacial Thorns",
+      "kind": "augment",
+      "how": "Glacial Charge spawns Hoarfrost Crystals at its base that deal 40/60/80/100/120 (+20%) Damage and Root for 0.5s."
      }
     ],
     "items": [
@@ -9529,8 +9991,8 @@
       "pen": 0,
       "penPct": 0,
       "effects": [
-       "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       ]
      },
      {
@@ -9578,12 +10040,7 @@
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
-      },
-      {
-       "name": "Forticus",
-       "kind": "item",
-       "how": "Shield Activations: Hero Combat Time:"
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
        "name": "Astral Catalyst",
@@ -9595,7 +10052,7 @@
     },
     "tough": {
      "stats": [
-      "+1100 health",
+      "+1220 health",
       "+100 physical armor",
       "+40 magical armor",
       "+50% tenacity"
@@ -9609,7 +10066,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "789 hero damage a minute, more than 93% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter."
+     "text": "789 hero damage a minute, more than 98% of Aurora support players this patch (16% of the team's). The damage came from Forticus, Wraith Leggings, Tainted Scepter."
     },
     "tabs": [
      "damage",
@@ -9619,34 +10076,34 @@
     "vsNorm": {
      "dpm": {
       "value": 789.46,
-      "pct": 93
+      "pct": 98
      },
      "share": {
       "value": 0.16,
-      "pct": 84
+      "pct": 89
      },
      "kp": {
       "value": 0.35,
-      "pct": 29
+      "pct": 34
      },
      "dp10": {
       "value": 1.22,
-      "pct": 50
+      "pct": 39
      },
      "gpm": {
       "value": 461.61,
-      "pct": 85
+      "pct": 90
      },
      "hpm": {
       "value": 106.49,
-      "pct": 39
+      "pct": 58
      },
      "mpm": {
       "value": 1228.59,
-      "pct": 76
+      "pct": 84
      }
     },
-    "normN": 1128
+    "normN": 99
    },
    "worked": {
     "stacks": [
@@ -9657,7 +10114,7 @@
        {
         "name": "Forticus",
         "kind": "item",
-        "text": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+        "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
        },
        {
         "name": "Astral Catalyst",
@@ -9694,20 +10151,86 @@
    "hero": "Greystone",
    "slug": "greystone",
    "takedowns": 10,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Close Cut",
+     "text": "Make Way deals 20% increased damage to the nearest Enemy Unit.",
+     "ability": {
+      "name": "Make Way",
+      "key": "Q",
+      "what": "Summon a fiery whirlwind that deals 90/145/200/255/310 (+90%)(+80%) physical damage over 4s.",
+      "cd": 10,
+      "cdHaste": 8.3
+     },
+     "numbers": [],
+     "field": {
+      "wr": 55.6,
+      "n": 509,
+      "share": 43,
+      "base": 57.4,
+      "verdict": "below"
+     },
+     "plain": "Make Way hits the nearest enemy harder. Stand on your target with the whirlwind to get the most from it."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Vermis",
+     "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "Every third basic attack on the same hero deals bonus damage based on their max health. Sacred Oath counts as a basic attack, so weave it in against tanks."
+    },
+    {
+     "kind": "minor",
+     "name": "Serration",
+     "text": "Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "Vermis's third-hit bonus also deals damage based on missing health, finishing wounded targets faster."
+    },
+    {
+     "kind": "minor",
+     "name": "Melting Point",
+     "text": "Deal 10% bonus damage to targets with more than 125 Physical Armor.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "More damage only against targets with over 125 physical armor. Make Way's shred lowers their armor, which can drop them under that line, so take it only into heavy-armor tanks."
+    },
+    {
+     "kind": "crest",
+     "name": "Judgement",
+     "text": "Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 55.1,
+      "n": 457,
+      "share": 38,
+      "base": 57.4,
+      "verdict": "below"
+     },
+     "plain": "An area hit around you that heals you on hero hits. Use it with Make Way in the middle of a fight to top up."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Tainted Blade",
       "amount": 10,
+      "note": "bought at 9:21",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 9:21"
      },
      {
       "what": "Volcanica",
       "amount": 10,
+      "note": "bought at 29:44",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 29:44"
      }
     ],
     "total": 20,
@@ -9718,7 +10241,7 @@
     "name": "Stone Forged Soul",
     "base": 145,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 120.8,
     "inFight": null
    },
@@ -9728,17 +10251,31 @@
    ],
    "lines": [
     "Lead story: Damage well above normal. 1,519 hero damage a minute, more than 98% of Greystone offlane players this patch (32% of the team's). The damage came from Tainted Blade, Forticus, Rapture.",
-    "Stone Forged Soul at top rank: 145s base, about 120.8s by the end (17% shorter) from 20 ability haste: Tainted Blade 10, Volcanica 10.",
+    "Stone Forged Soul at rank 3: 145s base, about 120.8s by the end (17% shorter) from 20 ability haste: Tainted Blade 10, Volcanica 10.",
     "Volcanica (Hellstorm): On Ability Cast: Reduce your other current Basic Ability Cooldowns by 0.5s.• Increased to 1.5s when casting your Ultimate Ability.Restriction: Hellstorm has 40% effectiveness for Stance Switchers.",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
-    "Greystone dealt 62,264 hero damage, 32% of their team's, with +115 physical power from items.",
+    "Greystone dealt 62,264 hero damage, 32% of their team's, with +127 physical power from items.",
     "Tainted Blade (item): On dealing Physical Damage: Reduce the Target's Healing by 45% for 3s.",
     "Tainted Blade (item): On dealing Ability Damage to a Blighted Target: Cause them to take 5% more damage for 3s.",
-    "Forticus (item): Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size.",
+    "Forticus (item): Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size.",
     "Rapture (item): While within 475u of an Enemy Unit: Your Basic Attacks deal 20 (+2.5%)(+15%) Damage On-Hit to them.",
-    "Sustain: 7% omnivamp; Forticus: Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.; Forticus: Shield Activations: Hero Combat Time:; 22,833 healing recorded.",
-    "Toughness: +1475 health, +55 physical armor, +25% tenacity; took 103,345 damage, mitigated 108,616, died 4 times.",
+    "Judgement (crest): Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+    "Vermis (Eternal): Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage.",
+    "Serration (Eternal minor): Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage.",
+    "Melting Point (Eternal minor): Deal 10% bonus damage to targets with more than 125 Physical Armor.",
+    "Close Cut (augment): Make Way deals 20% increased damage to the nearest Enemy Unit.",
+    "Sustain: 11% omnivamp; Forticus: Upon taking Hero damage: Gain a (+6%) Shield for 3s.; Judgement: Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.; 22,833 healing recorded.",
+    "Toughness: +1575 health, +55 physical armor, +25% tenacity; took 103,345 damage, mitigated 108,616, died 4 times.",
+    "Loadout augment Close Cut: Make Way hits the nearest enemy harder. Stand on your target with the whirlwind to get the most from it. (game text: Make Way deals 20% increased damage to the nearest Enemy Unit.) (changes Make Way, 8.3s cooldown with their haste) Field: 55.6% in 509 games, 43% of picks, below the hero-role's 57.4%.",
+    "Loadout Eternal Vermis: Every third basic attack on the same hero deals bonus damage based on their max health. Sacred Oath counts as a basic attack, so weave it in against tanks. (game text: Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage.)",
+    "Loadout minor Serration: Vermis's third-hit bonus also deals damage based on missing health, finishing wounded targets faster. (game text: Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage.)",
+    "Loadout minor Melting Point: More damage only against targets with over 125 physical armor. Make Way's shred lowers their armor, which can drop them under that line, so take it only into heavy-armor tanks. (game text: Deal 10% bonus damage to targets with more than 125 Physical Armor.)",
+    "Loadout crest Judgement: An area hit around you that heals you on hero hits. Use it with Make Way in the middle of a fight to top up. (game text: Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.) Field: 55.1% in 457 games, 38% of picks, below the hero-role's 57.4%.",
+    "Stack (Kept alive in fights): 4 effects on one trigger: Forticus, Judgement, Vermis, Melting Point. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Stack (Every basic attack set off): 2 effects on one trigger: Rapture, Vermis.",
+    "Stack (Healing off the damage): 2 effects on one trigger: Rapture, Judgement.",
+    "The Eternal was part of it: Vermis (Serration + Melting Point) sits on the same triggers as the items (kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
     "Countered? 2 of the 3 players Greystone killed built physical armor (Grux, Shinbi). Anti-heal on Murdock, Shinbi. We killed Greystone 4 times.",
     "Copy it? Too few Greystone offlane games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
@@ -9747,7 +10284,7 @@
      "name": "Stone Forged Soul",
      "base": 145,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 120.8,
      "inFight": null
     },
@@ -9763,20 +10300,20 @@
       "name": "Tainted Blade",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 9:21"
      },
      {
       "name": "Volcanica",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 29:44"
      }
     ],
     "fight": null,
     "extras": [],
     "power": {
      "type": "physical",
-     "power": 115,
+     "power": 127,
      "pen": {
       "flat": 0,
       "pct": 0,
@@ -9786,57 +10323,72 @@
       {
        "name": "🎮 private",
        "hero": "Grux",
-       "armor": 204,
-       "after": 204,
+       "armor": 212,
+       "after": 212,
        "more": 0,
        "diedTo": 3,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 24178,
+        "total": 42516
+       }
       },
       {
        "name": "Mr_Meat31",
        "hero": "Murdock",
-       "armor": 110,
-       "after": 110,
+       "armor": 117,
+       "after": 117,
        "more": 0,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 9738,
+        "total": 25816
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Shinbi",
-       "armor": 158,
-       "after": 158,
+       "armor": 165,
+       "after": 165,
        "more": 0,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 19879,
+        "total": 47260
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Revenant",
-       "armor": 110,
-       "after": 110,
+       "armor": 117,
+       "after": 117,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11232,
+        "total": 32900
+       }
       },
       {
        "name": "Xeebs",
        "hero": "Steel",
-       "armor": 319,
-       "after": 319,
+       "armor": 325,
+       "after": 325,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 23278,
+        "total": 51141
+       }
       }
      ],
      "level": 17,
@@ -9854,17 +10406,42 @@
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       },
       {
        "name": "Rapture",
        "kind": "item",
        "how": "While within 475u of an Enemy Unit: Your Basic Attacks deal 20 (+2.5%)(+15%) Damage On-Hit to them."
+      },
+      {
+       "name": "Judgement",
+       "kind": "crest",
+       "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+      },
+      {
+       "name": "Vermis",
+       "kind": "Eternal",
+       "how": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+      },
+      {
+       "name": "Serration",
+       "kind": "Eternal minor",
+       "how": "Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage."
+      },
+      {
+       "name": "Melting Point",
+       "kind": "Eternal minor",
+       "how": "Deal 10% bonus damage to targets with more than 125 Physical Armor."
+      },
+      {
+       "name": "Close Cut",
+       "kind": "augment",
+       "how": "Make Way deals 20% increased damage to the nearest Enemy Unit."
       }
      ],
      "items": [
@@ -9888,8 +10465,8 @@
        "pen": 0,
        "penPct": 0,
        "effects": [
-        "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+        "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
        ]
       },
       {
@@ -9920,6 +10497,17 @@
        "pen": 0,
        "penPct": 0,
        "effects": []
+      },
+      {
+       "slug": "judgement",
+       "name": "Judgement",
+       "kind": "crest",
+       "power": 12,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       ]
       }
      ],
      "dealt": {
@@ -9928,25 +10516,25 @@
      },
      "sustain": {
       "stats": [
-       "7% omnivamp"
+       "11% omnivamp"
       ],
       "effects": [
        {
         "name": "Forticus",
         "kind": "item",
-        "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+        "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
        },
        {
-        "name": "Forticus",
+        "name": "Judgement",
         "kind": "item",
-        "how": "Shield Activations: Hero Combat Time:"
+        "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
        }
       ],
       "healing": 22833
      },
      "tough": {
       "stats": [
-       "+1475 health",
+       "+1575 health",
        "+55 physical armor",
        "+25% tenacity"
       ],
@@ -9974,7 +10562,7 @@
       },
       "share": {
        "value": 0.32,
-       "pct": 91
+       "pct": 92
       },
       "kp": {
        "value": 0.43,
@@ -9982,26 +10570,88 @@
       },
       "dp10": {
        "value": 0.98,
-       "pct": 45
+       "pct": 42
       },
       "gpm": {
        "value": 498.39,
-       "pct": 52
+       "pct": 62
       },
       "hpm": {
        "value": 556.9,
-       "pct": 83
+       "pct": 94
       },
       "mpm": {
        "value": 2649.17,
        "pct": 98
       }
      },
-     "normN": 8316
+     "normN": 1197
     },
     "worked": {
-     "stacks": [],
-     "eternalPart": null,
+     "stacks": [
+      {
+       "family": "tough",
+       "title": "Kept alive in fights",
+       "members": [
+        {
+         "name": "Forticus",
+         "kind": "item",
+         "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
+        },
+        {
+         "name": "Judgement",
+         "kind": "crest",
+         "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+        },
+        {
+         "name": "Vermis",
+         "kind": "Eternal",
+         "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+        },
+        {
+         "name": "Melting Point",
+         "kind": "Eternal minor",
+         "text": "Deal 10% bonus damage to targets with more than 125 Physical Armor."
+        }
+       ],
+       "text": "4 effects on one trigger: Forticus, Judgement, Vermis, Melting Point. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      },
+      {
+       "family": "attack",
+       "title": "Every basic attack set off",
+       "members": [
+        {
+         "name": "Rapture",
+         "kind": "item",
+         "text": "While within 475u of an Enemy Unit: Your Basic Attacks deal 20 (+2.5%)(+15%) Damage On-Hit to them."
+        },
+        {
+         "name": "Vermis",
+         "kind": "Eternal",
+         "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+        }
+       ],
+       "text": "2 effects on one trigger: Rapture, Vermis."
+      },
+      {
+       "family": "heal",
+       "title": "Healing off the damage",
+       "members": [
+        {
+         "name": "Rapture",
+         "kind": "item",
+         "text": "lifesteal"
+        },
+        {
+         "name": "Judgement",
+         "kind": "crest",
+         "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+        }
+       ],
+       "text": "2 effects on one trigger: Rapture, Judgement."
+      }
+     ],
+     "eternalPart": "The Eternal was part of it: Vermis (Serration + Melting Point) sits on the same triggers as the items (kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
      "countered": [
       {
        "ok": false,
@@ -10021,11 +10671,75 @@
       "text": "Too few Greystone offlane games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Close Cut",
+      "text": "Make Way deals 20% increased damage to the nearest Enemy Unit.",
+      "ability": {
+       "name": "Make Way",
+       "key": "Q",
+       "what": "Summon a fiery whirlwind that deals 90/145/200/255/310 (+90%)(+80%) physical damage over 4s.",
+       "cd": 10,
+       "cdHaste": 8.3
+      },
+      "numbers": [],
+      "field": {
+       "wr": 55.6,
+       "n": 509,
+       "share": 43,
+       "base": 57.4,
+       "verdict": "below"
+      },
+      "plain": "Make Way hits the nearest enemy harder. Stand on your target with the whirlwind to get the most from it."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Vermis",
+      "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "Every third basic attack on the same hero deals bonus damage based on their max health. Sacred Oath counts as a basic attack, so weave it in against tanks."
+     },
+     {
+      "kind": "minor",
+      "name": "Serration",
+      "text": "Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "Vermis's third-hit bonus also deals damage based on missing health, finishing wounded targets faster."
+     },
+     {
+      "kind": "minor",
+      "name": "Melting Point",
+      "text": "Deal 10% bonus damage to targets with more than 125 Physical Armor.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "More damage only against targets with over 125 physical armor. Make Way's shred lowers their armor, which can drop them under that line, so take it only into heavy-armor tanks."
+     },
+     {
+      "kind": "crest",
+      "name": "Judgement",
+      "text": "Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 55.1,
+       "n": 457,
+       "share": 38,
+       "base": 57.4,
+       "verdict": "below"
+      },
+      "plain": "An area hit around you that heals you on hero hits. Use it with Make Way in the middle of a fight to top up."
+     }
+    ]
    },
    "power": {
     "type": "physical",
-    "power": 115,
+    "power": 127,
     "pen": {
      "flat": 0,
      "pct": 0,
@@ -10035,57 +10749,72 @@
      {
       "name": "🎮 private",
       "hero": "Grux",
-      "armor": 204,
-      "after": 204,
+      "armor": 212,
+      "after": 212,
       "more": 0,
       "diedTo": 3,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 24178,
+       "total": 42516
+      }
      },
      {
       "name": "Mr_Meat31",
       "hero": "Murdock",
-      "armor": 110,
-      "after": 110,
+      "armor": 117,
+      "after": 117,
       "more": 0,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 9738,
+       "total": 25816
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Shinbi",
-      "armor": 158,
-      "after": 158,
+      "armor": 165,
+      "after": 165,
       "more": 0,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 19879,
+       "total": 47260
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Revenant",
-      "armor": 110,
-      "after": 110,
+      "armor": 117,
+      "after": 117,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11232,
+       "total": 32900
+      }
      },
      {
       "name": "Xeebs",
       "hero": "Steel",
-      "armor": 319,
-      "after": 319,
+      "armor": 325,
+      "after": 325,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 23278,
+       "total": 51141
+      }
      }
     ],
     "level": 17,
@@ -10103,17 +10832,42 @@
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+      "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
      },
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
      },
      {
       "name": "Rapture",
       "kind": "item",
       "how": "While within 475u of an Enemy Unit: Your Basic Attacks deal 20 (+2.5%)(+15%) Damage On-Hit to them."
+     },
+     {
+      "name": "Judgement",
+      "kind": "crest",
+      "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+     },
+     {
+      "name": "Vermis",
+      "kind": "Eternal",
+      "how": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+     },
+     {
+      "name": "Serration",
+      "kind": "Eternal minor",
+      "how": "Vermis also deals 3.5% of the target's Missing Health as bonus Physical Damage."
+     },
+     {
+      "name": "Melting Point",
+      "kind": "Eternal minor",
+      "how": "Deal 10% bonus damage to targets with more than 125 Physical Armor."
+     },
+     {
+      "name": "Close Cut",
+      "kind": "augment",
+      "how": "Make Way deals 20% increased damage to the nearest Enemy Unit."
      }
     ],
     "items": [
@@ -10137,8 +10891,8 @@
       "pen": 0,
       "penPct": 0,
       "effects": [
-       "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       ]
      },
      {
@@ -10169,6 +10923,17 @@
       "pen": 0,
       "penPct": 0,
       "effects": []
+     },
+     {
+      "slug": "judgement",
+      "name": "Judgement",
+      "kind": "crest",
+      "power": 12,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+      ]
      }
     ],
     "dealt": {
@@ -10177,25 +10942,25 @@
     },
     "sustain": {
      "stats": [
-      "7% omnivamp"
+      "11% omnivamp"
      ],
      "effects": [
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
-       "name": "Forticus",
+       "name": "Judgement",
        "kind": "item",
-       "how": "Shield Activations: Hero Combat Time:"
+       "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
       }
      ],
      "healing": 22833
     },
     "tough": {
      "stats": [
-      "+1475 health",
+      "+1575 health",
       "+55 physical armor",
       "+25% tenacity"
      ],
@@ -10222,7 +10987,7 @@
      },
      "share": {
       "value": 0.32,
-      "pct": 91
+      "pct": 92
      },
      "kp": {
       "value": 0.43,
@@ -10230,26 +10995,88 @@
      },
      "dp10": {
       "value": 0.98,
-      "pct": 45
+      "pct": 42
      },
      "gpm": {
       "value": 498.39,
-      "pct": 52
+      "pct": 62
      },
      "hpm": {
       "value": 556.9,
-      "pct": 83
+      "pct": 94
      },
      "mpm": {
       "value": 2649.17,
       "pct": 98
      }
     },
-    "normN": 8316
+    "normN": 1197
    },
    "worked": {
-    "stacks": [],
-    "eternalPart": null,
+    "stacks": [
+     {
+      "family": "tough",
+      "title": "Kept alive in fights",
+      "members": [
+       {
+        "name": "Forticus",
+        "kind": "item",
+        "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
+       },
+       {
+        "name": "Judgement",
+        "kind": "crest",
+        "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       },
+       {
+        "name": "Vermis",
+        "kind": "Eternal",
+        "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+       },
+       {
+        "name": "Melting Point",
+        "kind": "Eternal minor",
+        "text": "Deal 10% bonus damage to targets with more than 125 Physical Armor."
+       }
+      ],
+      "text": "4 effects on one trigger: Forticus, Judgement, Vermis, Melting Point. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+     },
+     {
+      "family": "attack",
+      "title": "Every basic attack set off",
+      "members": [
+       {
+        "name": "Rapture",
+        "kind": "item",
+        "text": "While within 475u of an Enemy Unit: Your Basic Attacks deal 20 (+2.5%)(+15%) Damage On-Hit to them."
+       },
+       {
+        "name": "Vermis",
+        "kind": "Eternal",
+        "text": "Every 3rd consecutive Basic Attack on the same Enemy Hero within 2.5s deals 3% (+0.25% per Level) of their Max Health as bonus Physical Damage."
+       }
+      ],
+      "text": "2 effects on one trigger: Rapture, Vermis."
+     },
+     {
+      "family": "heal",
+      "title": "Healing off the damage",
+      "members": [
+       {
+        "name": "Rapture",
+        "kind": "item",
+        "text": "lifesteal"
+       },
+       {
+        "name": "Judgement",
+        "kind": "crest",
+        "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       }
+      ],
+      "text": "2 effects on one trigger: Rapture, Judgement."
+     }
+    ],
+    "eternalPart": "The Eternal was part of it: Vermis (Serration + Melting Point) sits on the same triggers as the items (kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
     "countered": [
      {
       "ok": false,
@@ -10280,14 +11107,98 @@
    "hero": "Murdock",
    "slug": "murdock",
    "takedowns": 20,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Justice's Reach",
+     "text": "Shots Fired now pierces units and has +250 additional range.",
+     "ability": {
+      "name": "Shots Fired",
+      "key": "Passive",
+      "what": "Landing 5 successful Basic Attacks will cause Murdock's next Basic Attack to have 400 increased range and deal (+36-60%) bonus damage.",
+      "cd": null,
+      "cdHaste": null
+     },
+     "numbers": [],
+     "field": {
+      "wr": 50.5,
+      "n": 592,
+      "share": 56,
+      "base": 50.9,
+      "verdict": "level"
+     },
+     "plain": "Shots Fired, the empowered shot after 5 basic attacks, pierces through units and reaches even further. Poke heroes standing behind their minion wave."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Weald",
+     "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.",
+     "ability": null,
+     "numbers": [
+      "7 + 1 a level: 25 at level 18"
+     ],
+     "field": {
+      "wr": 52.3,
+      "n": 375,
+      "share": 35,
+      "base": 50.9,
+      "verdict": "above"
+     },
+     "plain": "Hitting a hero below 30% health fires shots through walls. A finisher for enemies fleeing out of range."
+    },
+    {
+     "kind": "minor",
+     "name": "Forage",
+     "text": "Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 54.1,
+      "n": 290,
+      "share": 77,
+      "base": 50.9,
+      "verdict": "above"
+     },
+     "plain": "Plain economy: a bit more gold and XP from each minion or monster kill."
+    },
+    {
+     "kind": "minor",
+     "name": "Wind-Rider",
+     "text": "Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.1,
+      "n": 121,
+      "share": 32,
+      "base": 50.9,
+      "verdict": "above"
+     }
+    },
+    {
+     "kind": "crest",
+     "name": "Pacifier",
+     "text": "Adrenalize:  Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.7,
+      "n": 412,
+      "share": 39,
+      "base": 50.9,
+      "verdict": "above"
+     },
+     "plain": "A short dash that empowers your next physical hit, much stronger on targets below 20% health. Dash in and finish a low target with a basic attack or Buckshot."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Nuclear Rounds",
       "amount": 20,
+      "note": "bought at 28:06",
       "kind": "item",
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 28:06"
      }
     ],
     "total": 20,
@@ -10298,34 +11209,46 @@
     "name": "Long Arm of the Law",
     "base": 95,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 79.2,
     "inFight": null
    },
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 1,374 hero damage a minute, more than 89% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds.",
-    "Long Arm of the Law at top rank: 95s base, about 79.2s by the end (17% shorter) from 20 ability haste: Nuclear Rounds 20.",
-    "Murdock dealt 56,348 hero damage, 24% of their team's, with +205 physical power from items.",
-    "Penetration: Vanquisher 12; against Sparrow (level 17 estimated: about 102 physical armor, 90 after penetration) and Akeron (level 17 estimated: about 118 physical armor, 106 after penetration) that is about 6% and 6% more damage (estimate: percent penetration taken before flat).",
+    "Lead story: Damage well above normal. 1,374 hero damage a minute, more than 93% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds.",
+    "Long Arm of the Law at rank 3: 95s base, about 79.2s by the end (17% shorter) from 20 ability haste: Nuclear Rounds 20.",
+    "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
+    "Murdock dealt 56,348 hero damage, 24% of their team's, with +217 physical power from items.",
+    "Penetration: Vanquisher 12; against Sparrow (level 17: about 102 physical armor, 90 after penetration; took 18,847 physical damage from heroes, 63% of all hero damage they took) and Akeron (level 18: about 125 physical armor, 113 after penetration; took 37,269 physical damage from heroes, 63% of all hero damage they took) that is about 6% and 6% more damage (estimate: percent penetration taken before flat).",
     "Lightning Hawk (item): While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s.",
     "Imperator (item): Critical Strikes deal 30% more damage.",
     "Nuclear Rounds (item): Based on Critical Strike Chance: Increase Ability Damage by 10-20%.",
     "Tainted Rounds (item): On Successful Basic Attacks: Reduce the Target's Healing by 45% for 3s. Deal (+10%) (+20%) Damage On-Hit. Increases by up to 100% as the Target's Health decreases.",
     "Onixian Quiver (item): On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal.",
     "Onixian Quiver (item): On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health.",
-    "Sustain: 7% lifesteal; 3,095 healing recorded.",
-    "Stack (Every basic attack set off): 3 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver.",
-    "Countered? 2 of the 4 players Murdock killed built physical armor (Aurora, Greystone). We killed Murdock 6 times.",
-    "Copy it? Too few Murdock carry games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Pacifier (crest): Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health.",
+    "Weald (Eternal): Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage.",
+    "Sustain: 7% lifesteal; 7% omnivamp; 3,095 healing recorded.",
+    "Loadout augment Justice's Reach: Shots Fired, the empowered shot after 5 basic attacks, pierces through units and reaches even further. Poke heroes standing behind their minion wave. (game text: Shots Fired now pierces units and has +250 additional range.) (changes Shots Fired) Field: 50.5% in 592 games, 56% of picks, level the hero-role's 50.9%.",
+    "Loadout Eternal Weald: Hitting a hero below 30% health fires shots through walls. A finisher for enemies fleeing out of range. (game text: Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.) [7 + 1 a level: 25 at level 18] Field: 52.3% in 375 games, 35% of picks, above the hero-role's 50.9%.",
+    "Loadout minor Forage: Plain economy: a bit more gold and XP from each minion or monster kill. (game text: Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.) Field: 54.1% in 290 games, 77% of picks, above the hero-role's 50.9%.",
+    "Loadout minor Wind-Rider: Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth. Field: 52.1% in 121 games, 32% of picks, above the hero-role's 50.9%.",
+    "Loadout crest Pacifier: A short dash that empowers your next physical hit, much stronger on targets below 20% health. Dash in and finish a low target with a basic attack or Buckshot. (game text: Adrenalize:  Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s.) Field: 52.7% in 412 games, 39% of picks, above the hero-role's 50.9%.",
+    "Stack (Every basic attack set off): 4 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver, Weald.",
+    "Stack (Finishing damage on low-health targets): 2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it.",
+    "Stack (Healing off the damage): 2 effects on one trigger: Onixian Quiver, Pacifier.",
+    "Stack (Kept alive in fights): 2 effects on one trigger: Onixian Quiver, Pacifier. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
+    "Countered? 2 of the 4 players Murdock killed built physical armor (Aurora, Greystone). Anti-heal on Aurora, Greystone, Akeron, Iggy & Scorch. We killed Murdock 6 times.",
+    "Copy it? Weald: 52.3% in 375 Murdock carry games, above the hero's 50.9%; this 3-item core: 60.5% in 76 games, above the 56.6% of that hero-role's cores. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
      "name": "Long Arm of the Law",
      "base": 95,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 79.2,
      "inFight": null
     },
@@ -10334,21 +11257,21 @@
      "kills": 11,
      "assists": 9
     },
-    "heals": false,
+    "heals": true,
     "lesson": null,
     "haste": [
      {
       "name": "Nuclear Rounds",
       "kind": "item",
       "amount": 20,
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 28:06"
      }
     ],
     "fight": null,
     "extras": [],
     "power": {
      "type": "physical",
-     "power": 205,
+     "power": 217,
      "pen": {
       "flat": 12,
       "pct": 0,
@@ -10365,52 +11288,67 @@
        "more": 6,
        "diedTo": 5,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 18847,
+        "total": 29935
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Akeron",
-       "armor": 118,
-       "after": 106,
+       "armor": 125,
+       "after": 113,
        "more": 6,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 37269,
+        "total": 59139
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Greystone",
-       "armor": 163,
-       "after": 151,
+       "armor": 170,
+       "after": 158,
        "more": 5,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 42603,
+        "total": 77112
+       }
       },
       {
        "name": "FysiKs_",
        "hero": "Aurora",
-       "armor": 215,
-       "after": 203,
+       "armor": 221,
+       "after": 209,
        "more": 4,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 18109,
+        "total": 36036
+       }
       },
       {
        "name": "Pootur68",
        "hero": "Iggy & Scorch",
-       "armor": 95,
-       "after": 83,
-       "more": 7,
+       "armor": 101,
+       "after": 89,
+       "more": 6,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 21379,
+        "total": 34680
+       }
       }
      ],
      "level": 17,
@@ -10444,6 +11382,16 @@
        "name": "Onixian Quiver",
        "kind": "item",
        "how": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+      },
+      {
+       "name": "Pacifier",
+       "kind": "crest",
+       "how": "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health."
+      },
+      {
+       "name": "Weald",
+       "kind": "Eternal",
+       "how": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage."
       }
      ],
      "items": [
@@ -10511,6 +11459,17 @@
         "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal.",
         "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
        ]
+      },
+      {
+       "slug": "pacifier",
+       "name": "Pacifier",
+       "kind": "crest",
+       "power": 12,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health."
+       ]
       }
      ],
      "dealt": {
@@ -10519,7 +11478,8 @@
      },
      "sustain": {
       "stats": [
-       "7% lifesteal"
+       "7% lifesteal",
+       "7% omnivamp"
       ],
       "effects": [],
       "healing": 3095
@@ -10531,7 +11491,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "1,374 hero damage a minute, more than 89% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds."
+      "text": "1,374 hero damage a minute, more than 93% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds."
      },
      "tabs": [
       "damage",
@@ -10541,34 +11501,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1374.34,
-       "pct": 89
+       "pct": 93
       },
       "share": {
        "value": 0.24,
-       "pct": 60
+       "pct": 62
       },
       "kp": {
        "value": 0.53,
-       "pct": 66
+       "pct": 68
       },
       "dp10": {
        "value": 1.46,
-       "pct": 38
+       "pct": 33
       },
       "gpm": {
        "value": 530.27,
-       "pct": 67
+       "pct": 79
       },
       "hpm": {
        "value": 75.49,
-       "pct": 49
+       "pct": 50
       },
       "mpm": {
        "value": 683.68,
-       "pct": 93
+       "pct": 98
       }
      },
-     "normN": 7435
+     "normN": 1058
     },
     "worked": {
      "stacks": [
@@ -10590,12 +11550,68 @@
          "name": "Onixian Quiver",
          "kind": "item",
          "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+        },
+        {
+         "name": "Weald",
+         "kind": "Eternal",
+         "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
         }
        ],
-       "text": "3 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver."
+       "text": "4 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver, Weald."
+      },
+      {
+       "family": "lowHealth",
+       "title": "Finishing damage on low-health targets",
+       "members": [
+        {
+         "name": "Vanquisher",
+         "kind": "item",
+         "text": "On taking a Hero below 5% Health: Execute them."
+        },
+        {
+         "name": "Weald",
+         "kind": "Eternal",
+         "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
+        }
+       ],
+       "text": "2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it."
+      },
+      {
+       "family": "heal",
+       "title": "Healing off the damage",
+       "members": [
+        {
+         "name": "Onixian Quiver",
+         "kind": "item",
+         "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+        },
+        {
+         "name": "Pacifier",
+         "kind": "item",
+         "text": "lifesteal"
+        }
+       ],
+       "text": "2 effects on one trigger: Onixian Quiver, Pacifier."
+      },
+      {
+       "family": "tough",
+       "title": "Kept alive in fights",
+       "members": [
+        {
+         "name": "Onixian Quiver",
+         "kind": "item",
+         "text": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+        },
+        {
+         "name": "Pacifier",
+         "kind": "crest",
+         "text": "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s."
+        }
+       ],
+       "text": "2 effects on one trigger: Onixian Quiver, Pacifier. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
      "countered": [
       {
        "ok": false,
@@ -10603,19 +11619,106 @@
       },
       {
        "ok": true,
+       "text": "Anti-heal on Aurora, Greystone, Akeron, Iggy & Scorch."
+      },
+      {
+       "ok": true,
        "text": "We killed Murdock 6 times."
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Murdock carry games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "proven",
+      "text": "Weald: 52.3% in 375 Murdock carry games, above the hero's 50.9%; this 3-item core: 60.5% in 76 games, above the 56.6% of that hero-role's cores. Proven this patch: worth copying."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Justice's Reach",
+      "text": "Shots Fired now pierces units and has +250 additional range.",
+      "ability": {
+       "name": "Shots Fired",
+       "key": "Passive",
+       "what": "Landing 5 successful Basic Attacks will cause Murdock's next Basic Attack to have 400 increased range and deal (+36-60%) bonus damage.",
+       "cd": null,
+       "cdHaste": null
+      },
+      "numbers": [],
+      "field": {
+       "wr": 50.5,
+       "n": 592,
+       "share": 56,
+       "base": 50.9,
+       "verdict": "level"
+      },
+      "plain": "Shots Fired, the empowered shot after 5 basic attacks, pierces through units and reaches even further. Poke heroes standing behind their minion wave."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Weald",
+      "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.",
+      "ability": null,
+      "numbers": [
+       "7 + 1 a level: 25 at level 18"
+      ],
+      "field": {
+       "wr": 52.3,
+       "n": 375,
+       "share": 35,
+       "base": 50.9,
+       "verdict": "above"
+      },
+      "plain": "Hitting a hero below 30% health fires shots through walls. A finisher for enemies fleeing out of range."
+     },
+     {
+      "kind": "minor",
+      "name": "Forage",
+      "text": "Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 54.1,
+       "n": 290,
+       "share": 77,
+       "base": 50.9,
+       "verdict": "above"
+      },
+      "plain": "Plain economy: a bit more gold and XP from each minion or monster kill."
+     },
+     {
+      "kind": "minor",
+      "name": "Wind-Rider",
+      "text": "Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.1,
+       "n": 121,
+       "share": 32,
+       "base": 50.9,
+       "verdict": "above"
+      }
+     },
+     {
+      "kind": "crest",
+      "name": "Pacifier",
+      "text": "Adrenalize:  Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.7,
+       "n": 412,
+       "share": 39,
+       "base": 50.9,
+       "verdict": "above"
+      },
+      "plain": "A short dash that empowers your next physical hit, much stronger on targets below 20% health. Dash in and finish a low target with a basic attack or Buckshot."
+     }
+    ]
    },
    "power": {
     "type": "physical",
-    "power": 205,
+    "power": 217,
     "pen": {
      "flat": 12,
      "pct": 0,
@@ -10632,52 +11735,67 @@
       "more": 6,
       "diedTo": 5,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 18847,
+       "total": 29935
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Akeron",
-      "armor": 118,
-      "after": 106,
+      "armor": 125,
+      "after": 113,
       "more": 6,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 37269,
+       "total": 59139
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Greystone",
-      "armor": 163,
-      "after": 151,
+      "armor": 170,
+      "after": 158,
       "more": 5,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 42603,
+       "total": 77112
+      }
      },
      {
       "name": "FysiKs_",
       "hero": "Aurora",
-      "armor": 215,
-      "after": 203,
+      "armor": 221,
+      "after": 209,
       "more": 4,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 18109,
+       "total": 36036
+      }
      },
      {
       "name": "Pootur68",
       "hero": "Iggy & Scorch",
-      "armor": 95,
-      "after": 83,
-      "more": 7,
+      "armor": 101,
+      "after": 89,
+      "more": 6,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 21379,
+       "total": 34680
+      }
      }
     ],
     "level": 17,
@@ -10711,6 +11829,16 @@
       "name": "Onixian Quiver",
       "kind": "item",
       "how": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+     },
+     {
+      "name": "Pacifier",
+      "kind": "crest",
+      "how": "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health."
+     },
+     {
+      "name": "Weald",
+      "kind": "Eternal",
+      "how": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage."
      }
     ],
     "items": [
@@ -10778,6 +11906,17 @@
        "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal.",
        "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
       ]
+     },
+     {
+      "slug": "pacifier",
+      "name": "Pacifier",
+      "kind": "crest",
+      "power": 12,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health."
+      ]
      }
     ],
     "dealt": {
@@ -10786,7 +11925,8 @@
     },
     "sustain": {
      "stats": [
-      "7% lifesteal"
+      "7% lifesteal",
+      "7% omnivamp"
      ],
      "effects": [],
      "healing": 3095
@@ -10797,7 +11937,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "1,374 hero damage a minute, more than 89% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds."
+     "text": "1,374 hero damage a minute, more than 93% of Murdock carry players this patch (24% of the team's). The damage came from Lightning Hawk, Imperator, Nuclear Rounds."
     },
     "tabs": [
      "damage",
@@ -10807,34 +11947,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1374.34,
-      "pct": 89
+      "pct": 93
      },
      "share": {
       "value": 0.24,
-      "pct": 60
+      "pct": 62
      },
      "kp": {
       "value": 0.53,
-      "pct": 66
+      "pct": 68
      },
      "dp10": {
       "value": 1.46,
-      "pct": 38
+      "pct": 33
      },
      "gpm": {
       "value": 530.27,
-      "pct": 67
+      "pct": 79
      },
      "hpm": {
       "value": 75.49,
-      "pct": 49
+      "pct": 50
      },
      "mpm": {
       "value": 683.68,
-      "pct": 93
+      "pct": 98
      }
     },
-    "normN": 7435
+    "normN": 1058
    },
    "worked": {
     "stacks": [
@@ -10856,12 +11996,68 @@
         "name": "Onixian Quiver",
         "kind": "item",
         "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+       },
+       {
+        "name": "Weald",
+        "kind": "Eternal",
+        "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
        }
       ],
-      "text": "3 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver."
+      "text": "4 effects on one trigger: Lightning Hawk, Tainted Rounds, Onixian Quiver, Weald."
+     },
+     {
+      "family": "lowHealth",
+      "title": "Finishing damage on low-health targets",
+      "members": [
+       {
+        "name": "Vanquisher",
+        "kind": "item",
+        "text": "On taking a Hero below 5% Health: Execute them."
+       },
+       {
+        "name": "Weald",
+        "kind": "Eternal",
+        "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
+       }
+      ],
+      "text": "2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it."
+     },
+     {
+      "family": "heal",
+      "title": "Healing off the damage",
+      "members": [
+       {
+        "name": "Onixian Quiver",
+        "kind": "item",
+        "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+       },
+       {
+        "name": "Pacifier",
+        "kind": "item",
+        "text": "lifesteal"
+       }
+      ],
+      "text": "2 effects on one trigger: Onixian Quiver, Pacifier."
+     },
+     {
+      "family": "tough",
+      "title": "Kept alive in fights",
+      "members": [
+       {
+        "name": "Onixian Quiver",
+        "kind": "item",
+        "text": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+       },
+       {
+        "name": "Pacifier",
+        "kind": "crest",
+        "text": "Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s."
+       }
+      ],
+      "text": "2 effects on one trigger: Onixian Quiver, Pacifier. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
     "countered": [
      {
       "ok": false,
@@ -10869,12 +12065,16 @@
      },
      {
       "ok": true,
+      "text": "Anti-heal on Aurora, Greystone, Akeron, Iggy & Scorch."
+     },
+     {
+      "ok": true,
       "text": "We killed Murdock 6 times."
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Murdock carry games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "proven",
+     "text": "Weald: 52.3% in 375 Murdock carry games, above the hero's 50.9%; this 3-item core: 60.5% in 76 games, above the 56.6% of that hero-role's cores. Proven this patch: worth copying."
     }
    },
    "us": true,
@@ -10887,41 +12087,125 @@
    "hero": "Shinbi",
    "slug": "shinbi",
    "takedowns": 19,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Crescendo",
+     "text": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 61,
+      "n": 105,
+      "share": 70,
+      "base": 55.7,
+      "verdict": "above"
+     },
+     "plain": "Your last basic attack in the chain hits harder as magic damage, rewarding weaving basic attacks between abilities in lane trades instead of pure ability spam."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Vesh",
+     "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.",
+     "ability": null,
+     "numbers": [
+      "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
+     ],
+     "field": {
+      "wr": 49.4,
+      "n": 79,
+      "share": 53,
+      "base": 55.7,
+      "verdict": "below"
+     },
+     "plain": "Every ability hit leaves a short burn on the target. Shinbi lands wolves and dashes constantly, so Line Tempo, Circle Rhythm and Rushing Beat all add extra damage after the combo ends."
+    },
+    {
+     "kind": "minor",
+     "name": "Lich",
+     "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 44.6,
+      "n": 65,
+      "share": 82,
+      "base": 55.7,
+      "verdict": "below"
+     },
+     "plain": "Your magic damage heals you, and it grows as you level. Spinning Circle Rhythm and spamming Line Tempo in a fight keeps you topped up while you dive."
+    },
+    {
+     "kind": "minor",
+     "name": "Mind Rot",
+     "text": "The major also deals 2% of the target's current health as bonus damage.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 48.4,
+      "n": 62,
+      "share": 78,
+      "base": 55.7,
+      "verdict": "below"
+     },
+     "plain": "Vesh's burn also chips a slice of the target's current health, so it hits hardest early in a fight against healthy, beefy targets before your All-Kill finishes them."
+    },
+    {
+     "kind": "crest",
+     "name": "Obelisk",
+     "text": "Condemn:  Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected. Soul Stealer:  Souls collected grant 1 Magical Power.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "An empowered basic attack you use to finish low targets. Securing kills grows its damage and your magic power over the game, so it rewards a snowballing assassin."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Spirit Of Amir",
       "amount": 10,
+      "note": "bought at 8:54",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:54"
      },
      {
       "what": "Oathkeeper",
       "amount": 15,
+      "note": "bought at 17:28",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 17:28"
      },
      {
       "what": "Magnify",
       "amount": 15,
+      "note": "bought at 23:45",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 23:45"
      },
      {
       "what": "Golem's Gift",
       "amount": 15,
+      "note": "bought at 28:50",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 28:50"
      },
      {
       "what": "Tainted Scepter",
       "amount": 10,
+      "note": "bought at 33:02",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 33:02"
+     },
+     {
+      "what": "Obelisk",
+      "amount": 8,
+      "note": "crest",
+      "kind": "crest",
+      "how": "+8 ability haste"
      }
     ],
-    "total": 65,
+    "total": 73,
     "fightBonus": null,
     "ultOnly": 0
    },
@@ -10929,8 +12213,8 @@
     "name": "All-Kill!",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
-    "endGame": 51.5,
+    "rankKnown": true,
+    "endGame": 49.1,
     "inFight": null
    },
    "fedBy": [
@@ -10938,20 +12222,32 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 1,500 hero damage a minute, more than 98% of Shinbi jungle players this patch (26% of the team's). The damage came from Spirit Of Amir, Oathkeeper, Tainted Scepter.",
-    "All-Kill! at top rank: 85s base, about 51.5s by the end (39% shorter) from 65 ability haste: Spirit Of Amir 10, Oathkeeper 15, Magnify 15, Golem's Gift 15, Tainted Scepter 10.",
+    "Lead story: Soaked the fights. 2,339 damage mitigated a minute, more than 98% of Shinbi jungle players this patch.",
+    "All-Kill! at rank 3: 85s base, about 49.1s by the end (42% shorter) from 73 ability haste: Spirit Of Amir 10, Oathkeeper 15, Magnify 15, Golem's Gift 15, Tainted Scepter 10, Obelisk 8.",
     "19 takedowns (11 kills, 8 assists) fed: Tainted Scepter (Malice).",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
-    "Shinbi dealt 61,481 hero damage, 26% of their team's, with +370 magical power from items.",
-    "Penetration: Spirit Of Amir 7; against Sparrow (level 17 estimated: about 47 magical armor, 40 after penetration) and Akeron (level 17 estimated: about 63 magical armor, 56 after penetration) that is about 5% and 4% more damage (estimate: percent penetration taken before flat).",
+    "Shinbi dealt 61,481 hero damage, 26% of their team's, with +400 magical power from items.",
+    "Penetration: Spirit Of Amir 7; against Sparrow (level 17: about 47 magical armor, 40 after penetration; took 10,601 magical damage from heroes, 35% of all hero damage they took) and Akeron (level 18: about 65 magical armor, 58 after penetration; took 17,903 magical damage from heroes, 30% of all hero damage they took) that is about 5% and 4% more damage (estimate: percent penetration taken before flat).",
     "Spirit Of Amir (item): Abilities deal 12% more damage to Monsters.",
     "Oathkeeper (item): On Ability Cast: Empower your next Basic Attack within 4s. Deal 65 (+35%) Damage On-Hit.",
     "Tainted Scepter (item): On Dealing Magical Damage: Reduce the Target's Healing by 45% for 4s.",
     "Tainted Scepter (item): Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack.",
-    "Sustain: 8% omnivamp; 14,292 healing recorded.",
-    "Toughness: +875 health, +40 physical armor; took 88,548 damage, mitigated 95,908, died 5 times.",
-    "Stack (Healing off the damage): 2 effects on one trigger: Spirit Of Amir, Magnify.",
+    "Obelisk (crest): Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected.",
+    "Vesh (Eternal): Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s.",
+    "Mind Rot (Eternal minor): The major also deals 2% of the target's current health as bonus damage.",
+    "Crescendo (augment): Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage.",
+    "Sustain: 8% omnivamp; Lich: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.; 14,292 healing recorded.",
+    "Toughness: +975 health, +40 physical armor; took 88,548 damage, mitigated 95,908, died 5 times.",
+    "Loadout augment Crescendo: Your last basic attack in the chain hits harder as magic damage, rewarding weaving basic attacks between abilities in lane trades instead of pure ability spam. (game text: Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage.) Field: 61% in 105 games, 70% of picks, above the hero-role's 55.7%.",
+    "Loadout Eternal Vesh: Every ability hit leaves a short burn on the target. Shinbi lands wolves and dashes constantly, so Line Tempo, Circle Rhythm and Rushing Beat all add extra damage after the combo ends. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 23.4% by the end (41 min)] Field: 49.4% in 79 games, 53% of picks, below the hero-role's 55.7%.",
+    "Loadout minor Lich: Your magic damage heals you, and it grows as you level. Spinning Circle Rhythm and spamming Line Tempo in a fight keeps you topped up while you dive. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 44.6% in 65 games, 82% of picks, below the hero-role's 55.7%.",
+    "Loadout minor Mind Rot: Vesh's burn also chips a slice of the target's current health, so it hits hardest early in a fight against healthy, beefy targets before your All-Kill finishes them. (game text: The major also deals 2% of the target's current health as bonus damage.) Field: 48.4% in 62 games, 78% of picks, below the hero-role's 55.7%.",
+    "Loadout crest Obelisk: An empowered basic attack you use to finish low targets. Securing kills grows its damage and your magic power over the game, so it rewards a snowballing assassin. (game text: Condemn:  Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected. Soul Stealer:  Souls collected grant 1 Magical Power.)",
+    "Stack (Every ability hit set off): 3 effects on one trigger: Spirit Of Amir, Vesh, Mind Rot. Shinbi has 4 damaging abilities (Rushing Beat hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers.",
+    "Stack (Every basic attack set off): 3 effects on one trigger: Oathkeeper, Obelisk, Crescendo.",
+    "Stack (Healing off the damage): 3 effects on one trigger: Spirit Of Amir, Magnify, Lich.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Magnify, Golem's Gift. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same triggers as the items (every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
     "Countered? 1 of the 5 players Shinbi killed built magical armor (Aurora). Anti-heal on Aurora, Greystone, Akeron, Iggy & Scorch. We killed Shinbi 5 times.",
     "Copy it? Too few Shinbi jungle games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
@@ -10960,8 +12256,8 @@
      "name": "All-Kill!",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
-     "endGame": 51.5,
+     "rankKnown": true,
+     "endGame": 49.1,
      "inFight": null
     },
     "takedowns": {
@@ -10970,44 +12266,50 @@
      "assists": 8
     },
     "heals": true,
-    "lesson": "All-Kill! came back about every 52s instead of 85s by the end (39% shorter). Count it, and take fights while it is down.",
+    "lesson": "All-Kill! came back about every 49s instead of 85s by the end (42% shorter). Count it, and take fights while it is down.",
     "haste": [
      {
       "name": "Spirit Of Amir",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:54"
      },
      {
       "name": "Oathkeeper",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 17:28"
      },
      {
       "name": "Magnify",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 23:45"
      },
      {
       "name": "Golem's Gift",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 28:50"
      },
      {
       "name": "Tainted Scepter",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 33:02"
+     },
+     {
+      "name": "Obelisk",
+      "kind": "crest",
+      "amount": 8,
+      "how": "+8 ability haste"
      }
     ],
     "fight": null,
     "extras": [],
     "power": {
      "type": "magical",
-     "power": 370,
+     "power": 400,
      "pen": {
       "flat": 7,
       "pct": 0,
@@ -11024,52 +12326,67 @@
        "more": 5,
        "diedTo": 3,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 10601,
+        "total": 29935
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Akeron",
-       "armor": 63,
-       "after": 56,
+       "armor": 65,
+       "after": 58,
        "more": 4,
        "diedTo": 3,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 17903,
+        "total": 59139
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Greystone",
-       "armor": 60,
-       "after": 53,
+       "armor": 62,
+       "after": 55,
        "more": 5,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 29859,
+        "total": 77112
+       }
       },
       {
        "name": "Pootur68",
        "hero": "Iggy & Scorch",
-       "armor": 47,
-       "after": 40,
+       "armor": 49,
+       "after": 42,
        "more": 5,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11265,
+        "total": 34680
+       }
       },
       {
        "name": "FysiKs_",
        "hero": "Aurora",
-       "armor": 100,
-       "after": 93,
+       "armor": 102,
+       "after": 95,
        "more": 4,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 14900,
+        "total": 36036
+       }
       }
      ],
      "level": 17,
@@ -11093,6 +12410,26 @@
        "name": "Tainted Scepter",
        "kind": "item",
        "how": "Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack."
+      },
+      {
+       "name": "Obelisk",
+       "kind": "crest",
+       "how": "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+      },
+      {
+       "name": "Vesh",
+       "kind": "Eternal",
+       "how": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s."
+      },
+      {
+       "name": "Mind Rot",
+       "kind": "Eternal minor",
+       "how": "The major also deals 2% of the target's current health as bonus damage."
+      },
+      {
+       "name": "Crescendo",
+       "kind": "augment",
+       "how": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage."
       }
      ],
      "items": [
@@ -11147,6 +12484,17 @@
         "On Dealing Magical Damage: Reduce the Target's Healing by 45% for 4s.",
         "Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack."
        ]
+      },
+      {
+       "slug": "obelisk",
+       "name": "Obelisk",
+       "kind": "crest",
+       "power": 30,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+       ]
       }
      ],
      "dealt": {
@@ -11157,12 +12505,18 @@
       "stats": [
        "8% omnivamp"
       ],
-      "effects": [],
+      "effects": [
+       {
+        "name": "Lich",
+        "kind": "Eternal minor",
+        "how": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
+       }
+      ],
       "healing": 14292
      },
      "tough": {
       "stats": [
-       "+875 health",
+       "+975 health",
        "+40 physical armor"
       ],
       "taken": 88548,
@@ -11173,49 +12527,93 @@
     "powerLesson": null,
     "story": {
      "lead": {
-      "id": "damage",
-      "title": "Damage well above normal",
-      "text": "1,500 hero damage a minute, more than 98% of Shinbi jungle players this patch (26% of the team's). The damage came from Spirit Of Amir, Oathkeeper, Tainted Scepter."
+      "id": "tough",
+      "title": "Soaked the fights",
+      "text": "2,339 damage mitigated a minute, more than 98% of Shinbi jungle players this patch. It came from the Eternal setup (Lich) plus Spirit Of Amir, Magnify, Golem's Gift."
      },
      "tabs": [
+      "alive",
       "damage",
-      "cooldowns",
-      "alive"
+      "cooldowns"
      ],
      "vsNorm": {
       "dpm": {
        "value": 1499.54,
-       "pct": 98
+       "pct": 93
       },
       "share": {
        "value": 0.26,
-       "pct": 77
+       "pct": 62
       },
       "kp": {
        "value": 0.5,
-       "pct": 60
+       "pct": 50
       },
       "dp10": {
        "value": 1.22,
-       "pct": 41
+       "pct": 40
       },
       "gpm": {
        "value": 479.49,
-       "pct": 60
+       "pct": 53
       },
       "hpm": {
        "value": 348.59,
-       "pct": 42
+       "pct": 43
       },
       "mpm": {
        "value": 2339.22,
        "pct": 98
       }
      },
-     "normN": 822
+     "normN": 149
     },
     "worked": {
      "stacks": [
+      {
+       "family": "ability",
+       "title": "Every ability hit set off",
+       "members": [
+        {
+         "name": "Spirit Of Amir",
+         "kind": "item",
+         "text": "Abilities deal 12% more damage to Monsters."
+        },
+        {
+         "name": "Vesh",
+         "kind": "Eternal",
+         "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s."
+        },
+        {
+         "name": "Mind Rot",
+         "kind": "Eternal minor",
+         "text": "The major also deals 2% of the target's current health as bonus damage."
+        }
+       ],
+       "text": "3 effects on one trigger: Spirit Of Amir, Vesh, Mind Rot. Shinbi has 4 damaging abilities (Rushing Beat hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers."
+      },
+      {
+       "family": "attack",
+       "title": "Every basic attack set off",
+       "members": [
+        {
+         "name": "Oathkeeper",
+         "kind": "item",
+         "text": "On Ability Cast: Empower your next Basic Attack within 4s. Deal 65 (+35%) Damage On-Hit."
+        },
+        {
+         "name": "Obelisk",
+         "kind": "crest",
+         "text": "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+        },
+        {
+         "name": "Crescendo",
+         "kind": "augment",
+         "text": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage."
+        }
+       ],
+       "text": "3 effects on one trigger: Oathkeeper, Obelisk, Crescendo."
+      },
       {
        "family": "heal",
        "title": "Healing off the damage",
@@ -11229,9 +12627,14 @@
          "name": "Magnify",
          "kind": "item",
          "text": "lifesteal"
+        },
+        {
+         "name": "Lich",
+         "kind": "Eternal minor",
+         "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
         }
        ],
-       "text": "2 effects on one trigger: Spirit Of Amir, Magnify."
+       "text": "3 effects on one trigger: Spirit Of Amir, Magnify, Lich."
       },
       {
        "family": "tough",
@@ -11251,7 +12654,7 @@
        "text": "2 effects on one trigger: Magnify, Golem's Gift. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same triggers as the items (every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
      "countered": [
       {
        "ok": false,
@@ -11271,11 +12674,83 @@
       "text": "Too few Shinbi jungle games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Crescendo",
+      "text": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 61,
+       "n": 105,
+       "share": 70,
+       "base": 55.7,
+       "verdict": "above"
+      },
+      "plain": "Your last basic attack in the chain hits harder as magic damage, rewarding weaving basic attacks between abilities in lane trades instead of pure ability spam."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Vesh",
+      "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.",
+      "ability": null,
+      "numbers": [
+       "7% growing 0.4% a minute: about 23.4% by the end (41 min)"
+      ],
+      "field": {
+       "wr": 49.4,
+       "n": 79,
+       "share": 53,
+       "base": 55.7,
+       "verdict": "below"
+      },
+      "plain": "Every ability hit leaves a short burn on the target. Shinbi lands wolves and dashes constantly, so Line Tempo, Circle Rhythm and Rushing Beat all add extra damage after the combo ends."
+     },
+     {
+      "kind": "minor",
+      "name": "Lich",
+      "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 44.6,
+       "n": 65,
+       "share": 82,
+       "base": 55.7,
+       "verdict": "below"
+      },
+      "plain": "Your magic damage heals you, and it grows as you level. Spinning Circle Rhythm and spamming Line Tempo in a fight keeps you topped up while you dive."
+     },
+     {
+      "kind": "minor",
+      "name": "Mind Rot",
+      "text": "The major also deals 2% of the target's current health as bonus damage.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 48.4,
+       "n": 62,
+       "share": 78,
+       "base": 55.7,
+       "verdict": "below"
+      },
+      "plain": "Vesh's burn also chips a slice of the target's current health, so it hits hardest early in a fight against healthy, beefy targets before your All-Kill finishes them."
+     },
+     {
+      "kind": "crest",
+      "name": "Obelisk",
+      "text": "Condemn:  Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected. Soul Stealer:  Souls collected grant 1 Magical Power.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "An empowered basic attack you use to finish low targets. Securing kills grows its damage and your magic power over the game, so it rewards a snowballing assassin."
+     }
+    ]
    },
    "power": {
     "type": "magical",
-    "power": 370,
+    "power": 400,
     "pen": {
      "flat": 7,
      "pct": 0,
@@ -11292,52 +12767,67 @@
       "more": 5,
       "diedTo": 3,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 10601,
+       "total": 29935
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Akeron",
-      "armor": 63,
-      "after": 56,
+      "armor": 65,
+      "after": 58,
       "more": 4,
       "diedTo": 3,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 17903,
+       "total": 59139
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Greystone",
-      "armor": 60,
-      "after": 53,
+      "armor": 62,
+      "after": 55,
       "more": 5,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 29859,
+       "total": 77112
+      }
      },
      {
       "name": "Pootur68",
       "hero": "Iggy & Scorch",
-      "armor": 47,
-      "after": 40,
+      "armor": 49,
+      "after": 42,
       "more": 5,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11265,
+       "total": 34680
+      }
      },
      {
       "name": "FysiKs_",
       "hero": "Aurora",
-      "armor": 100,
-      "after": 93,
+      "armor": 102,
+      "after": 95,
       "more": 4,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 14900,
+       "total": 36036
+      }
      }
     ],
     "level": 17,
@@ -11361,6 +12851,26 @@
       "name": "Tainted Scepter",
       "kind": "item",
       "how": "Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack."
+     },
+     {
+      "name": "Obelisk",
+      "kind": "crest",
+      "how": "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+     },
+     {
+      "name": "Vesh",
+      "kind": "Eternal",
+      "how": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% a minute, about 23.4% by the end) of that damage as a DoT over 3s."
+     },
+     {
+      "name": "Mind Rot",
+      "kind": "Eternal minor",
+      "how": "The major also deals 2% of the target's current health as bonus damage."
+     },
+     {
+      "name": "Crescendo",
+      "kind": "augment",
+      "how": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage."
      }
     ],
     "items": [
@@ -11415,6 +12925,17 @@
        "On Dealing Magical Damage: Reduce the Target's Healing by 45% for 4s.",
        "Once every second: Gain a stack of Malice. Stacks up to 15 times. Takedowns grant 15 stacks instantly. Hitting a Hero with Ability Damage will deal 1.5 (+1%) Damage per stack."
       ]
+     },
+     {
+      "slug": "obelisk",
+      "name": "Obelisk",
+      "kind": "crest",
+      "power": 30,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+      ]
      }
     ],
     "dealt": {
@@ -11425,12 +12946,18 @@
      "stats": [
       "8% omnivamp"
      ],
-     "effects": [],
+     "effects": [
+      {
+       "name": "Lich",
+       "kind": "Eternal minor",
+       "how": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
+      }
+     ],
      "healing": 14292
     },
     "tough": {
      "stats": [
-      "+875 health",
+      "+975 health",
       "+40 physical armor"
      ],
      "taken": 88548,
@@ -11440,49 +12967,93 @@
    },
    "story": {
     "lead": {
-     "id": "damage",
-     "title": "Damage well above normal",
-     "text": "1,500 hero damage a minute, more than 98% of Shinbi jungle players this patch (26% of the team's). The damage came from Spirit Of Amir, Oathkeeper, Tainted Scepter."
+     "id": "tough",
+     "title": "Soaked the fights",
+     "text": "2,339 damage mitigated a minute, more than 98% of Shinbi jungle players this patch. It came from the Eternal setup (Lich) plus Spirit Of Amir, Magnify, Golem's Gift."
     },
     "tabs": [
+     "alive",
      "damage",
-     "cooldowns",
-     "alive"
+     "cooldowns"
     ],
     "vsNorm": {
      "dpm": {
       "value": 1499.54,
-      "pct": 98
+      "pct": 93
      },
      "share": {
       "value": 0.26,
-      "pct": 77
+      "pct": 62
      },
      "kp": {
       "value": 0.5,
-      "pct": 60
+      "pct": 50
      },
      "dp10": {
       "value": 1.22,
-      "pct": 41
+      "pct": 40
      },
      "gpm": {
       "value": 479.49,
-      "pct": 60
+      "pct": 53
      },
      "hpm": {
       "value": 348.59,
-      "pct": 42
+      "pct": 43
      },
      "mpm": {
       "value": 2339.22,
       "pct": 98
      }
     },
-    "normN": 822
+    "normN": 149
    },
    "worked": {
     "stacks": [
+     {
+      "family": "ability",
+      "title": "Every ability hit set off",
+      "members": [
+       {
+        "name": "Spirit Of Amir",
+        "kind": "item",
+        "text": "Abilities deal 12% more damage to Monsters."
+       },
+       {
+        "name": "Vesh",
+        "kind": "Eternal",
+        "text": "Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s."
+       },
+       {
+        "name": "Mind Rot",
+        "kind": "Eternal minor",
+        "text": "The major also deals 2% of the target's current health as bonus damage."
+       }
+      ],
+      "text": "3 effects on one trigger: Spirit Of Amir, Vesh, Mind Rot. Shinbi has 4 damaging abilities (Rushing Beat hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers."
+     },
+     {
+      "family": "attack",
+      "title": "Every basic attack set off",
+      "members": [
+       {
+        "name": "Oathkeeper",
+        "kind": "item",
+        "text": "On Ability Cast: Empower your next Basic Attack within 4s. Deal 65 (+35%) Damage On-Hit."
+       },
+       {
+        "name": "Obelisk",
+        "kind": "crest",
+        "text": "Enhanced Basic Attack. Deal 50 (+15%) Damage. If the Target dies within 3s, collect a Soul. Damage increases by 6 for each Soul collected."
+       },
+       {
+        "name": "Crescendo",
+        "kind": "augment",
+        "text": "Shinbi’s final Basic Attack within her chain deals Magical Damage and 15 (+35%)(+30%) bonus damage."
+       }
+      ],
+      "text": "3 effects on one trigger: Oathkeeper, Obelisk, Crescendo."
+     },
      {
       "family": "heal",
       "title": "Healing off the damage",
@@ -11496,9 +13067,14 @@
         "name": "Magnify",
         "kind": "item",
         "text": "lifesteal"
+       },
+       {
+        "name": "Lich",
+        "kind": "Eternal minor",
+        "text": "Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16."
        }
       ],
-      "text": "2 effects on one trigger: Spirit Of Amir, Magnify."
+      "text": "3 effects on one trigger: Spirit Of Amir, Magnify, Lich."
      },
      {
       "family": "tough",
@@ -11518,7 +13094,7 @@
       "text": "2 effects on one trigger: Magnify, Golem's Gift. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Vesh (Lich + Mind Rot) sits on the same triggers as the items (every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
     "countered": [
      {
       "ok": false,
@@ -11542,38 +13118,118 @@
    "why": [
     "standout"
    ],
-   "score": 0.98
+   "score": 1
   },
   "steel": {
    "hero": "Steel",
    "slug": "steel",
    "takedowns": 22,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Heavy Metal",
+     "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.",
+     "ability": {
+      "name": "Shield Bash",
+      "key": "RMB",
+      "what": "Swipe forward with Steel's shield, dealing 35/65/95/125/155 (+50%) (+5/5.75/6.5/7.25/8% of the Target's maximum health) magical damage to all Enemies in front of him and Stunning them for 0.5s.",
+      "cd": 8,
+      "cdHaste": 5.5
+     },
+     "numbers": [],
+     "field": {
+      "wr": 57.1,
+      "n": 794,
+      "share": 89,
+      "base": 56.6,
+      "verdict": "level"
+     },
+     "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Krix",
+     "text": "Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 58.2,
+      "n": 510,
+      "share": 57,
+      "base": 56.6,
+      "verdict": "above"
+     },
+     "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
+    },
+    {
+     "kind": "minor",
+     "name": "Regenerative Tissue",
+     "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
+     "ability": null,
+     "numbers": [],
+     "field": null,
+     "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
+    },
+    {
+     "kind": "minor",
+     "name": "Cannibalism",
+     "text": "Takedowns permanently increase your Maximum Health by 25.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 60.5,
+      "n": 430,
+      "share": 92,
+      "base": 56.6,
+      "verdict": "above"
+     },
+     "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
+    },
+    {
+     "kind": "crest",
+     "name": "Sanctification",
+     "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 53.8,
+      "n": 355,
+      "share": 40,
+      "base": 56.6,
+      "verdict": "below"
+     },
+     "plain": "Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Xenia",
       "amount": 10,
+      "note": "bought at 8:49",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:49"
      },
      {
       "what": "Dynamo",
       "amount": 10,
+      "note": "bought at 15:57",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 15:57"
      },
      {
       "what": "Gaia Greaves",
       "amount": 10,
+      "note": "bought at 28:51",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 28:51"
      },
      {
       "what": "Flux Matrix",
       "amount": 15,
+      "note": "bought at 34:40",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 34:40"
      }
     ],
     "total": 45,
@@ -11584,35 +13240,45 @@
     "name": "Shield Slam",
     "base": 95,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 65.5,
     "inFight": null
    },
-   "fedBy": [],
+   "fedBy": [
+    "Cannibalism (minor): Takedowns permanently increase your Maximum Health by 25."
+   ],
    "ultPlus": [],
    "lines": [
     "Lead story: Damage well above normal. 821 hero damage a minute, more than 98% of Steel support players this patch (14% of the team's). The damage came from Dynamo, Forticus, Gaia Greaves.",
-    "Shield Slam at top rank: 95s base, about 65.5s by the end (31% shorter) from 45 ability haste: Xenia 10, Dynamo 10, Gaia Greaves 10, Flux Matrix 15.",
+    "Shield Slam at rank 3: 95s base, about 65.5s by the end (31% shorter) from 45 ability haste: Xenia 10, Dynamo 10, Gaia Greaves 10, Flux Matrix 15.",
+    "22 takedowns (4 kills, 18 assists) fed: Cannibalism (minor).",
     "Steel dealt 33,656 hero damage, 14% of their team's, with +0 magical power from items.",
     "Dynamo (item): On Immobilizing an Enemy: They take 8% more damage for 2.5s.",
-    "Forticus (item): Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size.",
+    "Forticus (item): Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+    "Forticus (item): Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size.",
     "Gaia Greaves (item): Move to generate up to 100 stacks: Stacks grant up to 40 Movement Speed. Basic Attacks expend all stacks for bonus Damage. Deals up to 40 (+60%)(+5%) Damage.",
     "Flux Matrix (item): Nearby Enemy Heroes: Take 10% additional Magical Damage. Have their Tenacity decreased by 50%.",
     "Cursed Scroll (item): On Basic Attack: Deal 20 (+3.5%) Damage to yourself and the Enemy Target. This damage cannot hurt you below 35% Health.",
-    "Sustain: Xenia: When within 200u to an Ally Hero: Grant them a 50 (+10%)(+5 per Level) Shield for 4s. Cooldown is per Target.; Forticus: Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.; Forticus: Shield Activations: Hero Combat Time:; 12,376 healing recorded.",
-    "Toughness: +1425 health, +205 physical armor, +100 magical armor, +25% tenacity; took 58,856 damage, mitigated 101,372, died 1 times.",
-    "Stack (Kept alive in fights): 3 effects on one trigger: Xenia, Forticus, Flux Matrix. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
-    "Stack (Every basic attack set off): 2 effects on one trigger: Gaia Greaves, Cursed Scroll.",
+    "Heavy Metal (augment): Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.",
+    "Sustain: Xenia: When within 200u to an Ally Hero: Grant them a 50 (+10%)(+5 per Level) Shield for 4s. Cooldown is per Target.; Forticus: Upon taking Hero damage: Gain a (+6%) Shield for 3s.; Sanctification: Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity.; 12,376 healing recorded.",
+    "Toughness: +1545 health, +205 physical armor, +100 magical armor, +25% tenacity; took 58,856 damage, mitigated 101,372, died 1 times.",
+    "Loadout augment Heavy Metal: Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch. (game text: Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.) (changes Shield Bash, 5.5s cooldown with their haste) Field: 57.1% in 794 games, 89% of picks, level the hero-role's 56.6%.",
+    "Loadout Eternal Krix: Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health. (game text: Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.) Field: 58.2% in 510 games, 57% of picks, above the hero-role's 56.6%.",
+    "Loadout minor Regenerative Tissue: After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base. (game text: After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.)",
+    "Loadout minor Cannibalism: Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise. (game text: Takedowns permanently increase your Maximum Health by 25.) Field: 60.5% in 430 games, 92% of picks, above the hero-role's 56.6%.",
+    "Loadout crest Sanctification: Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 53.8% in 355 games, 40% of picks, below the hero-role's 56.6%.",
+    "Stack (Kept alive in fights): 8 effects on one trigger: Xenia, Forticus, Flux Matrix, Sanctification, Krix, Regenerative Tissue, Cannibalism, Heavy Metal. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Stack (Every basic attack set off): 3 effects on one trigger: Gaia Greaves, Cursed Scroll, Heavy Metal.",
+    "The Eternal was part of it: Krix (Regenerative Tissue + Cannibalism) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 0 of the 3 players Steel killed built magical armor. Anti-heal on Aurora, Greystone, Akeron, Iggy & Scorch. We killed Steel 1 time.",
-    "Copy it? Too few Steel support games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Copy it? Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
      "name": "Shield Slam",
      "base": 95,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 65.5,
      "inFight": null
     },
@@ -11628,29 +13294,35 @@
       "name": "Xenia",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 8:49"
      },
      {
       "name": "Dynamo",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 15:57"
      },
      {
       "name": "Gaia Greaves",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 28:51"
      },
      {
       "name": "Flux Matrix",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 34:40"
      }
     ],
     "fight": null,
-    "extras": [],
+    "extras": [
+     {
+      "name": "Cannibalism",
+      "kind": "Eternal minor",
+      "how": "Takedowns permanently increase your Maximum Health by 25."
+     }
+    ],
     "power": {
      "type": "magical",
      "power": 0,
@@ -11663,13 +13335,16 @@
       {
        "name": "🎮 private",
        "hero": "Akeron",
-       "armor": 63,
-       "after": 63,
+       "armor": 65,
+       "after": 65,
        "more": 0,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 17903,
+        "total": 59139
+       }
       },
       {
        "name": "🎮 private",
@@ -11679,41 +13354,53 @@
        "more": 0,
        "diedTo": 1,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 10601,
+        "total": 29935
+       }
       },
       {
        "name": "Pootur68",
        "hero": "Iggy & Scorch",
-       "armor": 47,
-       "after": 47,
+       "armor": 49,
+       "after": 49,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11265,
+        "total": 34680
+       }
       },
       {
        "name": "FysiKs_",
        "hero": "Aurora",
-       "armor": 100,
-       "after": 100,
+       "armor": 102,
+       "after": 102,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 14900,
+        "total": 36036
+       }
       },
       {
        "name": "🎮 private",
        "hero": "Greystone",
-       "armor": 60,
-       "after": 60,
+       "armor": 62,
+       "after": 62,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 29859,
+        "total": 77112
+       }
       }
      ],
      "level": 17,
@@ -11726,12 +13413,12 @@
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       },
       {
        "name": "Gaia Greaves",
@@ -11747,6 +13434,11 @@
        "name": "Cursed Scroll",
        "kind": "item",
        "how": "On Basic Attack: Deal 20 (+3.5%) Damage to yourself and the Enemy Target. This damage cannot hurt you below 35% Health."
+      },
+      {
+       "name": "Heavy Metal",
+       "kind": "augment",
+       "how": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
       }
      ],
      "items": [
@@ -11769,8 +13461,8 @@
        "pen": 0,
        "penPct": 0,
        "effects": [
-        "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+        "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+        "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
        ]
       },
       {
@@ -11822,19 +13514,19 @@
        {
         "name": "Forticus",
         "kind": "item",
-        "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+        "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
        },
        {
-        "name": "Forticus",
+        "name": "Sanctification",
         "kind": "item",
-        "how": "Shield Activations: Hero Combat Time:"
+        "how": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
        }
       ],
       "healing": 12376
      },
      "tough": {
       "stats": [
-       "+1425 health",
+       "+1545 health",
        "+205 physical armor",
        "+100 magical armor",
        "+25% tenacity"
@@ -11863,30 +13555,30 @@
       },
       "share": {
        "value": 0.14,
-       "pct": 75
+       "pct": 82
       },
       "kp": {
        "value": 0.58,
-       "pct": 85
+       "pct": 87
       },
       "dp10": {
        "value": 0.24,
-       "pct": 8
+       "pct": 2
       },
       "gpm": {
        "value": 455.44,
-       "pct": 85
+       "pct": 94
       },
       "hpm": {
        "value": 301.85,
-       "pct": 88
+       "pct": 98
       },
       "mpm": {
        "value": 2472.49,
-       "pct": 93
+       "pct": 98
       }
      },
-     "normN": 9099
+     "normN": 888
     },
     "worked": {
      "stacks": [
@@ -11902,15 +13594,40 @@
         {
          "name": "Forticus",
          "kind": "item",
-         "text": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+         "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
         },
         {
          "name": "Flux Matrix",
          "kind": "item",
          "text": "Nearby Enemy Heroes: Take 10% additional Magical Damage. Have their Tenacity decreased by 50%."
+        },
+        {
+         "name": "Sanctification",
+         "kind": "crest",
+         "text": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+        },
+        {
+         "name": "Krix",
+         "kind": "Eternal",
+         "text": "Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health."
+        },
+        {
+         "name": "Regenerative Tissue",
+         "kind": "Eternal minor",
+         "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16."
+        },
+        {
+         "name": "Cannibalism",
+         "kind": "Eternal minor",
+         "text": "Takedowns permanently increase your Maximum Health by 25."
+        },
+        {
+         "name": "Heavy Metal",
+         "kind": "augment",
+         "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
         }
        ],
-       "text": "3 effects on one trigger: Xenia, Forticus, Flux Matrix. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+       "text": "8 effects on one trigger: Xenia, Forticus, Flux Matrix, Sanctification, Krix, Regenerative Tissue, Cannibalism, Heavy Metal. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       },
       {
        "family": "attack",
@@ -11925,12 +13642,17 @@
          "name": "Cursed Scroll",
          "kind": "item",
          "text": "On Basic Attack: Deal 20 (+3.5%) Damage to yourself and the Enemy Target. This damage cannot hurt you below 35% Health."
+        },
+        {
+         "name": "Heavy Metal",
+         "kind": "augment",
+         "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
         }
        ],
-       "text": "2 effects on one trigger: Gaia Greaves, Cursed Scroll."
+       "text": "3 effects on one trigger: Gaia Greaves, Cursed Scroll, Heavy Metal."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Krix (Regenerative Tissue + Cannibalism) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
      "countered": [
       {
        "ok": false,
@@ -11946,11 +13668,87 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Steel support games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "proven",
+      "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Heavy Metal",
+      "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.",
+      "ability": {
+       "name": "Shield Bash",
+       "key": "RMB",
+       "what": "Swipe forward with Steel's shield, dealing 35/65/95/125/155 (+50%) (+5/5.75/6.5/7.25/8% of the Target's maximum health) magical damage to all Enemies in front of him and Stunning them for 0.5s.",
+       "cd": 8,
+       "cdHaste": 5.5
+      },
+      "numbers": [],
+      "field": {
+       "wr": 57.1,
+       "n": 794,
+       "share": 89,
+       "base": 56.6,
+       "verdict": "level"
+      },
+      "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Krix",
+      "text": "Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 58.2,
+       "n": 510,
+       "share": 57,
+       "base": 56.6,
+       "verdict": "above"
+      },
+      "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
+     },
+     {
+      "kind": "minor",
+      "name": "Regenerative Tissue",
+      "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
+      "ability": null,
+      "numbers": [],
+      "field": null,
+      "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
+     },
+     {
+      "kind": "minor",
+      "name": "Cannibalism",
+      "text": "Takedowns permanently increase your Maximum Health by 25.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 60.5,
+       "n": 430,
+       "share": 92,
+       "base": 56.6,
+       "verdict": "above"
+      },
+      "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
+     },
+     {
+      "kind": "crest",
+      "name": "Sanctification",
+      "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 53.8,
+       "n": 355,
+       "share": 40,
+       "base": 56.6,
+       "verdict": "below"
+      },
+      "plain": "Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward."
+     }
+    ]
    },
    "power": {
     "type": "magical",
@@ -11964,13 +13762,16 @@
      {
       "name": "🎮 private",
       "hero": "Akeron",
-      "armor": 63,
-      "after": 63,
+      "armor": 65,
+      "after": 65,
       "more": 0,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 17903,
+       "total": 59139
+      }
      },
      {
       "name": "🎮 private",
@@ -11980,41 +13781,53 @@
       "more": 0,
       "diedTo": 1,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 10601,
+       "total": 29935
+      }
      },
      {
       "name": "Pootur68",
       "hero": "Iggy & Scorch",
-      "armor": 47,
-      "after": 47,
+      "armor": 49,
+      "after": 49,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11265,
+       "total": 34680
+      }
      },
      {
       "name": "FysiKs_",
       "hero": "Aurora",
-      "armor": 100,
-      "after": 100,
+      "armor": 102,
+      "after": 102,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 14900,
+       "total": 36036
+      }
      },
      {
       "name": "🎮 private",
       "hero": "Greystone",
-      "armor": 60,
-      "after": 60,
+      "armor": 62,
+      "after": 62,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 29859,
+       "total": 77112
+      }
      }
     ],
     "level": 17,
@@ -12027,12 +13840,12 @@
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+      "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
      },
      {
       "name": "Forticus",
       "kind": "item",
-      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+      "how": "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
      },
      {
       "name": "Gaia Greaves",
@@ -12048,6 +13861,11 @@
       "name": "Cursed Scroll",
       "kind": "item",
       "how": "On Basic Attack: Deal 20 (+3.5%) Damage to yourself and the Enemy Target. This damage cannot hurt you below 35% Health."
+     },
+     {
+      "name": "Heavy Metal",
+      "kind": "augment",
+      "how": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
      }
     ],
     "items": [
@@ -12070,8 +13888,8 @@
       "pen": 0,
       "penPct": 0,
       "effects": [
-       "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s.",
-       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.6% Base Health) additional Max Health, +4 Movement Speed and +0.5% Size."
+       "Upon taking Hero damage: Gain a (+6%) Shield for 3s.",
+       "Upon damaging or being damaged by Heroes: For the next 3s, gain Stats each second: (+0.5% Base Health) additional Max Health, +3.5 Movement Speed and +0.5% Size."
       ]
      },
      {
@@ -12123,19 +13941,19 @@
       {
        "name": "Forticus",
        "kind": "item",
-       "how": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+       "how": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
       },
       {
-       "name": "Forticus",
+       "name": "Sanctification",
        "kind": "item",
-       "how": "Shield Activations: Hero Combat Time:"
+       "how": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
       }
      ],
      "healing": 12376
     },
     "tough": {
      "stats": [
-      "+1425 health",
+      "+1545 health",
       "+205 physical armor",
       "+100 magical armor",
       "+25% tenacity"
@@ -12163,30 +13981,30 @@
      },
      "share": {
       "value": 0.14,
-      "pct": 75
+      "pct": 82
      },
      "kp": {
       "value": 0.58,
-      "pct": 85
+      "pct": 87
      },
      "dp10": {
       "value": 0.24,
-      "pct": 8
+      "pct": 2
      },
      "gpm": {
       "value": 455.44,
-      "pct": 85
+      "pct": 94
      },
      "hpm": {
       "value": 301.85,
-      "pct": 88
+      "pct": 98
      },
      "mpm": {
       "value": 2472.49,
-      "pct": 93
+      "pct": 98
      }
     },
-    "normN": 9099
+    "normN": 888
    },
    "worked": {
     "stacks": [
@@ -12202,15 +14020,40 @@
        {
         "name": "Forticus",
         "kind": "item",
-        "text": "Upon taking Hero damage: Gain a (+8%) Shield for 3.5s."
+        "text": "Upon taking Hero damage: Gain a (+6%) Shield for 3s."
        },
        {
         "name": "Flux Matrix",
         "kind": "item",
         "text": "Nearby Enemy Heroes: Take 10% additional Magical Damage. Have their Tenacity decreased by 50%."
+       },
+       {
+        "name": "Sanctification",
+        "kind": "crest",
+        "text": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+       },
+       {
+        "name": "Krix",
+        "kind": "Eternal",
+        "text": "Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health."
+       },
+       {
+        "name": "Regenerative Tissue",
+        "kind": "Eternal minor",
+        "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16."
+       },
+       {
+        "name": "Cannibalism",
+        "kind": "Eternal minor",
+        "text": "Takedowns permanently increase your Maximum Health by 25."
+       },
+       {
+        "name": "Heavy Metal",
+        "kind": "augment",
+        "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
        }
       ],
-      "text": "3 effects on one trigger: Xenia, Forticus, Flux Matrix. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      "text": "8 effects on one trigger: Xenia, Forticus, Flux Matrix, Sanctification, Krix, Regenerative Tissue, Cannibalism, Heavy Metal. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      },
      {
       "family": "attack",
@@ -12225,12 +14068,17 @@
         "name": "Cursed Scroll",
         "kind": "item",
         "text": "On Basic Attack: Deal 20 (+3.5%) Damage to yourself and the Enemy Target. This damage cannot hurt you below 35% Health."
+       },
+       {
+        "name": "Heavy Metal",
+        "kind": "augment",
+        "text": "Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor."
        }
       ],
-      "text": "2 effects on one trigger: Gaia Greaves, Cursed Scroll."
+      "text": "3 effects on one trigger: Gaia Greaves, Cursed Scroll, Heavy Metal."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Krix (Regenerative Tissue + Cannibalism) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "countered": [
      {
       "ok": false,
@@ -12246,8 +14094,8 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Steel support games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "proven",
+     "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
     }
    },
    "us": true,
@@ -12257,7 +14105,103 @@
    "score": 0.73
   }
  },
- "damageMix": null,
+ "damageMix": {
+  "us": {
+   "physical": 137955,
+   "magical": 84492,
+   "true": 13892,
+   "total": 236339
+  },
+  "them": {
+   "physical": 88190,
+   "magical": 96344,
+   "true": 12415,
+   "total": 196949
+  },
+  "trueFrom": [
+   {
+    "hero": "Greystone",
+    "us": false,
+    "amount": 7317,
+    "share": 12,
+    "from": []
+   },
+   {
+    "hero": "Shinbi",
+    "us": true,
+    "amount": 5753,
+    "share": 9,
+    "from": []
+   },
+   {
+    "hero": "Steel",
+    "us": true,
+    "amount": 2261,
+    "share": 7,
+    "from": []
+   },
+   {
+    "hero": "Grux",
+    "us": true,
+    "amount": 1747,
+    "share": 6,
+    "from": []
+   },
+   {
+    "hero": "Sparrow",
+    "us": false,
+    "amount": 1386,
+    "share": 7,
+    "from": []
+   }
+  ],
+  "armor": {
+   "us": {
+    "faced": "mixed",
+    "physical": [
+     "Grux",
+     "Shinbi",
+     "Steel"
+    ],
+    "magical": [
+     "Steel"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 325,
+     "magical": 100
+    }
+   },
+   "them": {
+    "faced": "physical",
+    "physical": [
+     "Aurora",
+     "Greystone"
+    ],
+    "magical": [
+     "Aurora"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 155,
+     "magical": 40
+    }
+   }
+  },
+  "field": {
+   "us": {
+    "wr": 52.1,
+    "n": 2486,
+    "band": "30-40% magical"
+   },
+   "them": {
+    "wr": 49.9,
+    "n": 2383,
+    "band": "40-50% magical"
+   },
+   "best": "30-40% magical (52.1% win)"
+  }
+ },
  "buildNotes": [
   {
    "pid": "7c8ab99c-31c5-4ea5-a6fa-e0d6417c3f1b",
@@ -12266,8 +14210,8 @@
    "lane": {
     "opp": "Sparrow",
     "oppSlug": "sparrow",
-    "wr": 46.2,
-    "n": 1712
+    "wr": 44.9,
+    "n": 78
    },
    "adapt": [],
    "needs": [
@@ -12277,34 +14221,12 @@
      "has": false
     },
     {
-     "why": "Sparrow wins this lane 53.8% of the time",
+     "why": "Sparrow wins this lane 55.1% of the time",
      "answer": "physical armor",
      "has": false
     }
    ],
    "core": {
-    "items": [
-     {
-      "slug": "lightning-hawk",
-      "name": "Lightning Hawk",
-      "has": true
-     },
-     {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
-      "has": true
-     },
-     {
-      "slug": "imperator",
-      "name": "Imperator",
-      "has": true
-     }
-    ],
-    "wr": 60.4,
-    "n": 712
-   },
-   "coreVs": {
-    "vs": "Sparrow",
     "items": [
      {
       "slug": "lightning-hawk",
@@ -12322,12 +14244,10 @@
       "has": true
      }
     ],
-    "wr": 55.9,
-    "n": 143,
-    "pairN": 1275,
-    "pairWr": 48.6,
-    "basis": "most played"
+    "wr": 60.5,
+    "n": 76
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "lightning-hawk",
@@ -12362,10 +14282,31 @@
    "lane": {
     "opp": "Greystone",
     "oppSlug": "greystone",
-    "wr": 47.9,
-    "n": 1048
+    "wr": 46.5,
+    "n": 45
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "basilisk",
+     "name": "Basilisk",
+     "into": 45,
+     "usual": 35,
+     "wr": 50.2,
+     "n": 271,
+     "has": false,
+     "vs": "Greystone"
+    },
+    {
+     "slug": "bandits-toll",
+     "name": "Bandit's Toll",
+     "into": 39,
+     "usual": 31,
+     "wr": 55.5,
+     "n": 227,
+     "has": false,
+     "vs": "Greystone"
+    }
+   ],
    "needs": [
     {
      "why": "Greystone kept killing Grux",
@@ -12373,27 +14314,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "sky-splitter",
-      "name": "Sky Splitter",
-      "has": false
-     },
-     {
-      "slug": "basilisk",
-      "name": "Basilisk",
-      "has": false
-     },
-     {
-      "slug": "draconum",
-      "name": "Draconum",
-      "has": true
-     }
-    ],
-    "wr": 60.7,
-    "n": 163
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -12418,12 +14339,7 @@
    "pid": "fc4bc36b-3491-402d-ba37-a6ed14f65e51",
    "hero": "Revenant",
    "role": "midlane",
-   "lane": {
-    "opp": "Iggy & Scorch",
-    "oppSlug": "iggy-scorch",
-    "wr": 49.1,
-    "n": 41
-   },
+   "lane": null,
    "adapt": [],
    "needs": [
     {
@@ -12432,27 +14348,7 @@
      "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "vanquisher",
-      "name": "Vanquisher",
-      "has": true
-     },
-     {
-      "slug": "terminus",
-      "name": "Terminus",
-      "has": true
-     },
-     {
-      "slug": "imperator",
-      "name": "Imperator",
-      "has": true
-     }
-    ],
-    "wr": 59.1,
-    "n": 88
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -12485,46 +14381,10 @@
    "pid": "10edbf65-457d-48d0-9151-9df5b4fcb40a",
    "hero": "Shinbi",
    "role": "jungle",
-   "lane": {
-    "opp": "Akeron",
-    "oppSlug": "akeron",
-    "wr": 49.3,
-    "n": 228
-   },
-   "adapt": [
-    {
-     "slug": "megacosm",
-     "name": "Megacosm",
-     "into": 23,
-     "usual": 12,
-     "wr": 54.3,
-     "n": 322,
-     "has": false,
-     "vs": "Akeron"
-    }
-   ],
+   "lane": null,
+   "adapt": [],
    "needs": [],
-   "core": {
-    "items": [
-     {
-      "slug": "spirit-of-amir",
-      "name": "Spirit Of Amir",
-      "has": true
-     },
-     {
-      "slug": "prophecy",
-      "name": "Prophecy",
-      "has": false
-     },
-     {
-      "slug": "tainted-scepter",
-      "name": "Tainted Scepter",
-      "has": true
-     }
-    ],
-    "wr": 57.7,
-    "n": 227
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -12553,34 +14413,29 @@
    "pid": "a412baf3-dd17-4f89-8ecf-9d0704f3a79e",
    "hero": "Steel",
    "role": "support",
-   "lane": {
-    "opp": "Aurora",
-    "oppSlug": "aurora",
-    "wr": 49.9,
-    "n": 576
-   },
+   "lane": null,
    "adapt": [],
    "needs": [],
    "core": {
     "items": [
      {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
-      "has": false
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
+      "slug": "xenia",
+      "name": "Xenia",
       "has": true
      },
      {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
-      "has": false
+      "slug": "dynamo",
+      "name": "Dynamo",
+      "has": true
+     },
+     {
+      "slug": "gaia-greaves",
+      "name": "Gaia Greaves",
+      "has": true
      }
     ],
-    "wr": 63.9,
-    "n": 155
+    "wr": 71.2,
+    "n": 52
    },
    "coreVs": null,
    "built": [

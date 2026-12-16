@@ -6616,8 +6616,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -6678,7 +6678,11 @@
       "peel",
       "control",
       "engage"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1192,
+      "x": 1.9
+     }
     }
    ],
    "balance": {
@@ -6691,7 +6695,7 @@
     "engage": 1
    },
    "tanks": 0,
-   "gameTanks": 0,
+   "gameTanks": 1,
    "divers": 2,
    "engage": 1,
    "mages": 1,
@@ -6699,10 +6703,10 @@
    "style": "mixed",
    "shape": "0t2d",
    "shapeWr": {
-    "n": 62204,
-    "w": 29917,
-    "wr": 48.1,
-    "ci95": 0.4
+    "n": 1139,
+    "w": 555,
+    "wr": 48.7,
+    "ci95": 2.9
    }
   },
   "them": {
@@ -6786,15 +6790,15 @@
    "style": "mixed",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "tankEdge": {
    "diff": -1,
-   "wr": 47.9
+   "wr": 49.4
   },
   "diverEdge": {
    "diff": 0,
@@ -6803,13 +6807,13 @@
   "checks": [
    {
     "id": "tank",
-    "ok": false,
-    "text": "No real tank: nobody to start fights or take the first hits for the backline."
+    "ok": true,
+    "text": "No tank hero, but Narbash played as one: Narbash (1,192 mitigated a minute, 1.9x an average support's)."
    },
    {
     "id": "tank-count",
     "ok": false,
-    "text": "Out-tanked 0 v 1: teams one tank down won 47.9% in 1.18."
+    "text": "Out-tanked 0 v 1: teams one tank down won 49.4% in 1.19. In the game, counting heroes who played as tanks: 1 v 1. Ours: Narbash (1,192 mitigated a minute, 1.9x an average support's)."
    },
    {
     "id": "divers",
@@ -6838,26 +6842,26 @@
    "reason": "Scarlett is a second diver",
    "options": [
     {
-     "slug": "kaelen",
-     "name": "Kaelen",
-     "wr": 54.7,
-     "n": 7884
-    },
-    {
-     "slug": "riktor",
-     "name": "Riktor",
-     "wr": 51.3,
-     "n": 5522
-    },
-    {
      "slug": "steel",
      "name": "Steel",
-     "wr": 50.6,
-     "n": 11353
+     "wr": 49.7,
+     "n": 435
+    },
+    {
+     "slug": "aurora",
+     "name": "Aurora",
+     "wr": 47.1,
+     "n": 505
+    },
+    {
+     "slug": "sevarog",
+     "name": "Sevarog",
+     "wr": 45.9,
+     "n": 340
     }
    ]
   },
-  "summary": "Draft: 0 tanks, 2 divers vs their 1 tank, 2 divers. In 1.18 ranked, our shape won 48.1% and theirs 49.7%."
+  "summary": "Draft: 0 tanks, 2 divers vs their 1 tank, 2 divers. In 1.19 ranked, our shape won 48.7% and theirs 54%. Narbash played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -7095,32 +7099,118 @@
    "hero": "Narbash",
    "slug": "narbash",
    "takedowns": 14,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Percussive Tear",
+     "text": "Each hit of Crash Bang Boom! Shreds 2.5% Armors for 3s.",
+     "ability": {
+      "name": "Crash Bang Boom!",
+      "key": "R",
+      "what": "Narbash Slows himself by 30% and Channels a drum solo for 3s.",
+      "cd": 85,
+      "cdHaste": 58.6
+     },
+     "numbers": [],
+     "field": {
+      "wr": 54.3,
+      "n": 232,
+      "share": 66,
+      "base": 55.8,
+      "verdict": "below"
+     },
+     "plain": "Every hit of Crash Bang Boom! lowers enemy armors briefly. Your team deals more damage to everyone caught in the drum solo."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Exarch",
+     "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 55.4,
+      "n": 260,
+      "share": 74,
+      "base": 55.8,
+      "verdict": "level"
+     },
+     "plain": "Healing or shielding a target gives them 10% attack speed and extra magic damage on basic attacks for 4s. Song health regeneration may not count as healing, so pair it with Tranquility or Sanctification."
+    },
+    {
+     "kind": "minor",
+     "name": "Preservation",
+     "text": "Healing or shielding you receive is increased by 10%.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 54.3,
+      "n": 208,
+      "share": 80,
+      "base": 55.8,
+      "verdict": "below"
+     },
+     "plain": "Healing and shields you receive are stronger. A defensive pick for a frontline support."
+    },
+    {
+     "kind": "minor",
+     "name": "Omnipresent",
+     "text": "Gain 7% Movement Speed when out of combat.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 49.7,
+      "n": 143,
+      "share": 55,
+      "base": 55.8,
+      "verdict": "below"
+     },
+     "plain": "Generic: more movement speed when out of combat, for roaming between lanes."
+    },
+    {
+     "kind": "crest",
+     "name": "Sanctification",
+     "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 59.2,
+      "n": 218,
+      "share": 62,
+      "base": 55.8,
+      "verdict": "above"
+     },
+     "plain": "Shields nearby allies and makes them resist crowd control while it holds. Pop it before the enemy engages or as your team goes in."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Xenia",
       "amount": 10,
+      "note": "bought at 18:16",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 18:16"
      },
      {
       "what": "Void Conduit",
       "amount": 10,
+      "note": "bought at 21:55",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 21:55"
      },
      {
       "what": "Enra's Blessing",
       "amount": 15,
+      "note": "bought at 27:37",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 27:37"
      },
      {
       "what": "Vanguardian",
       "amount": 10,
+      "note": "bought at 30:42",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 30:42"
      }
     ],
     "total": 45,
@@ -7131,7 +7221,7 @@
     "name": "Crash Bang Boom!",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 58.6,
     "inFight": null
    },
@@ -7140,23 +7230,31 @@
     "Truesilver Bracelet (Reprisal): On casting your Ultimate: Gain a 100 (+18%) Shield for 4s.• While the Shield holds you are CC Immune.• When removed, it explodes dealing Damage equal to 40% of the initial Shield."
    ],
    "lines": [
-    "Lead story: Damage well above normal. 395 hero damage a minute, more than 87% of Narbash support players this patch (9% of the team's). The damage came from Truesilver Bracelet.",
-    "Crash Bang Boom! at top rank: 85s base, about 58.6s by the end (31% shorter) from 45 ability haste: Xenia 10, Void Conduit 10, Enra's Blessing 15, Vanguardian 10.",
+    "Lead story: Soaked the fights. 1,192 damage mitigated a minute, more than 91% of Narbash support players this patch.",
+    "Crash Bang Boom! at rank 3: 85s base, about 58.6s by the end (31% shorter) from 45 ability haste: Xenia 10, Void Conduit 10, Enra's Blessing 15, Vanguardian 10.",
     "Truesilver Bracelet (Reprisal): On casting your Ultimate: Gain a 100 (+18%) Shield for 4s.• While the Shield holds you are CC Immune.• When removed, it explodes dealing Damage equal to 40% of the initial Shield.",
     "Narbash dealt 14,210 hero damage, 9% of their team's, with +75 magical power from items.",
     "Truesilver Bracelet (item): On casting your Ultimate: Gain a 100 (+18%) Shield for 4s. While the Shield holds you are CC Immune. When removed, it explodes dealing Damage equal to 40% of the initial Shield.",
-    "Sustain: 10% heal and shield power; Truesilver Bracelet: On casting your Ultimate: Gain a 100 (+18%) Shield for 4s. While the Shield holds you are CC Immune. When removed, it explodes dealing Damage equal to 40% of the initial Shield.; Xenia: When within 200u to an Ally Hero: Grant them a 50 (+10%)(+5 per Level) Shield for 4s. Cooldown is per Target.; Enra's Blessing: When within 1000u of an Ally Hero, if they are Immobilized: Grant them a 50 (+30%)(+8%) Shield for 3.5s. Cooldown is per Target.; 29,040 healing recorded.",
-    "Toughness: +875 health, +65 physical armor, +100 magical armor, +25% tenacity; took 35,975 damage, mitigated 42,926, died 2 times.",
-    "Stack (Kept alive in fights): 4 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
-    "Countered? 0 of the 2 players Narbash killed built magical armor. We killed Narbash 2 times.",
-    "Copy it? Too few Narbash support games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Exarch (Eternal): Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+    "Sustain: 10% heal and shield power; Truesilver Bracelet: On casting your Ultimate: Gain a 100 (+18%) Shield for 4s. While the Shield holds you are CC Immune. When removed, it explodes dealing Damage equal to 40% of the initial Shield.; Xenia: When within 200u to an Ally Hero: Grant them a 50 (+10%)(+5 per Level) Shield for 4s. Cooldown is per Target.; Enra's Blessing: When within 1000u of an Ally Hero, if they are Immobilized: Grant them a 50 (+30%)(+8%) Shield for 3.5s. Cooldown is per Target.; Sanctification: Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity.; Preservation: Healing or shielding you receive is increased by 10%.; 29,040 healing recorded.",
+    "Toughness: +995 health, +65 physical armor, +100 magical armor, +25% tenacity; took 35,975 damage, mitigated 42,926, died 2 times.",
+    "Loadout augment Percussive Tear: Every hit of Crash Bang Boom! lowers enemy armors briefly. Your team deals more damage to everyone caught in the drum solo. (game text: Each hit of Crash Bang Boom! Shreds 2.5% Armors for 3s.) (changes Crash Bang Boom!, 58.6s cooldown with their haste) Field: 54.3% in 232 games, 66% of picks, below the hero-role's 55.8%.",
+    "Loadout Eternal Exarch: Healing or shielding a target gives them 10% attack speed and extra magic damage on basic attacks for 4s. Song health regeneration may not count as healing, so pair it with Tranquility or Sanctification. (game text: Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.) Field: 55.4% in 260 games, 74% of picks, level the hero-role's 55.8%.",
+    "Loadout minor Preservation: Healing and shields you receive are stronger. A defensive pick for a frontline support. (game text: Healing or shielding you receive is increased by 10%.) Field: 54.3% in 208 games, 80% of picks, below the hero-role's 55.8%.",
+    "Loadout minor Omnipresent: Generic: more movement speed when out of combat, for roaming between lanes. (game text: Gain 7% Movement Speed when out of combat.) Field: 49.7% in 143 games, 55% of picks, below the hero-role's 55.8%.",
+    "Loadout crest Sanctification: Shields nearby allies and makes them resist crowd control while it holds. Pop it before the enemy engages or as your team goes in. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 59.2% in 218 games, 62% of picks, above the hero-role's 55.8%.",
+    "Stack (Kept alive in fights): 7 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian, Sanctification, Exarch, Preservation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Stack (Healing off the damage): 3 effects on one trigger: Void Conduit, Exarch, Preservation.",
+    "The Eternal was part of it: Exarch (Preservation + Omnipresent) sits on the same triggers as the items (kept alive in fights; healing off the damage), so every extra second in a fight made them harder to kill.",
+    "Countered? 0 of the 2 players Narbash killed built magical armor. Anti-heal on Shinbi, Khaimera. We killed Narbash 2 times.",
+    "Copy it? Exarch (Preservation + Omnipresent): 50.4% in 127 Narbash support games, below the hero's 55.8%. It wins less than usual elsewhere: it beat us, not the field."
    ],
    "card": {
     "ult": {
      "name": "Crash Bang Boom!",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 58.6,
      "inFight": null
     },
@@ -7172,25 +7270,25 @@
       "name": "Xenia",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 18:16"
      },
      {
       "name": "Void Conduit",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 21:55"
      },
      {
       "name": "Enra's Blessing",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 27:37"
      },
      {
       "name": "Vanguardian",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 30:42"
      }
     ],
     "fight": null,
@@ -7218,52 +7316,67 @@
        "more": 0,
        "diedTo": 1,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 8726,
+        "total": 18076
+       }
       },
       {
        "name": "MIGHTY FRED",
        "hero": "Khaimera",
-       "armor": 60,
-       "after": 60,
+       "armor": 55,
+       "after": 55,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 15,
+       "levelKnown": true,
+       "taken": {
+        "type": 18933,
+        "total": 51632
+       }
       },
       {
        "name": "Jetliferscott",
        "hero": "Shinbi",
-       "armor": 60,
-       "after": 60,
+       "armor": 62,
+       "after": 62,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 9511,
+        "total": 38389
+       }
       },
       {
        "name": "🎮 private",
        "hero": "The Fey",
-       "armor": 47,
-       "after": 47,
+       "armor": 49,
+       "after": 49,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11356,
+        "total": 23686
+       }
       },
       {
        "name": "DeathTheChud",
        "hero": "Steel",
-       "armor": 125,
-       "after": 125,
+       "armor": 123,
+       "after": 123,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 8903,
+        "total": 30672
+       }
       }
      ],
      "level": 17,
@@ -7272,6 +7385,11 @@
        "name": "Truesilver Bracelet",
        "kind": "item",
        "how": "On casting your Ultimate: Gain a 100 (+18%) Shield for 4s. While the Shield holds you are CC Immune. When removed, it explodes dealing Damage equal to 40% of the initial Shield."
+      },
+      {
+       "name": "Exarch",
+       "kind": "Eternal",
+       "how": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
       }
      ],
      "items": [
@@ -7319,13 +7437,23 @@
         "name": "Enra's Blessing",
         "kind": "item",
         "how": "When within 1000u of an Ally Hero, if they are Immobilized: Grant them a 50 (+30%)(+8%) Shield for 3.5s. Cooldown is per Target."
+       },
+       {
+        "name": "Sanctification",
+        "kind": "item",
+        "how": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "how": "Healing or shielding you receive is increased by 10%."
        }
       ],
       "healing": 29040
      },
      "tough": {
       "stats": [
-       "+875 health",
+       "+995 health",
        "+65 physical armor",
        "+100 magical armor",
        "+25% tenacity"
@@ -7338,19 +7466,19 @@
     "powerLesson": null,
     "story": {
      "lead": {
-      "id": "damage",
-      "title": "Damage well above normal",
-      "text": "395 hero damage a minute, more than 87% of Narbash support players this patch (9% of the team's). The damage came from Truesilver Bracelet."
+      "id": "tough",
+      "title": "Soaked the fights",
+      "text": "1,192 damage mitigated a minute, more than 91% of Narbash support players this patch. It came from the Eternal setup (Exarch, Preservation) plus Sanctification, Truesilver Bracelet, Xenia."
      },
      "tabs": [
+      "alive",
       "damage",
-      "cooldowns",
-      "alive"
+      "cooldowns"
      ],
      "vsNorm": {
       "dpm": {
        "value": 394.72,
-       "pct": 87
+       "pct": 90
       },
       "share": {
        "value": 0.09,
@@ -7358,26 +7486,26 @@
       },
       "kp": {
        "value": 0.58,
-       "pct": 68
+       "pct": 64
       },
       "dp10": {
        "value": 0.56,
-       "pct": 16
+       "pct": 13
       },
       "gpm": {
        "value": 420.69,
-       "pct": 80
+       "pct": 92
       },
       "hpm": {
        "value": 806.67,
-       "pct": 58
+       "pct": 57
       },
       "mpm": {
        "value": 1192.39,
-       "pct": 87
+       "pct": 91
       }
      },
-     "normN": 3985
+     "normN": 353
     },
     "worked": {
      "stacks": [
@@ -7404,16 +7532,57 @@
          "name": "Vanguardian",
          "kind": "item",
          "text": "Nearby Allied Heroes gain: 15 Physical Armor. 15 Magical Armor."
+        },
+        {
+         "name": "Sanctification",
+         "kind": "crest",
+         "text": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+        },
+        {
+         "name": "Exarch",
+         "kind": "Eternal",
+         "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+        },
+        {
+         "name": "Preservation",
+         "kind": "Eternal minor",
+         "text": "Healing or shielding you receive is increased by 10%."
         }
        ],
-       "text": "4 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+       "text": "7 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian, Sanctification, Exarch, Preservation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      },
+      {
+       "family": "heal",
+       "title": "Healing off the damage",
+       "members": [
+        {
+         "name": "Void Conduit",
+         "kind": "item",
+         "text": "While near an Ally Hero, you both gain: +6% Omnivamp. +1.25% Missing Mana Regen each second."
+        },
+        {
+         "name": "Exarch",
+         "kind": "Eternal",
+         "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+        },
+        {
+         "name": "Preservation",
+         "kind": "Eternal minor",
+         "text": "Healing or shielding you receive is increased by 10%."
+        }
+       ],
+       "text": "3 effects on one trigger: Void Conduit, Exarch, Preservation."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Exarch (Preservation + Omnipresent) sits on the same triggers as the items (kept alive in fights; healing off the damage), so every extra second in a fight made them harder to kill.",
      "countered": [
       {
        "ok": false,
        "text": "0 of the 2 players Narbash killed built magical armor."
+      },
+      {
+       "ok": true,
+       "text": "Anti-heal on Shinbi, Khaimera."
       },
       {
        "ok": false,
@@ -7421,11 +7590,93 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Narbash support games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "beat-us",
+      "text": "Exarch (Preservation + Omnipresent): 50.4% in 127 Narbash support games, below the hero's 55.8%. It wins less than usual elsewhere: it beat us, not the field."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Percussive Tear",
+      "text": "Each hit of Crash Bang Boom! Shreds 2.5% Armors for 3s.",
+      "ability": {
+       "name": "Crash Bang Boom!",
+       "key": "R",
+       "what": "Narbash Slows himself by 30% and Channels a drum solo for 3s.",
+       "cd": 85,
+       "cdHaste": 58.6
+      },
+      "numbers": [],
+      "field": {
+       "wr": 54.3,
+       "n": 232,
+       "share": 66,
+       "base": 55.8,
+       "verdict": "below"
+      },
+      "plain": "Every hit of Crash Bang Boom! lowers enemy armors briefly. Your team deals more damage to everyone caught in the drum solo."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Exarch",
+      "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 55.4,
+       "n": 260,
+       "share": 74,
+       "base": 55.8,
+       "verdict": "level"
+      },
+      "plain": "Healing or shielding a target gives them 10% attack speed and extra magic damage on basic attacks for 4s. Song health regeneration may not count as healing, so pair it with Tranquility or Sanctification."
+     },
+     {
+      "kind": "minor",
+      "name": "Preservation",
+      "text": "Healing or shielding you receive is increased by 10%.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 54.3,
+       "n": 208,
+       "share": 80,
+       "base": 55.8,
+       "verdict": "below"
+      },
+      "plain": "Healing and shields you receive are stronger. A defensive pick for a frontline support."
+     },
+     {
+      "kind": "minor",
+      "name": "Omnipresent",
+      "text": "Gain 7% Movement Speed when out of combat.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 49.7,
+       "n": 143,
+       "share": 55,
+       "base": 55.8,
+       "verdict": "below"
+      },
+      "plain": "Generic: more movement speed when out of combat, for roaming between lanes."
+     },
+     {
+      "kind": "crest",
+      "name": "Sanctification",
+      "text": "Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 59.2,
+       "n": 218,
+       "share": 62,
+       "base": 55.8,
+       "verdict": "above"
+      },
+      "plain": "Shields nearby allies and makes them resist crowd control while it holds. Pop it before the enemy engages or as your team goes in."
+     }
+    ]
    },
    "power": {
     "type": "magical",
@@ -7444,52 +7695,67 @@
       "more": 0,
       "diedTo": 1,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 8726,
+       "total": 18076
+      }
      },
      {
       "name": "MIGHTY FRED",
       "hero": "Khaimera",
-      "armor": 60,
-      "after": 60,
+      "armor": 55,
+      "after": 55,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 15,
+      "levelKnown": true,
+      "taken": {
+       "type": 18933,
+       "total": 51632
+      }
      },
      {
       "name": "Jetliferscott",
       "hero": "Shinbi",
-      "armor": 60,
-      "after": 60,
+      "armor": 62,
+      "after": 62,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 9511,
+       "total": 38389
+      }
      },
      {
       "name": "🎮 private",
       "hero": "The Fey",
-      "armor": 47,
-      "after": 47,
+      "armor": 49,
+      "after": 49,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11356,
+       "total": 23686
+      }
      },
      {
       "name": "DeathTheChud",
       "hero": "Steel",
-      "armor": 125,
-      "after": 125,
+      "armor": 123,
+      "after": 123,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 8903,
+       "total": 30672
+      }
      }
     ],
     "level": 17,
@@ -7498,6 +7764,11 @@
       "name": "Truesilver Bracelet",
       "kind": "item",
       "how": "On casting your Ultimate: Gain a 100 (+18%) Shield for 4s. While the Shield holds you are CC Immune. When removed, it explodes dealing Damage equal to 40% of the initial Shield."
+     },
+     {
+      "name": "Exarch",
+      "kind": "Eternal",
+      "how": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
      }
     ],
     "items": [
@@ -7545,13 +7816,23 @@
        "name": "Enra's Blessing",
        "kind": "item",
        "how": "When within 1000u of an Ally Hero, if they are Immobilized: Grant them a 50 (+30%)(+8%) Shield for 3.5s. Cooldown is per Target."
+      },
+      {
+       "name": "Sanctification",
+       "kind": "item",
+       "how": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+      },
+      {
+       "name": "Preservation",
+       "kind": "Eternal minor",
+       "how": "Healing or shielding you receive is increased by 10%."
       }
      ],
      "healing": 29040
     },
     "tough": {
      "stats": [
-      "+875 health",
+      "+995 health",
       "+65 physical armor",
       "+100 magical armor",
       "+25% tenacity"
@@ -7563,19 +7844,19 @@
    },
    "story": {
     "lead": {
-     "id": "damage",
-     "title": "Damage well above normal",
-     "text": "395 hero damage a minute, more than 87% of Narbash support players this patch (9% of the team's). The damage came from Truesilver Bracelet."
+     "id": "tough",
+     "title": "Soaked the fights",
+     "text": "1,192 damage mitigated a minute, more than 91% of Narbash support players this patch. It came from the Eternal setup (Exarch, Preservation) plus Sanctification, Truesilver Bracelet, Xenia."
     },
     "tabs": [
+     "alive",
      "damage",
-     "cooldowns",
-     "alive"
+     "cooldowns"
     ],
     "vsNorm": {
      "dpm": {
       "value": 394.72,
-      "pct": 87
+      "pct": 90
      },
      "share": {
       "value": 0.09,
@@ -7583,26 +7864,26 @@
      },
      "kp": {
       "value": 0.58,
-      "pct": 68
+      "pct": 64
      },
      "dp10": {
       "value": 0.56,
-      "pct": 16
+      "pct": 13
      },
      "gpm": {
       "value": 420.69,
-      "pct": 80
+      "pct": 92
      },
      "hpm": {
       "value": 806.67,
-      "pct": 58
+      "pct": 57
      },
      "mpm": {
       "value": 1192.39,
-      "pct": 87
+      "pct": 91
      }
     },
-    "normN": 3985
+    "normN": 353
    },
    "worked": {
     "stacks": [
@@ -7629,16 +7910,57 @@
         "name": "Vanguardian",
         "kind": "item",
         "text": "Nearby Allied Heroes gain: 15 Physical Armor. 15 Magical Armor."
+       },
+       {
+        "name": "Sanctification",
+        "kind": "crest",
+        "text": "Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity."
+       },
+       {
+        "name": "Exarch",
+        "kind": "Eternal",
+        "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "text": "Healing or shielding you receive is increased by 10%."
        }
       ],
-      "text": "4 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      "text": "7 effects on one trigger: Truesilver Bracelet, Xenia, Enra's Blessing, Vanguardian, Sanctification, Exarch, Preservation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+     },
+     {
+      "family": "heal",
+      "title": "Healing off the damage",
+      "members": [
+       {
+        "name": "Void Conduit",
+        "kind": "item",
+        "text": "While near an Ally Hero, you both gain: +6% Omnivamp. +1.25% Missing Mana Regen each second."
+       },
+       {
+        "name": "Exarch",
+        "kind": "Eternal",
+        "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "text": "Healing or shielding you receive is increased by 10%."
+       }
+      ],
+      "text": "3 effects on one trigger: Void Conduit, Exarch, Preservation."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Exarch (Preservation + Omnipresent) sits on the same triggers as the items (kept alive in fights; healing off the damage), so every extra second in a fight made them harder to kill.",
     "countered": [
      {
       "ok": false,
       "text": "0 of the 2 players Narbash killed built magical armor."
+     },
+     {
+      "ok": true,
+      "text": "Anti-heal on Shinbi, Khaimera."
      },
      {
       "ok": false,
@@ -7646,46 +7968,136 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Narbash support games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "beat-us",
+     "text": "Exarch (Preservation + Omnipresent): 50.4% in 127 Narbash support games, below the hero's 55.8%. It wins less than usual elsewhere: it beat us, not the field."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.78
+   "score": 0.84
   },
   "scarlett": {
    "hero": "Scarlett",
    "slug": "scarlett",
    "takedowns": 7,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Volcaic Slam",
+     "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
+     "ability": {
+      "name": "Cindara",
+      "key": "LMB",
+      "what": "Melee basic attack chain dealing 61/63.45/66.03/68.74/71.59/74.56/77.67/80.91/84.28/87.78/91.41/95.17/99.06/103.09/107.24/111.53/115.95/120.5 (+80%) physical damage.",
+      "cd": null,
+      "cdHaste": null
+     },
+     "numbers": [
+      "20 + 3 a level: 74 at level 18"
+     ],
+     "field": {
+      "wr": 44.5,
+      "n": 416,
+      "share": 86,
+      "base": 43.9,
+      "verdict": "level"
+     },
+     "plain": "When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Knell",
+     "text": "Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 46.7,
+      "n": 135,
+      "share": 28,
+      "base": 43.9,
+      "verdict": "above"
+     },
+     "plain": "Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way."
+    },
+    {
+     "kind": "minor",
+     "name": "Patina",
+     "text": "Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds.",
+     "ability": null,
+     "numbers": [
+      "30 + 14 a level: 282 at level 18"
+     ],
+     "field": {
+      "wr": 51.1,
+      "n": 94,
+      "share": 70,
+      "base": 43.9,
+      "verdict": "above"
+     },
+     "plain": "A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent."
+    },
+    {
+     "kind": "minor",
+     "name": "Fracture",
+     "text": "Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 47.1,
+      "n": 87,
+      "share": 64,
+      "base": 43.9,
+      "verdict": "above"
+     },
+     "plain": "Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade."
+    },
+    {
+     "kind": "crest",
+     "name": "Judgement",
+     "text": "Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 46.9,
+      "n": 226,
+      "share": 47,
+      "base": 43.9,
+      "verdict": "above"
+     },
+     "plain": "An area hit around you that heals you when it lands on heroes. Fire it in the middle of an Ashen Vow spin or right after Swan Song lands you in a group, for burst plus a heal."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Mutilator",
       "amount": 15,
+      "note": "bought at 9:10",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 9:10"
      },
      {
       "what": "Tainted Blade",
       "amount": 10,
+      "note": "bought at 19:45",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 19:45"
      },
      {
       "what": "Mistmeadow Buckler",
       "amount": 15,
+      "note": "bought at 25:39",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 25:39"
      },
      {
       "what": "Infernum",
       "amount": 10,
+      "note": "bought at 30:44",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 30:44"
      }
     ],
     "total": 50,
@@ -7696,7 +8108,7 @@
     "name": "Swan Song",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 56.7,
     "inFight": null
    },
@@ -7705,33 +8117,43 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Hard to kill. Never died in 36 minutes, fewer deaths than about 95% of Scarlett offlane players this patch. The build added health and armor and healing off damage.",
-    "Swan Song at top rank: 85s base, about 56.7s by the end (33% shorter) from 50 ability haste: Mutilator 15, Tainted Blade 10, Mistmeadow Buckler 15, Infernum 10.",
+    "Lead story: Hard to kill. Never died in 36 minutes, fewer deaths than about 98% of Scarlett offlane players this patch. The build added health and armor and healing off damage.",
+    "Swan Song at rank 3: 85s base, about 56.7s by the end (33% shorter) from 50 ability haste: Mutilator 15, Tainted Blade 10, Mistmeadow Buckler 15, Infernum 10.",
     "7 takedowns (4 kills, 3 assists) fed: Last Light (passive).",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
-    "Scarlett dealt 28,772 hero damage, 18% of their team's, with +220 physical power from items.",
-    "Penetration: Infernum 9; against Shinbi (level 17 estimated: about 118 physical armor, 109 after penetration) and Khaimera (level 17 estimated: about 183 physical armor, 174 after penetration) that is about 4% and 3% more damage (estimate: percent penetration taken before flat).",
+    "Scarlett dealt 28,772 hero damage, 18% of their team's, with +232 physical power from items.",
+    "Penetration: Infernum 9; against Shinbi (level 18: about 125 physical armor, 116 after penetration; took 26,381 physical damage from heroes, 69% of all hero damage they took) and Khaimera (level 15: about 173 physical armor, 164 after penetration; took 29,471 physical damage from heroes, 57% of all hero damage they took) that is about 4% and 3% more damage (estimate: percent penetration taken before flat).",
     "Mutilator (item): On Successsful Basic Attacks: Deal 1% of their Max Health as Damage.",
     "Tainted Blade (item): On dealing Physical Damage: Reduce the Target's Healing by 45% for 3s.",
     "Tainted Blade (item): On dealing Ability Damage to a Blighted Target: Cause them to take 5% more damage for 3s.",
     "Mistmeadow Buckler (item): On taking Magical Damage: Consume Mistwood Guard charges. Block 1 Damage for each charge consumed. Can block up to 50% of the Damage received.",
     "Infernum (item): Damaging Abilities and Basic Attacks: Apply stacks of Kindling to Enemy Units for 2.5s. At 4 stacks, ignite them. Deals 4 (+1.5%)% of their Max Health as Damage over 2s.",
     "Infernum (item): Based on Enemy Bonus Armor: For each point, Cinder deals 0.8% more Damage.",
-    "Sustain: 12% omnivamp; 4,607 healing recorded.",
-    "Toughness: +525 health, +40 magical armor; took 41,938 damage, mitigated 52,183, died 0 times.",
-    "Stack (Kept alive in fights): 3 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Judgement (crest): Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+    "Fracture (Eternal minor): Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.",
+    "Volcaic Slam (augment): Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
+    "Sustain: 16% omnivamp; Judgement: Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.; 4,607 healing recorded.",
+    "Toughness: +625 health, +40 magical armor; took 41,938 damage, mitigated 52,183, died 0 times.",
+    "Loadout augment Volcaic Slam: When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of. (game text: Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.) (changes Cindara) [20 + 3 a level: 74 at level 18] Field: 44.5% in 416 games, 86% of picks, level the hero-role's 43.9%.",
+    "Loadout Eternal Knell: Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way. (game text: Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded.) Field: 46.7% in 135 games, 28% of picks, above the hero-role's 43.9%.",
+    "Loadout minor Patina: A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent. (game text: Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds.) [30 + 14 a level: 282 at level 18] Field: 51.1% in 94 games, 70% of picks, above the hero-role's 43.9%.",
+    "Loadout minor Fracture: Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade. (game text: Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.) Field: 47.1% in 87 games, 64% of picks, above the hero-role's 43.9%.",
+    "Loadout crest Judgement: An area hit around you that heals you when it lands on heroes. Fire it in the middle of an Ashen Vow spin or right after Swan Song lands you in a group, for burst plus a heal. (game text: Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.) Field: 46.9% in 226 games, 47% of picks, above the hero-role's 43.9%.",
+    "Stack (Kept alive in fights): 6 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum, Judgement, Knell, Patina. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Mutilator, Tainted Blade. Scarlett has 4 damaging abilities (Ashen Vow, First Intent, Swan Song hit an area, so one cast sets them off on several heroes), and 50 ability haste brought them back 33% sooner: more casts, more triggers.",
     "Stack (Every basic attack set off): 2 effects on one trigger: Mutilator, Infernum.",
     "Stack (Damage that scales with the target's health): 2 effects on one trigger: Mutilator, Infernum. The more health a target stacks, the more these deal, so health items on the other side fed them.",
-    "Countered? 1 of the 2 players Scarlett killed built physical armor (Khaimera). Health items on Khaimera raised the %-health damage they took. We killed Scarlett 0 times.",
-    "Copy it? Too few Scarlett offlane games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Stack (Healing off the damage): 2 effects on one trigger: Mutilator, Judgement.",
+    "The Eternal was part of it: Knell (Patina + Fracture) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
+    "Countered? 1 of the 2 players Scarlett killed built physical armor (Khaimera). Anti-heal on Shinbi, Khaimera. Health items on Khaimera raised the %-health damage they took. We killed Scarlett 0 times.",
+    "Copy it? Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
      "name": "Swan Song",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 56.7,
      "inFight": null
     },
@@ -7747,25 +8169,25 @@
       "name": "Mutilator",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 9:10"
      },
      {
       "name": "Tainted Blade",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 19:45"
      },
      {
       "name": "Mistmeadow Buckler",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 25:39"
      },
      {
       "name": "Infernum",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 30:44"
      }
     ],
     "fight": null,
@@ -7778,7 +8200,7 @@
     ],
     "power": {
      "type": "physical",
-     "power": 220,
+     "power": 232,
      "pen": {
       "flat": 9,
       "pct": 0,
@@ -7790,24 +8212,30 @@
       {
        "name": "Jetliferscott",
        "hero": "Shinbi",
-       "armor": 118,
-       "after": 109,
+       "armor": 125,
+       "after": 116,
        "more": 4,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 26381,
+        "total": 38389
+       }
       },
       {
        "name": "MIGHTY FRED",
        "hero": "Khaimera",
-       "armor": 183,
-       "after": 174,
+       "armor": 173,
+       "after": 164,
        "more": 3,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 15,
+       "levelKnown": true,
+       "taken": {
+        "type": 29471,
+        "total": 51632
+       }
       },
       {
        "name": "🎮 private",
@@ -7817,30 +8245,39 @@
        "more": 5,
        "diedTo": 0,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 8875,
+        "total": 18076
+       }
       },
       {
        "name": "🎮 private",
        "hero": "The Fey",
-       "armor": 101,
-       "after": 92,
+       "armor": 107,
+       "after": 98,
        "more": 5,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 10808,
+        "total": 23686
+       }
       },
       {
        "name": "DeathTheChud",
        "hero": "Steel",
-       "armor": 224,
-       "after": 215,
+       "armor": 217,
+       "after": 208,
        "more": 3,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 19205,
+        "total": 30672
+       }
       }
      ],
      "level": 17,
@@ -7874,6 +8311,21 @@
        "name": "Infernum",
        "kind": "item",
        "how": "Based on Enemy Bonus Armor: For each point, Cinder deals 0.8% more Damage."
+      },
+      {
+       "name": "Judgement",
+       "kind": "crest",
+       "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+      },
+      {
+       "name": "Fracture",
+       "kind": "Eternal minor",
+       "how": "Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust."
+      },
+      {
+       "name": "Volcaic Slam",
+       "kind": "augment",
+       "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s."
       }
      ],
      "items": [
@@ -7931,6 +8383,17 @@
        "pen": 0,
        "penPct": 0,
        "effects": []
+      },
+      {
+       "slug": "judgement",
+       "name": "Judgement",
+       "kind": "crest",
+       "power": 12,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       ]
       }
      ],
      "dealt": {
@@ -7939,14 +8402,20 @@
      },
      "sustain": {
       "stats": [
-       "12% omnivamp"
+       "16% omnivamp"
       ],
-      "effects": [],
+      "effects": [
+       {
+        "name": "Judgement",
+        "kind": "item",
+        "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       }
+      ],
       "healing": 4607
      },
      "tough": {
       "stats": [
-       "+525 health",
+       "+625 health",
        "+40 magical armor"
       ],
       "taken": 41938,
@@ -7959,7 +8428,7 @@
      "lead": {
       "id": "survival",
       "title": "Hard to kill",
-      "text": "Never died in 36 minutes, fewer deaths than about 95% of Scarlett offlane players this patch. The build added health and armor and healing off damage. It came from Mutilator, Mistmeadow Buckler, Infernum."
+      "text": "Never died in 36 minutes, fewer deaths than about 98% of Scarlett offlane players this patch. The build added health and armor and healing off damage. It came from the Eternal setup (Knell, Patina) plus Judgement, Mutilator, Mistmeadow Buckler."
      },
      "tabs": [
       "alive",
@@ -7969,34 +8438,34 @@
      "vsNorm": {
       "dpm": {
        "value": 799.22,
-       "pct": 48
+       "pct": 64
       },
       "share": {
        "value": 0.18,
-       "pct": 27
+       "pct": 35
       },
       "kp": {
        "value": 0.29,
-       "pct": 46
+       "pct": 61
       },
       "dp10": {
        "value": 0,
-       "pct": 5
+       "pct": 2
       },
       "gpm": {
        "value": 524.47,
-       "pct": 60
+       "pct": 82
       },
       "hpm": {
        "value": 127.97,
-       "pct": 49
+       "pct": 48
       },
       "mpm": {
        "value": 1449.53,
-       "pct": 83
+       "pct": 91
       }
      },
-     "normN": 4446
+     "normN": 483
     },
     "worked": {
      "stacks": [
@@ -8018,9 +8487,24 @@
          "name": "Infernum",
          "kind": "item",
          "text": "Damaging Abilities and Basic Attacks: Apply stacks of Kindling to Enemy Units for 2.5s. At 4 stacks, ignite them. Deals 4 (+1.5%)% of their Max Health as Damage over 2s."
+        },
+        {
+         "name": "Judgement",
+         "kind": "crest",
+         "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+        },
+        {
+         "name": "Knell",
+         "kind": "Eternal",
+         "text": "Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded."
+        },
+        {
+         "name": "Patina",
+         "kind": "Eternal minor",
+         "text": "Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds."
         }
        ],
-       "text": "3 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+       "text": "6 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum, Judgement, Knell, Patina. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       },
       {
        "family": "ability",
@@ -8029,7 +8513,7 @@
         {
          "name": "Mutilator",
          "kind": "item",
-         "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+         "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
         },
         {
          "name": "Tainted Blade",
@@ -8072,13 +8556,34 @@
         }
        ],
        "text": "2 effects on one trigger: Mutilator, Infernum. The more health a target stacks, the more these deal, so health items on the other side fed them."
+      },
+      {
+       "family": "heal",
+       "title": "Healing off the damage",
+       "members": [
+        {
+         "name": "Mutilator",
+         "kind": "item",
+         "text": "lifesteal"
+        },
+        {
+         "name": "Judgement",
+         "kind": "crest",
+         "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+        }
+       ],
+       "text": "2 effects on one trigger: Mutilator, Judgement."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Knell (Patina + Fracture) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
      "countered": [
       {
        "ok": false,
        "text": "1 of the 2 players Scarlett killed built physical armor (Khaimera)."
+      },
+      {
+       "ok": true,
+       "text": "Anti-heal on Shinbi, Khaimera."
       },
       {
        "ok": false,
@@ -8090,15 +8595,101 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Scarlett offlane games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "proven",
+      "text": "Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Volcaic Slam",
+      "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
+      "ability": {
+       "name": "Cindara",
+       "key": "LMB",
+       "what": "Melee basic attack chain dealing 61/63.45/66.03/68.74/71.59/74.56/77.67/80.91/84.28/87.78/91.41/95.17/99.06/103.09/107.24/111.53/115.95/120.5 (+80%) physical damage.",
+       "cd": null,
+       "cdHaste": null
+      },
+      "numbers": [
+       "20 + 3 a level: 74 at level 18"
+      ],
+      "field": {
+       "wr": 44.5,
+       "n": 416,
+       "share": 86,
+       "base": 43.9,
+       "verdict": "level"
+      },
+      "plain": "When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Knell",
+      "text": "Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 46.7,
+       "n": 135,
+       "share": 28,
+       "base": 43.9,
+       "verdict": "above"
+      },
+      "plain": "Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way."
+     },
+     {
+      "kind": "minor",
+      "name": "Patina",
+      "text": "Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds.",
+      "ability": null,
+      "numbers": [
+       "30 + 14 a level: 282 at level 18"
+      ],
+      "field": {
+       "wr": 51.1,
+       "n": 94,
+       "share": 70,
+       "base": 43.9,
+       "verdict": "above"
+      },
+      "plain": "A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent."
+     },
+     {
+      "kind": "minor",
+      "name": "Fracture",
+      "text": "Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 47.1,
+       "n": 87,
+       "share": 64,
+       "base": 43.9,
+       "verdict": "above"
+      },
+      "plain": "Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade."
+     },
+     {
+      "kind": "crest",
+      "name": "Judgement",
+      "text": "Thunder Cleaver:  Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 46.9,
+       "n": 226,
+       "share": 47,
+       "base": 43.9,
+       "verdict": "above"
+      },
+      "plain": "An area hit around you that heals you when it lands on heroes. Fire it in the middle of an Ashen Vow spin or right after Swan Song lands you in a group, for burst plus a heal."
+     }
+    ]
    },
    "power": {
     "type": "physical",
-    "power": 220,
+    "power": 232,
     "pen": {
      "flat": 9,
      "pct": 0,
@@ -8110,24 +8701,30 @@
      {
       "name": "Jetliferscott",
       "hero": "Shinbi",
-      "armor": 118,
-      "after": 109,
+      "armor": 125,
+      "after": 116,
       "more": 4,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 26381,
+       "total": 38389
+      }
      },
      {
       "name": "MIGHTY FRED",
       "hero": "Khaimera",
-      "armor": 183,
-      "after": 174,
+      "armor": 173,
+      "after": 164,
       "more": 3,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 15,
+      "levelKnown": true,
+      "taken": {
+       "type": 29471,
+       "total": 51632
+      }
      },
      {
       "name": "🎮 private",
@@ -8137,30 +8734,39 @@
       "more": 5,
       "diedTo": 0,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 8875,
+       "total": 18076
+      }
      },
      {
       "name": "🎮 private",
       "hero": "The Fey",
-      "armor": 101,
-      "after": 92,
+      "armor": 107,
+      "after": 98,
       "more": 5,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 10808,
+       "total": 23686
+      }
      },
      {
       "name": "DeathTheChud",
       "hero": "Steel",
-      "armor": 224,
-      "after": 215,
+      "armor": 217,
+      "after": 208,
       "more": 3,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 19205,
+       "total": 30672
+      }
      }
     ],
     "level": 17,
@@ -8194,6 +8800,21 @@
       "name": "Infernum",
       "kind": "item",
       "how": "Based on Enemy Bonus Armor: For each point, Cinder deals 0.8% more Damage."
+     },
+     {
+      "name": "Judgement",
+      "kind": "crest",
+      "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+     },
+     {
+      "name": "Fracture",
+      "kind": "Eternal minor",
+      "how": "Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust."
+     },
+     {
+      "name": "Volcaic Slam",
+      "kind": "augment",
+      "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s."
      }
     ],
     "items": [
@@ -8251,6 +8872,17 @@
       "pen": 0,
       "penPct": 0,
       "effects": []
+     },
+     {
+      "slug": "judgement",
+      "name": "Judgement",
+      "kind": "crest",
+      "power": 12,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+      ]
      }
     ],
     "dealt": {
@@ -8259,14 +8891,20 @@
     },
     "sustain": {
      "stats": [
-      "12% omnivamp"
+      "16% omnivamp"
      ],
-     "effects": [],
+     "effects": [
+      {
+       "name": "Judgement",
+       "kind": "item",
+       "how": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+      }
+     ],
      "healing": 4607
     },
     "tough": {
      "stats": [
-      "+525 health",
+      "+625 health",
       "+40 magical armor"
      ],
      "taken": 41938,
@@ -8278,7 +8916,7 @@
     "lead": {
      "id": "survival",
      "title": "Hard to kill",
-     "text": "Never died in 36 minutes, fewer deaths than about 95% of Scarlett offlane players this patch. The build added health and armor and healing off damage. It came from Mutilator, Mistmeadow Buckler, Infernum."
+     "text": "Never died in 36 minutes, fewer deaths than about 98% of Scarlett offlane players this patch. The build added health and armor and healing off damage. It came from the Eternal setup (Knell, Patina) plus Judgement, Mutilator, Mistmeadow Buckler."
     },
     "tabs": [
      "alive",
@@ -8288,34 +8926,34 @@
     "vsNorm": {
      "dpm": {
       "value": 799.22,
-      "pct": 48
+      "pct": 64
      },
      "share": {
       "value": 0.18,
-      "pct": 27
+      "pct": 35
      },
      "kp": {
       "value": 0.29,
-      "pct": 46
+      "pct": 61
      },
      "dp10": {
       "value": 0,
-      "pct": 5
+      "pct": 2
      },
      "gpm": {
       "value": 524.47,
-      "pct": 60
+      "pct": 82
      },
      "hpm": {
       "value": 127.97,
-      "pct": 49
+      "pct": 48
      },
      "mpm": {
       "value": 1449.53,
-      "pct": 83
+      "pct": 91
      }
     },
-    "normN": 4446
+    "normN": 483
    },
    "worked": {
     "stacks": [
@@ -8337,9 +8975,24 @@
         "name": "Infernum",
         "kind": "item",
         "text": "Damaging Abilities and Basic Attacks: Apply stacks of Kindling to Enemy Units for 2.5s. At 4 stacks, ignite them. Deals 4 (+1.5%)% of their Max Health as Damage over 2s."
+       },
+       {
+        "name": "Judgement",
+        "kind": "crest",
+        "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       },
+       {
+        "name": "Knell",
+        "kind": "Eternal",
+        "text": "Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded."
+       },
+       {
+        "name": "Patina",
+        "kind": "Eternal minor",
+        "text": "Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds."
        }
       ],
-      "text": "3 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      "text": "6 effects on one trigger: Mutilator, Mistmeadow Buckler, Infernum, Judgement, Knell, Patina. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      },
      {
       "family": "ability",
@@ -8348,7 +9001,7 @@
        {
         "name": "Mutilator",
         "kind": "item",
-        "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+        "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
        },
        {
         "name": "Tainted Blade",
@@ -8391,13 +9044,34 @@
        }
       ],
       "text": "2 effects on one trigger: Mutilator, Infernum. The more health a target stacks, the more these deal, so health items on the other side fed them."
+     },
+     {
+      "family": "heal",
+      "title": "Healing off the damage",
+      "members": [
+       {
+        "name": "Mutilator",
+        "kind": "item",
+        "text": "lifesteal"
+       },
+       {
+        "name": "Judgement",
+        "kind": "crest",
+        "text": "Deal 70 (+40%) Damage in an area around you. On Hero hit, Heal (+30%) (+8%). Subsequent Hero hits Heal for 50% effectiveness."
+       }
+      ],
+      "text": "2 effects on one trigger: Mutilator, Judgement."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Knell (Patina + Fracture) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "countered": [
      {
       "ok": false,
       "text": "1 of the 2 players Scarlett killed built physical armor (Khaimera)."
+     },
+     {
+      "ok": true,
+      "text": "Anti-heal on Shinbi, Khaimera."
      },
      {
       "ok": false,
@@ -8409,37 +9083,131 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Scarlett offlane games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "proven",
+     "text": "Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.51
+   "score": 0.5
   },
   "lt-belica": {
    "hero": "Lt. Belica",
    "slug": "lt-belica",
    "takedowns": 17,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Combat Veteran",
+     "text": "Gain +2.5% Movement Speed. Passively gain +0.1-2 Experience each second. Increases with Hero Level.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 59.2,
+      "n": 213,
+      "share": 27,
+      "base": 52.9,
+      "verdict": "above"
+     },
+     "plain": "Generic: a little movement speed and passive XP that grows with level. Helps Belica reach max ability ranks, where her Innovation bonuses kick in, a bit sooner."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Lotus",
+     "text": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.",
+     "ability": null,
+     "numbers": [
+      "35 random bonuses this game (every 2 min plus 17 takedowns), 1 in 4 each: about +8.8% damage, about +35 ability haste, about +6.6% move speed, about +10.9% max health (expected)"
+     ],
+     "field": {
+      "wr": 60.1,
+      "n": 188,
+      "share": 24,
+      "base": 52.9,
+      "verdict": "above"
+     },
+     "plain": "Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick."
+    },
+    {
+     "kind": "minor",
+     "name": "Flawless",
+     "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 63.2,
+      "n": 38,
+      "share": 20,
+      "base": 52.9,
+      "verdict": "above"
+     },
+     "plain": "Each Belica ability that hits an enemy hero heals Belica and allies within 1000 units for 8 plus 10% of magical power, once per cast. Void Bomb, Seismic Assault and Neural Disruptor all qualify; hitting several heroes still heals once."
+    },
+    {
+     "kind": "minor",
+     "name": "Fragrance",
+     "text": "Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 63.1,
+      "n": 65,
+      "share": 35,
+      "base": 52.9,
+      "verdict": "above"
+     },
+     "plain": "More magic damage to nearby heroes. Belica's abilities are short-to-mid range, so this rewards stepping up to land Seismic Assault and Neural Disruptor."
+    },
+    {
+     "kind": "crest",
+     "name": "Soulbearer",
+     "text": "Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 61.4,
+      "n": 57,
+      "share": 7,
+      "base": 52.9,
+      "verdict": "above"
+     },
+     "plain": "A shield, magical lifesteal and speed for 8s. Pop it before casting Void Bomb and Seismic Assault into a fight to heal off the burst."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Noxia",
       "amount": 20,
+      "note": "bought at 21:55",
       "kind": "item",
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 21:55"
      },
      {
       "what": "Spellbreaker",
       "amount": 10,
+      "note": "bought at 33:47",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 33:47"
+     },
+     {
+      "what": "Soulbearer",
+      "amount": 8,
+      "note": "crest",
+      "kind": "crest",
+      "how": "+8 ability haste"
+     },
+     {
+      "what": "Lotus",
+      "amount": 35,
+      "note": "random: 35 procs, 1 in 4 is +4 haste (expected value)",
+      "kind": "Eternal",
+      "how": "35 random bonuses (every 2 min and every takedown), 1 in 4 is +4 haste: about +35 expected"
      }
     ],
-    "total": 30,
+    "total": 73,
     "fightBonus": null,
     "ultOnly": 0
    },
@@ -8447,36 +9215,49 @@
     "name": "Neural Disruptor",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
-    "endGame": 65.4,
+    "rankKnown": true,
+    "endGame": 49.1,
     "inFight": null
    },
-   "fedBy": [],
+   "fedBy": [
+    "Lotus (Eternal): Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health."
+   ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 1,408 hero damage a minute, more than 91% of Lt. Belica mid players this patch (31% of the team's). The damage came from Combustion, Wraith Leggings, Noxia.",
-    "Neural Disruptor at top rank: 85s base, about 65.4s by the end (23% shorter) from 30 ability haste: Noxia 20, Spellbreaker 10.",
-    "Lt. Belica dealt 50,686 hero damage, 31% of their team's, with +545 magical power from items.",
-    "Penetration: Combustion 9, Wraith Leggings 11, Caustica ignores 35%; against Shinbi (level 17 estimated: about 60 magical armor, 19 after penetration) and Khaimera (level 17 estimated: about 60 magical armor, 19 after penetration) that is about 34% and 34% more damage (estimate: percent penetration taken before flat).",
+    "Lead story: Stayed alive, joined every fight, and each takedown sped up the ultimate. In 71% of the team's kills (more than 98% of Lt. Belica mid players this patch) and died 1 time (fewer than about 98% of them). Lotus turned 17 takedowns into ability haste, so Neural Disruptor came back every ~49s instead of 85s.",
+    "Lesson: takedowns were the fuel. Each one Lt. Belica touched shortened Neural Disruptor, so feeding early made it come back faster (about 49.1s late); fight right after Neural Disruptor is spent.",
+    "Neural Disruptor at rank 3: 85s base, about 49.1s by the end (42% shorter) from 73 ability haste: Noxia 20, Spellbreaker 10, Soulbearer 8, Lotus 35.",
+    "17 takedowns (8 kills, 9 assists) fed: Lotus (Eternal).",
+    "Lt. Belica dealt 50,686 hero damage, 31% of their team's, with +575 magical power from items.",
+    "Penetration: Combustion 9, Wraith Leggings 11, Caustica ignores 35%; against Shinbi (level 18: about 62 magical armor, 20 after penetration; took 9,511 magical damage from heroes, 25% of all hero damage they took) and Khaimera (level 15: about 55 magical armor, 16 after penetration; took 18,933 magical damage from heroes, 37% of all hero damage they took) that is about 35% and 34% more damage (estimate: percent penetration taken before flat).",
     "Combustion (item): On dealing Ability Damage: Deal 50 (+18%) Damage to the Target and nearby Enemies.",
     "Wraith Leggings (item): Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage.",
     "Noxia (item): Deal 6% of Target's Maximum Health as bonus Damage.",
     "Caustica (item): On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage.",
-    "Sustain: Spellbreaker: Gain a Spell Shield that blocks the next Ability.; 5,164 healing recorded.",
+    "Lotus (Eternal): Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.",
+    "Fragrance (Eternal minor): Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units.",
+    "Sustain: Spellbreaker: Gain a Spell Shield that blocks the next Ability.; Soulbearer: Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.; Flawless: Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast.; 5,164 healing recorded.",
     "Toughness: +40 magical armor; took 21,311 damage, mitigated 15,645, died 1 times.",
-    "Lesson: Lt. Belica's penetration cut through: Shinbi took about 34% more magical damage than their armor alone allows (estimate: at level 17 (estimated) their armor was about 60, about 19 after 20 flat + 35% penetration).",
-    "Stack (Every ability hit set off): 4 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 30 ability haste brought them back 23% sooner: more casts, more triggers.",
-    "Stack (Kept alive in fights): 3 effects on one trigger: Noxia, Caustica, Spellbreaker. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Lesson: Lt. Belica's penetration cut through: Shinbi took about 35% more magical damage than their armor alone allows (estimate: at level 18 their armor was about 62, about 20 after 20 flat + 35% penetration).",
+    "Loadout augment Combat Veteran: Generic: a little movement speed and passive XP that grows with level. Helps Belica reach max ability ranks, where her Innovation bonuses kick in, a bit sooner. (game text: Gain +2.5% Movement Speed. Passively gain +0.1-2 Experience each second. Increases with Hero Level.) Field: 59.2% in 213 games, 27% of picks, above the hero-role's 52.9%.",
+    "Loadout Eternal Lotus: Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick. (game text: Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.) [35 random bonuses this game (every 2 min plus 17 takedowns), 1 in 4 each: about +8.8% damage, about +35 ability haste, about +6.6% move speed, about +10.9% max health (expected)] Field: 60.1% in 188 games, 24% of picks, above the hero-role's 52.9%.",
+    "Loadout minor Flawless: Each Belica ability that hits an enemy hero heals Belica and allies within 1000 units for 8 plus 10% of magical power, once per cast. Void Bomb, Seismic Assault and Neural Disruptor all qualify; hitting several heroes still heals once. (game text: Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast.) Field: 63.2% in 38 games, 20% of picks, above the hero-role's 52.9%.",
+    "Loadout minor Fragrance: More magic damage to nearby heroes. Belica's abilities are short-to-mid range, so this rewards stepping up to land Seismic Assault and Neural Disruptor. (game text: Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units.) Field: 63.1% in 65 games, 35% of picks, above the hero-role's 52.9%.",
+    "Loadout crest Soulbearer: A shield, magical lifesteal and speed for 8s. Pop it before casting Void Bomb and Seismic Assault into a fight to heal off the burst. (game text: Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.) Field: 61.4% in 57 games, 7% of picks, above the hero-role's 52.9%.",
+    "Stack (Kept alive in fights): 6 effects on one trigger: Noxia, Caustica, Spellbreaker, Soulbearer, Lotus, Flawless. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Stack (Every ability hit set off): 5 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica, Flawless. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers.",
+    "Stack (Healing off the damage): 2 effects on one trigger: Soulbearer, Flawless.",
+    "The Eternal was part of it: Lotus (Flawless + Fragrance) sits on the same triggers as the items (kept alive in fights; every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
     "Countered? 0 of the 4 players Lt. Belica killed built magical armor. Anti-heal on Shinbi, Khaimera. We killed Lt. Belica 1 time.",
-    "Copy it? Too few Lt. Belica midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Copy it? Lotus: 60.1% in 188 Lt. Belica midlane games, above the hero's 52.9%; this 3-item core: 52.3% in 128 games, level with the 52.1% of that hero-role's cores. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
      "name": "Neural Disruptor",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
-     "endGame": 65.4,
+     "rankKnown": true,
+     "endGame": 49.1,
      "inFight": null
     },
     "takedowns": {
@@ -8485,26 +9266,38 @@
      "assists": 9
     },
     "heals": false,
-    "lesson": null,
+    "lesson": "Lt. Belica's takedowns fed Neural Disruptor: every kill or assist made it come back sooner. Deny early takedowns and fight right after Neural Disruptor is used.",
     "haste": [
      {
       "name": "Noxia",
       "kind": "item",
       "amount": 20,
-      "how": "+20 ability haste"
+      "how": "+20 ability haste, bought at 21:55"
      },
      {
       "name": "Spellbreaker",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 33:47"
+     },
+     {
+      "name": "Soulbearer",
+      "kind": "crest",
+      "amount": 8,
+      "how": "+8 ability haste"
+     },
+     {
+      "name": "Lotus",
+      "kind": "Eternal",
+      "amount": 35,
+      "how": "35 random bonuses (every 2 min and every takedown), 1 in 4 is +4 haste: about +35 expected"
      }
     ],
     "fight": null,
     "extras": [],
     "power": {
      "type": "magical",
-     "power": 545,
+     "power": 575,
      "pen": {
       "flat": 20,
       "pct": 35,
@@ -8518,24 +9311,30 @@
       {
        "name": "Jetliferscott",
        "hero": "Shinbi",
-       "armor": 60,
-       "after": 19,
-       "more": 34,
+       "armor": 62,
+       "after": 20,
+       "more": 35,
        "diedTo": 3,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 9511,
+        "total": 38389
+       }
       },
       {
        "name": "MIGHTY FRED",
        "hero": "Khaimera",
-       "armor": 60,
-       "after": 19,
+       "armor": 55,
+       "after": 16,
        "more": 34,
        "diedTo": 3,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 15,
+       "levelKnown": true,
+       "taken": {
+        "type": 18933,
+        "total": 51632
+       }
       },
       {
        "name": "🎮 private",
@@ -8545,30 +9344,39 @@
        "more": 33,
        "diedTo": 1,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 8726,
+        "total": 18076
+       }
       },
       {
        "name": "🎮 private",
        "hero": "The Fey",
-       "armor": 47,
-       "after": 11,
+       "armor": 49,
+       "after": 12,
        "more": 33,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11356,
+        "total": 23686
+       }
       },
       {
        "name": "DeathTheChud",
        "hero": "Steel",
-       "armor": 125,
-       "after": 61,
-       "more": 40,
+       "armor": 123,
+       "after": 60,
+       "more": 39,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 8903,
+        "total": 30672
+       }
       }
      ],
      "level": 17,
@@ -8592,6 +9400,16 @@
        "name": "Caustica",
        "kind": "item",
        "how": "On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage."
+      },
+      {
+       "name": "Lotus",
+       "kind": "Eternal",
+       "how": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health."
+      },
+      {
+       "name": "Fragrance",
+       "kind": "Eternal minor",
+       "how": "Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units."
       }
      ],
      "items": [
@@ -8656,6 +9474,15 @@
        "pen": 0,
        "penPct": 0,
        "effects": []
+      },
+      {
+       "slug": "soulbearer",
+       "name": "Soulbearer",
+       "kind": "crest",
+       "power": 30,
+       "pen": 0,
+       "penPct": 0,
+       "effects": []
       }
      ],
      "dealt": {
@@ -8669,6 +9496,16 @@
         "name": "Spellbreaker",
         "kind": "item",
         "how": "Gain a Spell Shield that blocks the next Ability."
+       },
+       {
+        "name": "Soulbearer",
+        "kind": "item",
+        "how": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+       },
+       {
+        "name": "Flawless",
+        "kind": "Eternal minor",
+        "how": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
        }
       ],
       "healing": 5164
@@ -8682,26 +9519,26 @@
       "deaths": 1
      }
     },
-    "powerLesson": "Lt. Belica's penetration cut through: Shinbi took about 34% more magical damage than their armor alone allows (estimate: at level 17 (estimated) their armor was about 60, about 19 after 20 flat + 35% penetration).",
+    "powerLesson": "Lt. Belica's penetration cut through: Shinbi took about 35% more magical damage than their armor alone allows (estimate: at level 18 their armor was about 62, about 20 after 20 flat + 35% penetration).",
     "story": {
      "lead": {
-      "id": "damage",
-      "title": "Damage well above normal",
-      "text": "1,408 hero damage a minute, more than 91% of Lt. Belica mid players this patch (31% of the team's). The damage came from Combustion, Wraith Leggings, Noxia."
+      "id": "snowball",
+      "title": "Stayed alive, joined every fight, and each takedown sped up the ultimate",
+      "text": "In 71% of the team's kills (more than 98% of Lt. Belica mid players this patch) and died 1 time (fewer than about 98% of them). Lotus turned 17 takedowns into ability haste, so Neural Disruptor came back every ~49s instead of 85s."
      },
      "tabs": [
-      "damage",
       "cooldowns",
+      "damage",
       "alive"
      ],
      "vsNorm": {
       "dpm": {
        "value": 1407.94,
-       "pct": 91
+       "pct": 90
       },
       "share": {
        "value": 0.31,
-       "pct": 87
+       "pct": 79
       },
       "kp": {
        "value": 0.71,
@@ -8709,11 +9546,11 @@
       },
       "dp10": {
        "value": 0.28,
-       "pct": 9
+       "pct": 2
       },
       "gpm": {
        "value": 571.78,
-       "pct": 78
+       "pct": 82
       },
       "hpm": {
        "value": 143.44,
@@ -8721,13 +9558,50 @@
       },
       "mpm": {
        "value": 434.58,
-       "pct": 51
+       "pct": 58
       }
      },
-     "normN": 5186
+     "normN": 780
     },
     "worked": {
      "stacks": [
+      {
+       "family": "tough",
+       "title": "Kept alive in fights",
+       "members": [
+        {
+         "name": "Noxia",
+         "kind": "item",
+         "text": "Deal 6% of Target's Maximum Health as bonus Damage."
+        },
+        {
+         "name": "Caustica",
+         "kind": "item",
+         "text": "Ignore 35% of Magical Armor."
+        },
+        {
+         "name": "Spellbreaker",
+         "kind": "item",
+         "text": "Gain a Spell Shield that blocks the next Ability."
+        },
+        {
+         "name": "Soulbearer",
+         "kind": "crest",
+         "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+        },
+        {
+         "name": "Lotus",
+         "kind": "Eternal",
+         "text": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health."
+        },
+        {
+         "name": "Flawless",
+         "kind": "Eternal minor",
+         "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
+        }
+       ],
+       "text": "6 effects on one trigger: Noxia, Caustica, Spellbreaker, Soulbearer, Lotus, Flawless. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      },
       {
        "family": "ability",
        "title": "Every ability hit set off",
@@ -8751,34 +9625,34 @@
          "name": "Caustica",
          "kind": "item",
          "text": "On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage."
+        },
+        {
+         "name": "Flawless",
+         "kind": "Eternal minor",
+         "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
         }
        ],
-       "text": "4 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 30 ability haste brought them back 23% sooner: more casts, more triggers."
+       "text": "5 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica, Flawless. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers."
       },
       {
-       "family": "tough",
-       "title": "Kept alive in fights",
+       "family": "heal",
+       "title": "Healing off the damage",
        "members": [
         {
-         "name": "Noxia",
-         "kind": "item",
-         "text": "Deal 6% of Target's Maximum Health as bonus Damage."
+         "name": "Soulbearer",
+         "kind": "crest",
+         "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
         },
         {
-         "name": "Caustica",
-         "kind": "item",
-         "text": "Ignore 35% of Magical Armor."
-        },
-        {
-         "name": "Spellbreaker",
-         "kind": "item",
-         "text": "Gain a Spell Shield that blocks the next Ability."
+         "name": "Flawless",
+         "kind": "Eternal minor",
+         "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
         }
        ],
-       "text": "3 effects on one trigger: Noxia, Caustica, Spellbreaker. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+       "text": "2 effects on one trigger: Soulbearer, Flawless."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Lotus (Flawless + Fragrance) sits on the same triggers as the items (kept alive in fights; every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
      "countered": [
       {
        "ok": false,
@@ -8794,15 +9668,93 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Lt. Belica midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "proven",
+      "text": "Lotus: 60.1% in 188 Lt. Belica midlane games, above the hero's 52.9%; this 3-item core: 52.3% in 128 games, level with the 52.1% of that hero-role's cores. Proven this patch: worth copying."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Combat Veteran",
+      "text": "Gain +2.5% Movement Speed. Passively gain +0.1-2 Experience each second. Increases with Hero Level.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 59.2,
+       "n": 213,
+       "share": 27,
+       "base": 52.9,
+       "verdict": "above"
+      },
+      "plain": "Generic: a little movement speed and passive XP that grows with level. Helps Belica reach max ability ranks, where her Innovation bonuses kick in, a bit sooner."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Lotus",
+      "text": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.",
+      "ability": null,
+      "numbers": [
+       "35 random bonuses this game (every 2 min plus 17 takedowns), 1 in 4 each: about +8.8% damage, about +35 ability haste, about +6.6% move speed, about +10.9% max health (expected)"
+      ],
+      "field": {
+       "wr": 60.1,
+       "n": 188,
+       "share": 24,
+       "base": 52.9,
+       "verdict": "above"
+      },
+      "plain": "Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick."
+     },
+     {
+      "kind": "minor",
+      "name": "Flawless",
+      "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 63.2,
+       "n": 38,
+       "share": 20,
+       "base": 52.9,
+       "verdict": "above"
+      },
+      "plain": "Each Belica ability that hits an enemy hero heals Belica and allies within 1000 units for 8 plus 10% of magical power, once per cast. Void Bomb, Seismic Assault and Neural Disruptor all qualify; hitting several heroes still heals once."
+     },
+     {
+      "kind": "minor",
+      "name": "Fragrance",
+      "text": "Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 63.1,
+       "n": 65,
+       "share": 35,
+       "base": 52.9,
+       "verdict": "above"
+      },
+      "plain": "More magic damage to nearby heroes. Belica's abilities are short-to-mid range, so this rewards stepping up to land Seismic Assault and Neural Disruptor."
+     },
+     {
+      "kind": "crest",
+      "name": "Soulbearer",
+      "text": "Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 61.4,
+       "n": 57,
+       "share": 7,
+       "base": 52.9,
+       "verdict": "above"
+      },
+      "plain": "A shield, magical lifesteal and speed for 8s. Pop it before casting Void Bomb and Seismic Assault into a fight to heal off the burst."
+     }
+    ]
    },
    "power": {
     "type": "magical",
-    "power": 545,
+    "power": 575,
     "pen": {
      "flat": 20,
      "pct": 35,
@@ -8816,24 +9768,30 @@
      {
       "name": "Jetliferscott",
       "hero": "Shinbi",
-      "armor": 60,
-      "after": 19,
-      "more": 34,
+      "armor": 62,
+      "after": 20,
+      "more": 35,
       "diedTo": 3,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 9511,
+       "total": 38389
+      }
      },
      {
       "name": "MIGHTY FRED",
       "hero": "Khaimera",
-      "armor": 60,
-      "after": 19,
+      "armor": 55,
+      "after": 16,
       "more": 34,
       "diedTo": 3,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 15,
+      "levelKnown": true,
+      "taken": {
+       "type": 18933,
+       "total": 51632
+      }
      },
      {
       "name": "🎮 private",
@@ -8843,30 +9801,39 @@
       "more": 33,
       "diedTo": 1,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 8726,
+       "total": 18076
+      }
      },
      {
       "name": "🎮 private",
       "hero": "The Fey",
-      "armor": 47,
-      "after": 11,
+      "armor": 49,
+      "after": 12,
       "more": 33,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11356,
+       "total": 23686
+      }
      },
      {
       "name": "DeathTheChud",
       "hero": "Steel",
-      "armor": 125,
-      "after": 61,
-      "more": 40,
+      "armor": 123,
+      "after": 60,
+      "more": 39,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 8903,
+       "total": 30672
+      }
      }
     ],
     "level": 17,
@@ -8890,6 +9857,16 @@
       "name": "Caustica",
       "kind": "item",
       "how": "On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage."
+     },
+     {
+      "name": "Lotus",
+      "kind": "Eternal",
+      "how": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health."
+     },
+     {
+      "name": "Fragrance",
+      "kind": "Eternal minor",
+      "how": "Deal 4% increased Magical Damage and 12% increased True Damage to Enemy Heroes within 800 units."
      }
     ],
     "items": [
@@ -8954,6 +9931,15 @@
       "pen": 0,
       "penPct": 0,
       "effects": []
+     },
+     {
+      "slug": "soulbearer",
+      "name": "Soulbearer",
+      "kind": "crest",
+      "power": 30,
+      "pen": 0,
+      "penPct": 0,
+      "effects": []
      }
     ],
     "dealt": {
@@ -8967,6 +9953,16 @@
        "name": "Spellbreaker",
        "kind": "item",
        "how": "Gain a Spell Shield that blocks the next Ability."
+      },
+      {
+       "name": "Soulbearer",
+       "kind": "item",
+       "how": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+      },
+      {
+       "name": "Flawless",
+       "kind": "Eternal minor",
+       "how": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
       }
      ],
      "healing": 5164
@@ -8982,23 +9978,23 @@
    },
    "story": {
     "lead": {
-     "id": "damage",
-     "title": "Damage well above normal",
-     "text": "1,408 hero damage a minute, more than 91% of Lt. Belica mid players this patch (31% of the team's). The damage came from Combustion, Wraith Leggings, Noxia."
+     "id": "snowball",
+     "title": "Stayed alive, joined every fight, and each takedown sped up the ultimate",
+     "text": "In 71% of the team's kills (more than 98% of Lt. Belica mid players this patch) and died 1 time (fewer than about 98% of them). Lotus turned 17 takedowns into ability haste, so Neural Disruptor came back every ~49s instead of 85s."
     },
     "tabs": [
-     "damage",
      "cooldowns",
+     "damage",
      "alive"
     ],
     "vsNorm": {
      "dpm": {
       "value": 1407.94,
-      "pct": 91
+      "pct": 90
      },
      "share": {
       "value": 0.31,
-      "pct": 87
+      "pct": 79
      },
      "kp": {
       "value": 0.71,
@@ -9006,11 +10002,11 @@
      },
      "dp10": {
       "value": 0.28,
-      "pct": 9
+      "pct": 2
      },
      "gpm": {
       "value": 571.78,
-      "pct": 78
+      "pct": 82
      },
      "hpm": {
       "value": 143.44,
@@ -9018,13 +10014,50 @@
      },
      "mpm": {
       "value": 434.58,
-      "pct": 51
+      "pct": 58
      }
     },
-    "normN": 5186
+    "normN": 780
    },
    "worked": {
     "stacks": [
+     {
+      "family": "tough",
+      "title": "Kept alive in fights",
+      "members": [
+       {
+        "name": "Noxia",
+        "kind": "item",
+        "text": "Deal 6% of Target's Maximum Health as bonus Damage."
+       },
+       {
+        "name": "Caustica",
+        "kind": "item",
+        "text": "Ignore 35% of Magical Armor."
+       },
+       {
+        "name": "Spellbreaker",
+        "kind": "item",
+        "text": "Gain a Spell Shield that blocks the next Ability."
+       },
+       {
+        "name": "Soulbearer",
+        "kind": "crest",
+        "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+       },
+       {
+        "name": "Lotus",
+        "kind": "Eternal",
+        "text": "Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health."
+       },
+       {
+        "name": "Flawless",
+        "kind": "Eternal minor",
+        "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
+       }
+      ],
+      "text": "6 effects on one trigger: Noxia, Caustica, Spellbreaker, Soulbearer, Lotus, Flawless. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+     },
      {
       "family": "ability",
       "title": "Every ability hit set off",
@@ -9048,34 +10081,34 @@
         "name": "Caustica",
         "kind": "item",
         "text": "On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage."
+       },
+       {
+        "name": "Flawless",
+        "kind": "Eternal minor",
+        "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
        }
       ],
-      "text": "4 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 30 ability haste brought them back 23% sooner: more casts, more triggers."
+      "text": "5 effects on one trigger: Combustion, Wraith Leggings, Noxia, Caustica, Flawless. Lt. Belica has 4 damaging abilities (Void Bomb, Seismic Assault, Void Drone hit an area, so one cast sets them off on several heroes), and 73 ability haste brought them back 42% sooner: more casts, more triggers."
      },
      {
-      "family": "tough",
-      "title": "Kept alive in fights",
+      "family": "heal",
+      "title": "Healing off the damage",
       "members": [
        {
-        "name": "Noxia",
-        "kind": "item",
-        "text": "Deal 6% of Target's Maximum Health as bonus Damage."
+        "name": "Soulbearer",
+        "kind": "crest",
+        "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
        },
        {
-        "name": "Caustica",
-        "kind": "item",
-        "text": "Ignore 35% of Magical Armor."
-       },
-       {
-        "name": "Spellbreaker",
-        "kind": "item",
-        "text": "Gain a Spell Shield that blocks the next Ability."
+        "name": "Flawless",
+        "kind": "Eternal minor",
+        "text": "Ability hits on Enemy Heroes heal you and allies within 1000 units for 8 (+10% Magical Power), once per cast."
        }
       ],
-      "text": "3 effects on one trigger: Noxia, Caustica, Spellbreaker. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      "text": "2 effects on one trigger: Soulbearer, Flawless."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Lotus (Flawless + Fragrance) sits on the same triggers as the items (kept alive in fights; every ability hit set off; healing off the damage), so the same fights paid out in both damage and staying power.",
     "countered": [
      {
       "ok": false,
@@ -9091,28 +10124,90 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Lt. Belica midlane games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "proven",
+     "text": "Lotus: 60.1% in 188 Lt. Belica midlane games, above the hero's 52.9%; this 3-item core: 52.3% in 128 games, level with the 52.1% of that hero-role's cores. Proven this patch: worth copying."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 1.13
+   "score": 1.16
   },
   "yin": {
    "hero": "Yin",
    "slug": "yin",
    "takedowns": 14,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Storm of Salvation",
+     "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes.",
+     "ability": {
+      "name": "Windburn",
+      "key": "E",
+      "what": "Passive: Every third successful consecutive basic attack will deal 2/2.5/3/3.5/4% of the target’s maximum health as bonus physical damage and heals Yin for +(10/12/14/16/18%) Health.",
+      "cd": 9,
+      "cdHaste": 8.2
+     },
+     "numbers": [],
+     "field": {
+      "wr": 52.5,
+      "n": 282,
+      "share": 87,
+      "base": 51.8,
+      "verdict": "level"
+     },
+     "plain": "Windburn lasts a bit longer and your hits heal you based on missing health while it is active. Turn it on when the fight gets close to sustain through long trades."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Marrow",
+     "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "minor",
+     "name": "Blood Bank",
+     "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "minor",
+     "name": "Roses",
+     "text": "Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.",
+     "ability": null,
+     "numbers": [],
+     "field": null
+    },
+    {
+     "kind": "crest",
+     "name": "Liberator",
+     "text": "Purifying Guard:  Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.2,
+      "n": 182,
+      "share": 56,
+      "base": 51.8,
+      "verdict": "level"
+     },
+     "plain": "Removes crowd control and gives a short shield. Use it when stunned or slowed so you can keep attacking and hold your Rising Storm stacks."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Ashbringer",
       "amount": 10,
+      "note": "bought at 28:18",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 28:18"
      }
     ],
     "total": 10,
@@ -9123,26 +10218,40 @@
     "name": "Quelling Gale",
     "base": 85,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 77.3,
     "inFight": null
    },
-   "fedBy": [],
+   "fedBy": [
+    "Roses (minor): Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s."
+   ],
    "ultPlus": [
     "Ashbringer (Chrono Strikes): On Successful Basic Attack: Decrease current Non-Ultimate Cooldowns by 8% On-Hit.• Reduced to 4% against Non-Heroes.• Only triggers once per ability.• Critical Strikes grant 1.5x the cooldown reduction."
    ],
    "lines": [
-    "Quelling Gale at top rank: 85s base, about 77.3s by the end (9% shorter) from 10 ability haste: Ashbringer 10.",
+    "Lead story: Damage well above normal. 1,048 hero damage a minute, more than 75% of Yin jungle players this patch (23% of the team's). The damage came from Sky Splitter, Onixian Quiver, Tainted Rounds.",
+    "Quelling Gale at rank 3: 85s base, about 77.3s by the end (9% shorter) from 10 ability haste: Ashbringer 10.",
+    "14 takedowns (7 kills, 7 assists) fed: Roses (minor).",
     "Ashbringer (Chrono Strikes): On Successful Basic Attack: Decrease current Non-Ultimate Cooldowns by 8% On-Hit.• Reduced to 4% against Non-Heroes.• Only triggers once per ability.• Critical Strikes grant 1.5x the cooldown reduction.",
-    "Yin dealt 37,744 hero damage, 23% of their team's, with +170 physical power from items.",
+    "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
+    "Yin dealt 37,744 hero damage, 23% of their team's, with +182 physical power from items.",
     "Sky Splitter (item): On Successful Basic Attacks: Deal 5% of Target's Current Health as Damage On-Hit. Reduced to 3.5% for Ranged Heroes. Minimum of 12 Damage.",
     "Onixian Quiver (item): On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal.",
     "Onixian Quiver (item): On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health.",
     "Tainted Rounds (item): On Successful Basic Attacks: Reduce the Target's Healing by 45% for 3s. Deal (+10%) (+20%) Damage On-Hit. Increases by up to 100% as the Target's Health decreases.",
     "Lightning Hawk (item): While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s.",
-    "Sustain: 14% lifesteal; 19,103 healing recorded.",
-    "Stack (Every basic attack set off): 5 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk.",
-    "Stack (Healing off the damage): 2 effects on one trigger: Sky Splitter, Onixian Quiver.",
+    "Marrow (Eternal): Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
+    "Blood Bank (Eternal minor): Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
+    "Sustain: 14% lifesteal; 7% omnivamp; Liberator: Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.; Blood Bank: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.; 19,103 healing recorded.",
+    "Loadout augment Storm of Salvation: Windburn lasts a bit longer and your hits heal you based on missing health while it is active. Turn it on when the fight gets close to sustain through long trades. (game text: Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes.) (changes Windburn, 8.2s cooldown with their haste) Field: 52.5% in 282 games, 87% of picks, level the hero-role's 51.8%.",
+    "Loadout Eternal Marrow: Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
+    "Loadout minor Blood Bank: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
+    "Loadout minor Roses: Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.",
+    "Loadout crest Liberator: Removes crowd control and gives a short shield. Use it when stunned or slowed so you can keep attacking and hold your Rising Storm stacks. (game text: Purifying Guard:  Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.) Field: 52.2% in 182 games, 56% of picks, level the hero-role's 51.8%.",
+    "Stack (Every basic attack set off): 6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk, Storm of Salvation.",
+    "Stack (Healing off the damage): 6 effects on one trigger: Sky Splitter, Onixian Quiver, Liberator, Marrow, Blood Bank, Storm of Salvation.",
+    "Stack (Kept alive in fights): 4 effects on one trigger: Onixian Quiver, Liberator, Marrow, Storm of Salvation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "The Eternal was part of it: Marrow (Blood Bank + Roses) sits on the same triggers as the items (healing off the damage; kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 3 players Yin killed built physical armor (Khaimera). Anti-heal on Shinbi, Khaimera. We killed Yin 4 times.",
     "Copy it? Too few Yin jungle games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
@@ -9151,7 +10260,7 @@
      "name": "Quelling Gale",
      "base": 85,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 77.3,
      "inFight": null
     },
@@ -9160,21 +10269,27 @@
      "kills": 7,
      "assists": 7
     },
-    "heals": false,
+    "heals": true,
     "lesson": null,
     "haste": [
      {
       "name": "Ashbringer",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 28:18"
      }
     ],
     "fight": null,
-    "extras": [],
+    "extras": [
+     {
+      "name": "Roses",
+      "kind": "Eternal minor",
+      "how": "Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s."
+     }
+    ],
     "power": {
      "type": "physical",
-     "power": 170,
+     "power": 182,
      "pen": {
       "flat": 0,
       "pct": 0,
@@ -9184,35 +10299,44 @@
       {
        "name": "MIGHTY FRED",
        "hero": "Khaimera",
-       "armor": 183,
-       "after": 183,
+       "armor": 173,
+       "after": 173,
        "more": 0,
        "diedTo": 5,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 15,
+       "levelKnown": true,
+       "taken": {
+        "type": 29471,
+        "total": 51632
+       }
       },
       {
        "name": "Jetliferscott",
        "hero": "Shinbi",
-       "armor": 118,
-       "after": 118,
+       "armor": 125,
+       "after": 125,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 26381,
+        "total": 38389
+       }
       },
       {
        "name": "🎮 private",
        "hero": "The Fey",
-       "armor": 101,
-       "after": 101,
+       "armor": 107,
+       "after": 107,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 10808,
+        "total": 23686
+       }
       },
       {
        "name": "🎮 private",
@@ -9222,19 +10346,25 @@
        "more": 0,
        "diedTo": 0,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 8875,
+        "total": 18076
+       }
       },
       {
        "name": "DeathTheChud",
        "hero": "Steel",
-       "armor": 224,
-       "after": 224,
+       "armor": 217,
+       "after": 217,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 19205,
+        "total": 30672
+       }
       }
      ],
      "level": 17,
@@ -9263,6 +10393,16 @@
        "name": "Lightning Hawk",
        "kind": "item",
        "how": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
+      },
+      {
+       "name": "Marrow",
+       "kind": "Eternal",
+       "how": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+      },
+      {
+       "name": "Blood Bank",
+       "kind": "Eternal minor",
+       "how": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
       }
      ],
      "items": [
@@ -9319,6 +10459,15 @@
        "effects": [
         "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
        ]
+      },
+      {
+       "slug": "liberator",
+       "name": "Liberator",
+       "kind": "crest",
+       "power": 12,
+       "pen": 0,
+       "penPct": 0,
+       "effects": []
       }
      ],
      "dealt": {
@@ -9327,16 +10476,32 @@
      },
      "sustain": {
       "stats": [
-       "14% lifesteal"
+       "14% lifesteal",
+       "7% omnivamp"
       ],
-      "effects": [],
+      "effects": [
+       {
+        "name": "Liberator",
+        "kind": "item",
+        "how": "Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s."
+       },
+       {
+        "name": "Blood Bank",
+        "kind": "Eternal minor",
+        "how": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
+       }
+      ],
       "healing": 19103
      },
      "tough": null
     },
     "powerLesson": null,
     "story": {
-     "lead": null,
+     "lead": {
+      "id": "damage",
+      "title": "Damage well above normal",
+      "text": "1,048 hero damage a minute, more than 75% of Yin jungle players this patch (23% of the team's). The damage came from Sky Splitter, Onixian Quiver, Tainted Rounds."
+     },
      "tabs": [
       "damage",
       "cooldowns",
@@ -9345,34 +10510,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1048.44,
-       "pct": 70
+       "pct": 75
       },
       "share": {
        "value": 0.23,
-       "pct": 59
+       "pct": 61
       },
       "kp": {
        "value": 0.58,
-       "pct": 72
+       "pct": 70
       },
       "dp10": {
        "value": 1.11,
-       "pct": 25
+       "pct": 22
       },
       "gpm": {
        "value": 499.81,
-       "pct": 56
+       "pct": 65
       },
       "hpm": {
        "value": 530.64,
-       "pct": 36
+       "pct": 34
       },
       "mpm": {
        "value": 981.97,
-       "pct": 73
+       "pct": 68
       }
      },
-     "normN": 1969
+     "normN": 326
     },
     "worked": {
      "stacks": [
@@ -9404,9 +10569,14 @@
          "name": "Lightning Hawk",
          "kind": "item",
          "text": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
+        },
+        {
+         "name": "Storm of Salvation",
+         "kind": "augment",
+         "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
         }
        ],
-       "text": "5 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk."
+       "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk, Storm of Salvation."
       },
       {
        "family": "heal",
@@ -9421,12 +10591,59 @@
          "name": "Onixian Quiver",
          "kind": "item",
          "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+        },
+        {
+         "name": "Liberator",
+         "kind": "item",
+         "text": "lifesteal"
+        },
+        {
+         "name": "Marrow",
+         "kind": "Eternal",
+         "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+        },
+        {
+         "name": "Blood Bank",
+         "kind": "Eternal minor",
+         "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
+        },
+        {
+         "name": "Storm of Salvation",
+         "kind": "augment",
+         "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
         }
        ],
-       "text": "2 effects on one trigger: Sky Splitter, Onixian Quiver."
+       "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Liberator, Marrow, Blood Bank, Storm of Salvation."
+      },
+      {
+       "family": "tough",
+       "title": "Kept alive in fights",
+       "members": [
+        {
+         "name": "Onixian Quiver",
+         "kind": "item",
+         "text": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+        },
+        {
+         "name": "Liberator",
+         "kind": "crest",
+         "text": "Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s."
+        },
+        {
+         "name": "Marrow",
+         "kind": "Eternal",
+         "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+        },
+        {
+         "name": "Storm of Salvation",
+         "kind": "augment",
+         "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
+        }
+       ],
+       "text": "4 effects on one trigger: Onixian Quiver, Liberator, Marrow, Storm of Salvation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Marrow (Blood Bank + Roses) sits on the same triggers as the items (healing off the damage; kept alive in fights), so every extra second in a fight made them harder to kill.",
      "countered": [
       {
        "ok": false,
@@ -9446,11 +10663,72 @@
       "text": "Too few Yin jungle games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Storm of Salvation",
+      "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes.",
+      "ability": {
+       "name": "Windburn",
+       "key": "E",
+       "what": "Passive: Every third successful consecutive basic attack will deal 2/2.5/3/3.5/4% of the target’s maximum health as bonus physical damage and heals Yin for +(10/12/14/16/18%) Health.",
+       "cd": 9,
+       "cdHaste": 8.2
+      },
+      "numbers": [],
+      "field": {
+       "wr": 52.5,
+       "n": 282,
+       "share": 87,
+       "base": 51.8,
+       "verdict": "level"
+      },
+      "plain": "Windburn lasts a bit longer and your hits heal you based on missing health while it is active. Turn it on when the fight gets close to sustain through long trades."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Marrow",
+      "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "minor",
+      "name": "Blood Bank",
+      "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "minor",
+      "name": "Roses",
+      "text": "Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.",
+      "ability": null,
+      "numbers": [],
+      "field": null
+     },
+     {
+      "kind": "crest",
+      "name": "Liberator",
+      "text": "Purifying Guard:  Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.2,
+       "n": 182,
+       "share": 56,
+       "base": 51.8,
+       "verdict": "level"
+      },
+      "plain": "Removes crowd control and gives a short shield. Use it when stunned or slowed so you can keep attacking and hold your Rising Storm stacks."
+     }
+    ]
    },
    "power": {
     "type": "physical",
-    "power": 170,
+    "power": 182,
     "pen": {
      "flat": 0,
      "pct": 0,
@@ -9460,35 +10738,44 @@
      {
       "name": "MIGHTY FRED",
       "hero": "Khaimera",
-      "armor": 183,
-      "after": 183,
+      "armor": 173,
+      "after": 173,
       "more": 0,
       "diedTo": 5,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 15,
+      "levelKnown": true,
+      "taken": {
+       "type": 29471,
+       "total": 51632
+      }
      },
      {
       "name": "Jetliferscott",
       "hero": "Shinbi",
-      "armor": 118,
-      "after": 118,
+      "armor": 125,
+      "after": 125,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 26381,
+       "total": 38389
+      }
      },
      {
       "name": "🎮 private",
       "hero": "The Fey",
-      "armor": 101,
-      "after": 101,
+      "armor": 107,
+      "after": 107,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 10808,
+       "total": 23686
+      }
      },
      {
       "name": "🎮 private",
@@ -9498,19 +10785,25 @@
       "more": 0,
       "diedTo": 0,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 8875,
+       "total": 18076
+      }
      },
      {
       "name": "DeathTheChud",
       "hero": "Steel",
-      "armor": 224,
-      "after": 224,
+      "armor": 217,
+      "after": 217,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 19205,
+       "total": 30672
+      }
      }
     ],
     "level": 17,
@@ -9539,6 +10832,16 @@
       "name": "Lightning Hawk",
       "kind": "item",
       "how": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
+     },
+     {
+      "name": "Marrow",
+      "kind": "Eternal",
+      "how": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+     },
+     {
+      "name": "Blood Bank",
+      "kind": "Eternal minor",
+      "how": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
      }
     ],
     "items": [
@@ -9595,6 +10898,15 @@
       "effects": [
        "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
       ]
+     },
+     {
+      "slug": "liberator",
+      "name": "Liberator",
+      "kind": "crest",
+      "power": 12,
+      "pen": 0,
+      "penPct": 0,
+      "effects": []
      }
     ],
     "dealt": {
@@ -9603,15 +10915,31 @@
     },
     "sustain": {
      "stats": [
-      "14% lifesteal"
+      "14% lifesteal",
+      "7% omnivamp"
      ],
-     "effects": [],
+     "effects": [
+      {
+       "name": "Liberator",
+       "kind": "item",
+       "how": "Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s."
+      },
+      {
+       "name": "Blood Bank",
+       "kind": "Eternal minor",
+       "how": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
+      }
+     ],
      "healing": 19103
     },
     "tough": null
    },
    "story": {
-    "lead": null,
+    "lead": {
+     "id": "damage",
+     "title": "Damage well above normal",
+     "text": "1,048 hero damage a minute, more than 75% of Yin jungle players this patch (23% of the team's). The damage came from Sky Splitter, Onixian Quiver, Tainted Rounds."
+    },
     "tabs": [
      "damage",
      "cooldowns",
@@ -9620,34 +10948,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1048.44,
-      "pct": 70
+      "pct": 75
      },
      "share": {
       "value": 0.23,
-      "pct": 59
+      "pct": 61
      },
      "kp": {
       "value": 0.58,
-      "pct": 72
+      "pct": 70
      },
      "dp10": {
       "value": 1.11,
-      "pct": 25
+      "pct": 22
      },
      "gpm": {
       "value": 499.81,
-      "pct": 56
+      "pct": 65
      },
      "hpm": {
       "value": 530.64,
-      "pct": 36
+      "pct": 34
      },
      "mpm": {
       "value": 981.97,
-      "pct": 73
+      "pct": 68
      }
     },
-    "normN": 1969
+    "normN": 326
    },
    "worked": {
     "stacks": [
@@ -9679,9 +11007,14 @@
         "name": "Lightning Hawk",
         "kind": "item",
         "text": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Deal 40 (+20%) Damage. Slows by 20% for 0.75s."
+       },
+       {
+        "name": "Storm of Salvation",
+        "kind": "augment",
+        "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
        }
       ],
-      "text": "5 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk."
+      "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Ashbringer, Lightning Hawk, Storm of Salvation."
      },
      {
       "family": "heal",
@@ -9696,12 +11029,59 @@
         "name": "Onixian Quiver",
         "kind": "item",
         "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+       },
+       {
+        "name": "Liberator",
+        "kind": "item",
+        "text": "lifesteal"
+       },
+       {
+        "name": "Marrow",
+        "kind": "Eternal",
+        "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+       },
+       {
+        "name": "Blood Bank",
+        "kind": "Eternal minor",
+        "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges."
+       },
+       {
+        "name": "Storm of Salvation",
+        "kind": "augment",
+        "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
        }
       ],
-      "text": "2 effects on one trigger: Sky Splitter, Onixian Quiver."
+      "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Liberator, Marrow, Blood Bank, Storm of Salvation."
+     },
+     {
+      "family": "tough",
+      "title": "Kept alive in fights",
+      "members": [
+       {
+        "name": "Onixian Quiver",
+        "kind": "item",
+        "text": "On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health."
+       },
+       {
+        "name": "Liberator",
+        "kind": "crest",
+        "text": "Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s."
+       },
+       {
+        "name": "Marrow",
+        "kind": "Eternal",
+        "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)"
+       },
+       {
+        "name": "Storm of Salvation",
+        "kind": "augment",
+        "text": "Windburn lasts for 1s longer and grants (+0.75% Missing Health) Healing On-Hit while active. Healing is 20% effective against Non-Heroes."
+       }
+      ],
+      "text": "4 effects on one trigger: Onixian Quiver, Liberator, Marrow, Storm of Salvation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Marrow (Blood Bank + Roses) sits on the same triggers as the items (healing off the damage; kept alive in fights), so every extra second in a fight made them harder to kill.",
     "countered": [
      {
       "ok": false,
@@ -9725,10 +11105,97 @@
    "why": [
     "standout"
    ],
-   "score": 1.08
+   "score": 1.02
   }
  },
- "damageMix": null,
+ "damageMix": {
+  "us": {
+   "physical": 94738,
+   "magical": 57429,
+   "true": 10281,
+   "total": 162448
+  },
+  "them": {
+   "physical": 46540,
+   "magical": 58182,
+   "true": 1968,
+   "total": 106690
+  },
+  "trueFrom": [
+   {
+    "hero": "Lt. Belica",
+    "us": true,
+    "amount": 3748,
+    "share": 7,
+    "from": [
+     {
+      "name": "Fragrance",
+      "kind": "Eternal minor"
+     }
+    ]
+   },
+   {
+    "hero": "Scarlett",
+    "us": true,
+    "amount": 2409,
+    "share": 8,
+    "from": []
+   },
+   {
+    "hero": "Narbash",
+    "us": true,
+    "amount": 2026,
+    "share": 14,
+    "from": []
+   }
+  ],
+  "armor": {
+   "us": {
+    "faced": "mixed",
+    "physical": [
+     "Narbash"
+    ],
+    "magical": [
+     "Narbash",
+     "Scarlett",
+     "Lt. Belica"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 65,
+     "magical": 180
+    }
+   },
+   "them": {
+    "faced": "physical",
+    "physical": [
+     "Steel",
+     "Khaimera"
+    ],
+    "magical": [
+     "Steel"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 200,
+     "magical": 70
+    }
+   }
+  },
+  "field": {
+   "us": {
+    "wr": 52.1,
+    "n": 2486,
+    "band": "30-40% magical"
+   },
+   "them": {
+    "wr": 50,
+    "n": 1802,
+    "band": "50-60% magical"
+   },
+   "best": "30-40% magical (52.1% win)"
+  }
+ },
  "buildNotes": [
   {
    "pid": "0503af2c-6844-43bb-bf20-0d97b25097f4",
@@ -9737,11 +11204,17 @@
    "lane": {
     "opp": "Drongo",
     "oppSlug": "drongo",
-    "wr": 53.7,
-    "n": 1561
+    "wr": 45.9,
+    "n": 74
    },
    "adapt": [],
-   "needs": [],
+   "needs": [
+    {
+     "why": "Drongo wins this lane 54.1% of the time",
+     "answer": "physical armor",
+     "has": false
+    }
+   ],
    "core": {
     "items": [
      {
@@ -9750,44 +11223,20 @@
       "has": false
      },
      {
-      "slug": "infernum",
-      "name": "Infernum",
-      "has": false
-     },
-     {
-      "slug": "the-perforator",
-      "name": "The Perforator",
-      "has": false
-     }
-    ],
-    "wr": 60.5,
-    "n": 583
-   },
-   "coreVs": {
-    "vs": "Drongo",
-    "items": [
-     {
-      "slug": "malady",
-      "name": "Malady",
-      "has": false
-     },
-     {
-      "slug": "deathstalker",
-      "name": "Deathstalker",
+      "slug": "vanquisher",
+      "name": "Vanquisher",
       "has": true
      },
      {
-      "slug": "spear-of-desolation",
-      "name": "Spear Of Desolation",
+      "slug": "infernum",
+      "name": "Infernum",
       "has": false
      }
     ],
-    "wr": 52.8,
-    "n": 106,
-    "pairN": 966,
-    "pairWr": 49.4,
-    "basis": "most played"
+    "wr": 61.1,
+    "n": 208
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "viper",
@@ -9818,57 +11267,34 @@
    "lane": {
     "opp": "Steel",
     "oppSlug": "steel",
-    "wr": 51.9,
-    "n": 976
+    "wr": 55.4,
+    "n": 28
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "dynamo",
+     "name": "Dynamo",
+     "into": 40,
+     "usual": 31,
+     "wr": 61.6,
+     "n": 86,
+     "has": false,
+     "vs": "Steel"
+    },
+    {
+     "slug": "everbloom",
+     "name": "Everbloom",
+     "into": 25,
+     "usual": 17,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Steel"
+    }
+   ],
    "needs": [],
-   "core": {
-    "items": [
-     {
-      "slug": "truesilver-bracelet",
-      "name": "Truesilver Bracelet",
-      "has": true
-     },
-     {
-      "slug": "crystal-tear",
-      "name": "Crystal Tear",
-      "has": false
-     },
-     {
-      "slug": "tainted-totem",
-      "name": "Tainted Totem",
-      "has": false
-     }
-    ],
-    "wr": 61.9,
-    "n": 197
-   },
-   "coreVs": {
-    "vs": "Steel",
-    "items": [
-     {
-      "slug": "truesilver-bracelet",
-      "name": "Truesilver Bracelet",
-      "has": true
-     },
-     {
-      "slug": "crystal-tear",
-      "name": "Crystal Tear",
-      "has": false
-     },
-     {
-      "slug": "dynamo",
-      "name": "Dynamo",
-      "has": false
-     }
-    ],
-    "wr": 56.2,
-    "n": 73,
-    "pairN": 645,
-    "pairWr": 49,
-    "basis": "most played"
-   },
+   "core": null,
+   "coreVs": null,
    "built": [
     {
      "slug": "truesilver-bracelet",
@@ -9896,35 +11322,31 @@
    "pid": "a0c393cc-1437-4bdc-8168-64676ce2166c",
    "hero": "Scarlett",
    "role": "offlane",
-   "lane": {
-    "opp": "Shinbi",
-    "oppSlug": "shinbi",
-    "wr": 50.8,
-    "n": 386
-   },
-   "adapt": [],
+   "lane": null,
+   "adapt": [
+    {
+     "slug": "void-helm",
+     "name": "Void Helm",
+     "into": 11,
+     "usual": 1,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Shinbi"
+    },
+    {
+     "slug": "earthshaker",
+     "name": "Earthshaker",
+     "into": 33,
+     "usual": 25,
+     "wr": 46.2,
+     "n": 106,
+     "has": false,
+     "vs": "Shinbi"
+    }
+   ],
    "needs": [],
-   "core": {
-    "items": [
-     {
-      "slug": "terminus",
-      "name": "Terminus",
-      "has": false
-     },
-     {
-      "slug": "vyzar-carapace",
-      "name": "Vyzar Carapace",
-      "has": false
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
-      "has": false
-     }
-    ],
-    "wr": 60,
-    "n": 120
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -9956,34 +11378,23 @@
    "lane": {
     "opp": "The Fey",
     "oppSlug": "the-fey",
-    "wr": 48,
-    "n": 947
+    "wr": 49,
+    "n": 32
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "noxia",
+     "name": "Noxia",
+     "into": 45,
+     "usual": 34,
+     "wr": 56.9,
+     "n": 239,
+     "has": true,
+     "vs": "The Fey"
+    }
+   ],
    "needs": [],
    "core": {
-    "items": [
-     {
-      "slug": "combustion",
-      "name": "Combustion",
-      "has": true
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": true
-     },
-     {
-      "slug": "oblivion-crown",
-      "name": "Oblivion Crown",
-      "has": true
-     }
-    ],
-    "wr": 57.9,
-    "n": 240
-   },
-   "coreVs": {
-    "vs": "The Fey",
     "items": [
      {
       "slug": "combustion",
@@ -10001,12 +11412,10 @@
       "has": true
      }
     ],
-    "wr": 50,
-    "n": 150,
-    "pairN": 652,
-    "pairWr": 50,
-    "basis": "most played"
+    "wr": 54.3,
+    "n": 105
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "combustion",
@@ -10041,74 +11450,34 @@
    "lane": {
     "opp": "Khaimera",
     "oppSlug": "khaimera",
-    "wr": 47.7,
-    "n": 557
+    "wr": 51.7,
+    "n": 20
    },
    "adapt": [
     {
+     "slug": "lightning-hawk",
+     "name": "Lightning Hawk",
+     "into": 58,
+     "usual": 49,
+     "wr": 50,
+     "n": 154,
+     "has": true,
+     "vs": "Khaimera"
+    },
+    {
      "slug": "tainted-rounds",
      "name": "Tainted Rounds",
-     "into": 65,
-     "usual": 51,
-     "wr": 54.8,
-     "n": 2961,
+     "into": 55,
+     "usual": 46,
+     "wr": 54.7,
+     "n": 128,
      "has": true,
      "vs": "Khaimera"
     }
    ],
-   "needs": [
-    {
-     "why": "Khaimera wins this lane 52.3% of the time",
-     "answer": "physical armor",
-     "has": false
-    }
-   ],
-   "core": {
-    "items": [
-     {
-      "slug": "sky-splitter",
-      "name": "Sky Splitter",
-      "has": true
-     },
-     {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
-      "has": true
-     },
-     {
-      "slug": "onixian-quiver",
-      "name": "Onixian Quiver",
-      "has": true
-     }
-    ],
-    "wr": 58.5,
-    "n": 147
-   },
-   "coreVs": {
-    "vs": "Khaimera",
-    "items": [
-     {
-      "slug": "storm-breaker",
-      "name": "Storm Breaker",
-      "has": false
-     },
-     {
-      "slug": "sky-splitter",
-      "name": "Sky Splitter",
-      "has": true
-     },
-     {
-      "slug": "tainted-rounds",
-      "name": "Tainted Rounds",
-      "has": true
-     }
-    ],
-    "wr": 64.8,
-    "n": 54,
-    "pairN": 317,
-    "pairWr": 47.9,
-    "basis": "most played"
-   },
+   "needs": [],
+   "core": null,
+   "coreVs": null,
    "built": [
     {
      "slug": "sky-splitter",

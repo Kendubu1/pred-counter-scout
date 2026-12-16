@@ -7133,8 +7133,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -7148,7 +7148,11 @@
       "diver",
       "engage",
       "duelist"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1794,
+      "x": 1.7
+     }
     },
     {
      "slug": "aurora",
@@ -7208,7 +7212,7 @@
     "peel": 1
    },
    "tanks": 2,
-   "gameTanks": 2,
+   "gameTanks": 3,
    "divers": 1,
    "engage": 3,
    "mages": 1,
@@ -7216,10 +7220,10 @@
    "style": "brawl",
    "shape": "2t1d",
    "shapeWr": {
-    "n": 23452,
-    "w": 12383,
-    "wr": 52.8,
-    "ci95": 0.6
+    "n": 295,
+    "w": 154,
+    "wr": 52.2,
+    "ci95": 5.7
    }
   },
   "them": {
@@ -7303,19 +7307,19 @@
    "style": "brawl",
    "shape": "1t2d",
    "shapeWr": {
-    "n": 42195,
-    "w": 20978,
-    "wr": 49.7,
-    "ci95": 0.5
+    "n": 746,
+    "w": 403,
+    "wr": 54,
+    "ci95": 3.6
    }
   },
   "tankEdge": {
    "diff": 1,
-   "wr": 52.1
+   "wr": 50.6
   },
   "diverEdge": {
    "diff": -1,
-   "wr": 51.7
+   "wr": 48.8
   },
   "checks": [
    {
@@ -7326,7 +7330,7 @@
    {
     "id": "tank-count",
     "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (2 v 1)."
+    "text": "Matched or beat their tank heroes in the draft (2 v 1). In the game, counting heroes who played as tanks: 3 v 1. Ours: Terra (1,794 mitigated a minute, 1.7x an average offlaner's)."
    },
    {
     "id": "divers",
@@ -7350,7 +7354,7 @@
    }
   ],
   "swap": null,
-  "summary": "Draft: 2 tanks, 1 diver vs their 1 tank, 2 divers. In 1.18 ranked, our shape won 52.8% and theirs 49.7%."
+  "summary": "Draft: 2 tanks, 1 diver vs their 1 tank, 2 divers. In 1.19 ranked, our shape won 52.2% and theirs 54%. Terra played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -7604,34 +7608,8 @@
    "pid": "5abbc223-5188-4aba-b698-820a7c5a2c00",
    "hero": "Terra",
    "role": "offlane",
-   "lane": {
-    "opp": "Crunch",
-    "oppSlug": "crunch",
-    "wr": 48.1,
-    "n": 252
-   },
-   "adapt": [
-    {
-     "slug": "tainted-guard",
-     "name": "Tainted Guard",
-     "into": 68,
-     "usual": 43,
-     "wr": 48.1,
-     "n": 3236,
-     "has": false,
-     "vs": "Crunch"
-    },
-    {
-     "slug": "fire-blossom",
-     "name": "Fire Blossom",
-     "into": 41,
-     "usual": 33,
-     "wr": 48.4,
-     "n": 2534,
-     "has": true,
-     "vs": "Crunch"
-    }
-   ],
+   "lane": null,
+   "adapt": [],
    "needs": [
     {
      "why": "they brought 2 more hard-CC abilities",
@@ -7649,27 +7627,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
-      "has": false
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
-      "has": false
-     },
-     {
-      "slug": "transference",
-      "name": "Transference",
-      "has": true
-     }
-    ],
-    "wr": 58.9,
-    "n": 107
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -7697,40 +7655,34 @@
    "lane": {
     "opp": "Drongo",
     "oppSlug": "drongo",
-    "wr": 48.4,
-    "n": 774
+    "wr": 43.7,
+    "n": 41
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "solaris",
+     "name": "Solaris",
+     "into": 70,
+     "usual": 60,
+     "wr": 45.2,
+     "n": 405,
+     "has": false,
+     "vs": "Drongo"
+    }
+   ],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Sevarog, Khaimera, Crunch)",
      "answer": "anti-heal (Tainted Rounds)",
      "has": false
+    },
+    {
+     "why": "Drongo wins this lane 56.3% of the time",
+     "answer": "physical armor",
+     "has": false
     }
    ],
    "core": {
-    "items": [
-     {
-      "slug": "solaris",
-      "name": "Solaris",
-      "has": false
-     },
-     {
-      "slug": "ruination",
-      "name": "Ruination",
-      "has": false
-     },
-     {
-      "slug": "imperator",
-      "name": "Imperator",
-      "has": false
-     }
-    ],
-    "wr": 58.2,
-    "n": 347
-   },
-   "coreVs": {
-    "vs": "Drongo",
     "items": [
      {
       "slug": "solaris",
@@ -7748,12 +7700,10 @@
       "has": false
      }
     ],
-    "wr": 62.3,
-    "n": 69,
-    "pairN": 650,
-    "pairWr": 47.2,
-    "basis": "most played"
+    "wr": 61.4,
+    "n": 44
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "vanquisher",
@@ -7776,10 +7726,31 @@
    "lane": {
     "opp": "Gideon",
     "oppSlug": "gideon",
-    "wr": 48.9,
-    "n": 486
+    "wr": 51.9,
+    "n": 21
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "wraith-leggings",
+     "name": "Wraith Leggings",
+     "into": 61,
+     "usual": 41,
+     "wr": 49.7,
+     "n": 147,
+     "has": true,
+     "vs": "Gideon"
+    },
+    {
+     "slug": "amulet-of-chaos",
+     "name": "Amulet Of Chaos",
+     "into": 30,
+     "usual": 18,
+     "wr": 49.2,
+     "n": 59,
+     "has": false,
+     "vs": "Gideon"
+    }
+   ],
    "needs": [
     {
      "why": "they brought 2 more hard-CC abilities",
@@ -7797,52 +7768,8 @@
      "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "combustion",
-      "name": "Combustion",
-      "has": true
-     },
-     {
-      "slug": "tainted-scepter",
-      "name": "Tainted Scepter",
-      "has": false
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": true
-     }
-    ],
-    "wr": 56.4,
-    "n": 163
-   },
-   "coreVs": {
-    "vs": "Gideon",
-    "items": [
-     {
-      "slug": "combustion",
-      "name": "Combustion",
-      "has": true
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": true
-     },
-     {
-      "slug": "amulet-of-chaos",
-      "name": "Amulet Of Chaos",
-      "has": false
-     }
-    ],
-    "wr": 38.2,
-    "n": 34,
-    "pairN": 337,
-    "pairWr": 41.8,
-    "basis": "most played"
-   },
+   "core": null,
+   "coreVs": null,
    "built": [
     {
      "slug": "azure-core",
@@ -7862,12 +7789,7 @@
    "pid": "10edbf65-457d-48d0-9151-9df5b4fcb40a",
    "hero": "Steel",
    "role": "support",
-   "lane": {
-    "opp": "Sevarog",
-    "oppSlug": "sevarog",
-    "wr": 53,
-    "n": 201
-   },
+   "lane": null,
    "adapt": [],
    "needs": [
     {
@@ -7884,23 +7806,23 @@
    "core": {
     "items": [
      {
-      "slug": "fire-blossom",
-      "name": "Fire Blossom",
-      "has": true
-     },
-     {
-      "slug": "forticus",
-      "name": "Forticus",
+      "slug": "xenia",
+      "name": "Xenia",
       "has": false
      },
      {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
+      "slug": "dynamo",
+      "name": "Dynamo",
+      "has": false
+     },
+     {
+      "slug": "gaia-greaves",
+      "name": "Gaia Greaves",
       "has": false
      }
     ],
-    "wr": 63.9,
-    "n": 155
+    "wr": 71.2,
+    "n": 52
    },
    "coreVs": null,
    "built": [
@@ -7929,19 +7851,39 @@
    "lane": {
     "opp": "Khaimera",
     "oppSlug": "khaimera",
-    "wr": 49.5,
-    "n": 1003
+    "wr": 51.2,
+    "n": 65
    },
    "adapt": [
     {
      "slug": "tainted-scepter",
      "name": "Tainted Scepter",
-     "into": 32,
-     "usual": 24,
-     "wr": 53.5,
-     "n": 3080,
+     "into": 40,
+     "usual": 27,
+     "wr": 56.3,
+     "n": 135,
      "has": true,
      "vs": "Khaimera"
+    },
+    {
+     "slug": "magnify",
+     "name": "Magnify",
+     "into": 79,
+     "usual": 67,
+     "wr": 50.1,
+     "n": 371,
+     "has": true,
+     "vs": "Gideon"
+    },
+    {
+     "slug": "spirit-of-amir",
+     "name": "Spirit Of Amir",
+     "into": 38,
+     "usual": 30,
+     "wr": 52.1,
+     "n": 169,
+     "has": true,
+     "vs": "Gideon"
     }
    ],
    "needs": [
@@ -7961,27 +7903,7 @@
      "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "prophecy",
-      "name": "Prophecy",
-      "has": false
-     },
-     {
-      "slug": "orion",
-      "name": "Orion",
-      "has": false
-     },
-     {
-      "slug": "magnify",
-      "name": "Magnify",
-      "has": true
-     }
-    ],
-    "wr": 63.6,
-    "n": 214
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -8103,11 +8025,11 @@
      },
      "numbers": [],
      "field": {
-      "wr": 48.3,
-      "n": 13262,
-      "share": 59,
-      "base": 48.6,
-      "verdict": "level"
+      "wr": 52.4,
+      "n": 523,
+      "share": 60,
+      "base": 51.3,
+      "verdict": "above"
      },
      "plain": "Void Breach flies across the map, so you can snipe low targets or poke from very far away. Great for finishing fleeing enemies."
     },
@@ -8118,11 +8040,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 47.5,
-      "n": 3108,
-      "share": 14,
-      "base": 48.6,
-      "verdict": "below"
+      "wr": 54.7,
+      "n": 117,
+      "share": 13,
+      "base": 51.3,
+      "verdict": "above"
      },
      "plain": "Every spell cast boosts mana regen and your ability damage on heroes earns gold. Gideon casts a lot, so it fuels both his mana and items."
     },
@@ -8133,11 +8055,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 47.9,
-      "n": 2209,
-      "share": 71,
-      "base": 48.6,
-      "verdict": "level"
+      "wr": 50,
+      "n": 76,
+      "share": 65,
+      "base": 51.3,
+      "verdict": "below"
      },
      "plain": "Taking a river buff refills a potion and permanently adds magic power. Generic sustain and power; nothing special with the kit."
     },
@@ -8148,25 +8070,25 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 48.3,
-      "n": 1922,
-      "share": 62,
-      "base": 48.6,
-      "verdict": "level"
+      "wr": 54.2,
+      "n": 83,
+      "share": 71,
+      "base": 51.3,
+      "verdict": "above"
      },
      "plain": "More magic power while your mana is high. Gideon's mana pool is big, so open fights at full mana for your strongest Cosmic Rift and Black Hole."
     },
     {
      "kind": "crest",
      "name": "Soulbearer",
-     "text": "Anima:  Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
+     "text": "Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.1,
-      "n": 15514,
+      "wr": 52.6,
+      "n": 601,
       "share": 69,
-      "base": 48.6,
+      "base": 51.3,
       "verdict": "above"
      },
      "plain": "A shield plus magic healing and movement speed. Pop it before a fight to survive the dive and heal off your Cosmic Rift and Black Hole damage."
@@ -8208,16 +8130,13 @@
     "endGame": 76.1,
     "inFight": null
    },
-   "fedBy": [
-    "Astral Catalyst: Damage Dealt: Takedowns:"
-   ],
+   "fedBy": [],
    "ultPlus": [
     "Astral Catalyst (Ravenous): Hero Kills reduce your Ultimate Cooldown by 25%.• Hero Assists reduce your Ultimate Cooldown by 15%."
    ],
    "lines": [
     "Lead story: Damage well above normal. 2,252 hero damage a minute, more than 98% of Gideon mid players this patch (42% of the team's). The damage came from Combustion, Astral Catalyst, Caustica.",
     "Black Hole at rank 3: 105s base, about 76.1s by the end (28% shorter) from 38 ability haste: Azure Core 10, Astral Catalyst 20, Soulbearer 8.",
-    "24 takedowns (11 kills, 13 assists) fed: Astral Catalyst.",
     "Astral Catalyst (Ravenous): Hero Kills reduce your Ultimate Cooldown by 25%.• Hero Assists reduce your Ultimate Cooldown by 15%.",
     "Gideon dealt 67,562 hero damage, 42% of their team's, with +565 magical power from items.",
     "Penetration: Combustion 9, Wraith Leggings 11, Caustica ignores 35%; against Neon (level 15: about 44 magical armor, 9 after penetration; took 13,771 magical damage from heroes, 63% of all hero damage they took) and Aurora (level 15: about 55 magical armor, 16 after penetration; took 16,844 magical damage from heroes, 51% of all hero damage they took) that is about 33% and 34% more damage (estimate: percent penetration taken before flat).",
@@ -8226,19 +8145,19 @@
     "Caustica (item): On dealing Ability Damage to a Hero: While they are above 50% Health. For every point of Bonus Magical Armor they possess. Deal 0.2% more Damage.",
     "Wraith Leggings (item): Against Heroes below 40% Health: Abilities deal 12% bonus Magical Damage.",
     "Aion (Eternal): Casting a spell grants 1 Mana Regeneration for 8s (stacks 5x). Spells also grant gold equal to 6% of damage dealt to Enemy Heroes.",
-    "Sustain: Azure Core: On going below 40% Health: Gain a 100 (+12%) Shield for 5s.; Astral Catalyst: On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield.; Soulbearer: Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.; 3,906 healing recorded.",
+    "Sustain: Azure Core: On going below 40% Health: Gain a 100 (+10%) Shield for 5s.; Astral Catalyst: On damaging a Shielded Target: Deal 40% bonus Damage. Does not exceed the size of the Shield.; Soulbearer: Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.; 3,906 healing recorded.",
     "Lesson: Gideon's penetration cut through: Neon took about 33% more magical damage than their armor alone allows (estimate: at level 15 their armor was about 44, about 9 after 20 flat + 35% penetration).",
-    "Loadout augment Infinite Impact: Void Breach flies across the map, so you can snipe low targets or poke from very far away. Great for finishing fleeing enemies. (game text: Void Breach has infinite range.) (changes Void Breach, 6.5s cooldown with their haste) Field: 48.3% in 13262 games, 59% of picks, level the hero-role's 48.6%.",
-    "Loadout Eternal Aion: Every spell cast boosts mana regen and your ability damage on heroes earns gold. Gideon casts a lot, so it fuels both his mana and items. (game text: Casting a spell grants 1 Mana Regeneration for 8s (stacks 5x). Spells also grant gold equal to 6% of damage dealt to Enemy Heroes.) Field: 47.5% in 3108 games, 14% of picks, below the hero-role's 48.6%.",
-    "Loadout minor Bottomless Vial: Taking a river buff refills a potion and permanently adds magic power. Generic sustain and power; nothing special with the kit. (game text: Killing a River Buff restores a Potion charge and grants +5 Magical Power permanently.) Field: 47.9% in 2209 games, 71% of picks, level the hero-role's 48.6%.",
-    "Loadout minor Runic Focus: More magic power while your mana is high. Gideon's mana pool is big, so open fights at full mana for your strongest Cosmic Rift and Black Hole. (game text: Gain 0.2% increased Magical Power per 1% current Mana.) Field: 48.3% in 1922 games, 62% of picks, level the hero-role's 48.6%.",
-    "Loadout crest Soulbearer: A shield plus magic healing and movement speed. Pop it before a fight to survive the dive and heal off your Cosmic Rift and Black Hole damage. (game text: Anima:  Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.) Field: 51.1% in 15514 games, 69% of picks, above the hero-role's 48.6%.",
+    "Loadout augment Infinite Impact: Void Breach flies across the map, so you can snipe low targets or poke from very far away. Great for finishing fleeing enemies. (game text: Void Breach has infinite range.) (changes Void Breach, 6.5s cooldown with their haste) Field: 52.4% in 523 games, 60% of picks, above the hero-role's 51.3%.",
+    "Loadout Eternal Aion: Every spell cast boosts mana regen and your ability damage on heroes earns gold. Gideon casts a lot, so it fuels both his mana and items. (game text: Casting a spell grants 1 Mana Regeneration for 8s (stacks 5x). Spells also grant gold equal to 6% of damage dealt to Enemy Heroes.) Field: 54.7% in 117 games, 13% of picks, above the hero-role's 51.3%.",
+    "Loadout minor Bottomless Vial: Taking a river buff refills a potion and permanently adds magic power. Generic sustain and power; nothing special with the kit. (game text: Killing a River Buff restores a Potion charge and grants +5 Magical Power permanently.) Field: 50% in 76 games, 65% of picks, below the hero-role's 51.3%.",
+    "Loadout minor Runic Focus: More magic power while your mana is high. Gideon's mana pool is big, so open fights at full mana for your strongest Cosmic Rift and Black Hole. (game text: Gain 0.2% increased Magical Power per 1% current Mana.) Field: 54.2% in 83 games, 71% of picks, above the hero-role's 51.3%.",
+    "Loadout crest Soulbearer: A shield plus magic healing and movement speed. Pop it before a fight to survive the dive and heal off your Cosmic Rift and Black Hole damage. (game text: Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.) Field: 52.6% in 601 games, 69% of picks, above the hero-role's 51.3%.",
     "Stack (Kept alive in fights): 5 effects on one trigger: Azure Core, Astral Catalyst, Caustica, Soulbearer, Aion. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every ability hit set off): 3 effects on one trigger: Combustion, Caustica, Wraith Leggings. Gideon has 3 damaging abilities (Void Breach, Cosmic Rift, Black Hole hit an area, so one cast sets them off on several heroes), and 38 ability haste brought them back 28% sooner: more casts, more triggers.",
     "Stack (Finishing damage on low-health targets): 2 effects on one trigger: Azure Core, Wraith Leggings. Once a fight started going their way, these finished it.",
     "The Eternal was part of it: Aion (Bottomless Vial + Runic Focus) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 0 of the 4 players Gideon killed built magical armor. Anti-heal on Steel, Aurora. We killed Gideon 2 times.",
-    "Copy it? Aion (Bottomless Vial + Runic Focus): 48.4% in 1,534 Gideon midlane games, level with the hero's 48.6%. A standard setup: what made it work was this game, not a secret build."
+    "Copy it? Aion: 54.7% in 117 Gideon midlane games, above the hero's 51.3%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
@@ -8473,7 +8392,7 @@
        {
         "name": "Azure Core",
         "kind": "item",
-        "how": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+        "how": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
        },
        {
         "name": "Astral Catalyst",
@@ -8483,7 +8402,7 @@
        {
         "name": "Soulbearer",
         "kind": "item",
-        "how": "Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+        "how": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
        }
       ],
       "healing": 3906
@@ -8517,7 +8436,7 @@
       },
       "dp10": {
        "value": 0.67,
-       "pct": 21
+       "pct": 17
       },
       "gpm": {
        "value": 763.03,
@@ -8525,14 +8444,14 @@
       },
       "hpm": {
        "value": 130.2,
-       "pct": 93
+       "pct": 94
       },
       "mpm": {
        "value": 469.6,
-       "pct": 42
+       "pct": 50
       }
      },
-     "normN": 7035
+     "normN": 873
     },
     "worked": {
      "stacks": [
@@ -8543,7 +8462,7 @@
         {
          "name": "Azure Core",
          "kind": "item",
-         "text": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+         "text": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
         },
         {
          "name": "Astral Catalyst",
@@ -8558,7 +8477,7 @@
         {
          "name": "Soulbearer",
          "kind": "crest",
-         "text": "Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+         "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
         },
         {
          "name": "Aion",
@@ -8597,7 +8516,7 @@
         {
          "name": "Azure Core",
          "kind": "item",
-         "text": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+         "text": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
         },
         {
          "name": "Wraith Leggings",
@@ -8624,8 +8543,8 @@
       }
      ],
      "copy": {
-      "verdict": "standard",
-      "text": "Aion (Bottomless Vial + Runic Focus): 48.4% in 1,534 Gideon midlane games, level with the hero's 48.6%. A standard setup: what made it work was this game, not a secret build."
+      "verdict": "proven",
+      "text": "Aion: 54.7% in 117 Gideon midlane games, above the hero's 51.3%. Proven this patch: worth copying."
      }
     },
     "loadout": [
@@ -8642,11 +8561,11 @@
       },
       "numbers": [],
       "field": {
-       "wr": 48.3,
-       "n": 13262,
-       "share": 59,
-       "base": 48.6,
-       "verdict": "level"
+       "wr": 52.4,
+       "n": 523,
+       "share": 60,
+       "base": 51.3,
+       "verdict": "above"
       },
       "plain": "Void Breach flies across the map, so you can snipe low targets or poke from very far away. Great for finishing fleeing enemies."
      },
@@ -8657,11 +8576,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 47.5,
-       "n": 3108,
-       "share": 14,
-       "base": 48.6,
-       "verdict": "below"
+       "wr": 54.7,
+       "n": 117,
+       "share": 13,
+       "base": 51.3,
+       "verdict": "above"
       },
       "plain": "Every spell cast boosts mana regen and your ability damage on heroes earns gold. Gideon casts a lot, so it fuels both his mana and items."
      },
@@ -8672,11 +8591,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 47.9,
-       "n": 2209,
-       "share": 71,
-       "base": 48.6,
-       "verdict": "level"
+       "wr": 50,
+       "n": 76,
+       "share": 65,
+       "base": 51.3,
+       "verdict": "below"
       },
       "plain": "Taking a river buff refills a potion and permanently adds magic power. Generic sustain and power; nothing special with the kit."
      },
@@ -8687,25 +8606,25 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 48.3,
-       "n": 1922,
-       "share": 62,
-       "base": 48.6,
-       "verdict": "level"
+       "wr": 54.2,
+       "n": 83,
+       "share": 71,
+       "base": 51.3,
+       "verdict": "above"
       },
       "plain": "More magic power while your mana is high. Gideon's mana pool is big, so open fights at full mana for your strongest Cosmic Rift and Black Hole."
      },
      {
       "kind": "crest",
       "name": "Soulbearer",
-      "text": "Anima:  Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
+      "text": "Anima:  Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s.",
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.1,
-       "n": 15514,
+       "wr": 52.6,
+       "n": 601,
        "share": 69,
-       "base": 48.6,
+       "base": 51.3,
        "verdict": "above"
       },
       "plain": "A shield plus magic healing and movement speed. Pop it before a fight to survive the dive and heal off your Cosmic Rift and Black Hole damage."
@@ -8907,7 +8826,7 @@
       {
        "name": "Azure Core",
        "kind": "item",
-       "how": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+       "how": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
       },
       {
        "name": "Astral Catalyst",
@@ -8917,7 +8836,7 @@
       {
        "name": "Soulbearer",
        "kind": "item",
-       "how": "Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+       "how": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
       }
      ],
      "healing": 3906
@@ -8950,7 +8869,7 @@
      },
      "dp10": {
       "value": 0.67,
-      "pct": 21
+      "pct": 17
      },
      "gpm": {
       "value": 763.03,
@@ -8958,14 +8877,14 @@
      },
      "hpm": {
       "value": 130.2,
-      "pct": 93
+      "pct": 94
      },
      "mpm": {
       "value": 469.6,
-      "pct": 42
+      "pct": 50
      }
     },
-    "normN": 7035
+    "normN": 873
    },
    "worked": {
     "stacks": [
@@ -8976,7 +8895,7 @@
        {
         "name": "Azure Core",
         "kind": "item",
-        "text": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+        "text": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
        },
        {
         "name": "Astral Catalyst",
@@ -8991,7 +8910,7 @@
        {
         "name": "Soulbearer",
         "kind": "crest",
-        "text": "Gain a 100 (+35) (+6%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
+        "text": "Gain a 80 (+30) (+5%) Shield for 8s. Gain 20% Magical Lifesteal and 10% Movement Speed for 8s."
        },
        {
         "name": "Aion",
@@ -9030,7 +8949,7 @@
        {
         "name": "Azure Core",
         "kind": "item",
-        "text": "On going below 40% Health: Gain a 100 (+12%) Shield for 5s."
+        "text": "On going below 40% Health: Gain a 100 (+10%) Shield for 5s."
        },
        {
         "name": "Wraith Leggings",
@@ -9057,8 +8976,8 @@
      }
     ],
     "copy": {
-     "verdict": "standard",
-     "text": "Aion (Bottomless Vial + Runic Focus): 48.4% in 1,534 Gideon midlane games, level with the hero's 48.6%. A standard setup: what made it work was this game, not a secret build."
+     "verdict": "proven",
+     "text": "Aion: 54.7% in 117 Gideon midlane games, above the hero's 51.3%. Proven this patch: worth copying."
     }
    },
    "us": false,
@@ -9067,7 +8986,7 @@
     "nemesis",
     "standout"
    ],
-   "score": 2.15
+   "score": 2.2
   },
   "crunch": {
    "hero": "Crunch",
@@ -9087,10 +9006,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 48.7,
-      "n": 9226,
-      "share": 87,
-      "base": 48.5,
+      "wr": 45.5,
+      "n": 369,
+      "share": 88,
+      "base": 46.4,
       "verdict": "level"
      },
      "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -9102,11 +9021,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 48.4,
-      "n": 1156,
-      "share": 11,
-      "base": 48.5,
-      "verdict": "level"
+      "wr": 51.6,
+      "n": 31,
+      "share": 7,
+      "base": 46.4,
+      "verdict": "above"
      },
      "plain": "Every ability you cast weakens the damage of nearby enemy heroes, stacking up to 3 times. Crunch casts nonstop in melee range, so he keeps it stacked."
     },
@@ -9116,13 +9035,7 @@
      "text": "Casting an ability restores 2.5% of your Missing Health and Missing Mana over 3s (1 tick on cast, then 3 once a second).",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 47.6,
-      "n": 780,
-      "share": 67,
-      "base": 48.5,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Every ability cast restores some missing health and mana. Crunch casts nonstop, so it is steady sustain through a fight."
     },
     {
@@ -9131,13 +9044,7 @@
      "text": "Pilow additionally increases damage enemies take by 1.5% per stack.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 48.2,
-      "n": 958,
-      "share": 83,
-      "base": 48.5,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Your Pilow stacks also make enemies take more damage, so Crunch's ability spam both weakens them and softens them up for your team."
     },
     {
@@ -9147,11 +9054,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.1,
-      "n": 2884,
+      "wr": 45,
+      "n": 111,
       "share": 27,
-      "base": 48.5,
-      "verdict": "above"
+      "base": 46.4,
+      "verdict": "below"
      },
      "plain": "Drop an ice sheet where you dive in: allies on it gain power and speed, enemies on it are slowed. Use it when your team follows you into a fight."
     }
@@ -9195,10 +9102,10 @@
    "fedBy": [],
    "ultPlus": [],
    "lines": [
-    "Lead story: Healed through fights. 538 healing a minute, more than 90% of Crunch offlane players this patch.",
+    "Lead story: Healed through fights. 538 healing a minute, more than 92% of Crunch offlane players this patch.",
     "Re-Crunch at rank 3: 20s base, about 13.3s by the end (34% shorter) from 50 ability haste: Mutilator 15, Augmentation 20, Earthshaker 15.",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
-    "Crunch dealt 35,155 hero damage, 22% of their team's, with +177 physical power from items.",
+    "Crunch dealt 35,155 hero damage, 22% of their team's, with +182 physical power from items.",
     "Mutilator (item): On Successsful Basic Attacks: Deal 1% of their Max Health as Damage.",
     "Augmentation (item): On Ability Cast: Empower your next Basic Attack within 4s. Deal (+90% Base Physical Power) Damage On-Hit.",
     "Earthshaker (item): On dealing damage to Heroes or Monsters: Increase your Ability Damage dealt by 1.25% for 3s. Stacks up to 10 times. Melee Heroes gain Stacks twice as fast.",
@@ -9207,17 +9114,17 @@
     "Combo Crunch (augment): Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.",
     "Sustain: 16% omnivamp; Salvation: On going below 30% Health: Gain a (+25%) Shield for 6s. Reduced to 50% Effectiveness for Ranged Heroes. Gain 10% Omnivamp for 6s.; 16,134 healing recorded.",
     "Toughness: +1000 health, +25% tenacity; took 49,435 damage, mitigated 30,441, died 7 times.",
-    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 48.7% in 9226 games, 87% of picks, level the hero-role's 48.5%.",
-    "Loadout Eternal Pilow: Every ability you cast weakens the damage of nearby enemy heroes, stacking up to 3 times. Crunch casts nonstop in melee range, so he keeps it stacked. (game text: Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.) Field: 48.4% in 1156 games, 11% of picks, level the hero-role's 48.5%.",
-    "Loadout minor Harmonic Currents: Every ability cast restores some missing health and mana. Crunch casts nonstop, so it is steady sustain through a fight. (game text: Casting an ability restores 2.5% of your Missing Health and Missing Mana over 3s (1 tick on cast, then 3 once a second).) Field: 47.6% in 780 games, 67% of picks, level the hero-role's 48.5%.",
-    "Loadout minor Neurotoxin: Your Pilow stacks also make enemies take more damage, so Crunch's ability spam both weakens them and softens them up for your team. (game text: Pilow additionally increases damage enemies take by 1.5% per stack.) Field: 48.2% in 958 games, 83% of picks, level the hero-role's 48.5%.",
-    "Loadout crest Iceskorn Talons: Drop an ice sheet where you dive in: allies on it gain power and speed, enemies on it are slowed. Use it when your team follows you into a fight. (game text: Glacial Colosseum:  Create an Ice Sheet around you for 8s. Allies on the sheet gain 12% Physical Power for 3s. They also gain 12% Movement Speed for 3s. Enemy Units on the sheet are Slowed by 10%.) Field: 51.1% in 2884 games, 27% of picks, above the hero-role's 48.5%.",
+    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 45.5% in 369 games, 88% of picks, level the hero-role's 46.4%.",
+    "Loadout Eternal Pilow: Every ability you cast weakens the damage of nearby enemy heroes, stacking up to 3 times. Crunch casts nonstop in melee range, so he keeps it stacked. (game text: Decrease your size by 10%. Upon casting an ability, nearby enemy Heroes within 600 units are debuffed, dealing 4% decreased damage for 3.5s, stacking up to 3 times.) Field: 51.6% in 31 games, 7% of picks, above the hero-role's 46.4%.",
+    "Loadout minor Harmonic Currents: Every ability cast restores some missing health and mana. Crunch casts nonstop, so it is steady sustain through a fight. (game text: Casting an ability restores 2.5% of your Missing Health and Missing Mana over 3s (1 tick on cast, then 3 once a second).)",
+    "Loadout minor Neurotoxin: Your Pilow stacks also make enemies take more damage, so Crunch's ability spam both weakens them and softens them up for your team. (game text: Pilow additionally increases damage enemies take by 1.5% per stack.)",
+    "Loadout crest Iceskorn Talons: Drop an ice sheet where you dive in: allies on it gain power and speed, enemies on it are slowed. Use it when your team follows you into a fight. (game text: Glacial Colosseum:  Create an Ice Sheet around you for 8s. Allies on the sheet gain 12% Physical Power for 3s. They also gain 12% Movement Speed for 3s. Enemy Units on the sheet are Slowed by 10%.) Field: 45% in 111 games, 27% of picks, below the hero-role's 46.4%.",
     "Stack (Healing off the damage): 3 effects on one trigger: Mutilator, Salvation, Iceskorn Talons.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Mutilator, Earthshaker. Crunch has 3 damaging abilities (Forward Crunch, Left Crunch, Right Crunch hit an area, so one cast sets them off on several heroes), and 50 ability haste brought them back 33% sooner: more casts, more triggers.",
     "Stack (Every basic attack set off): 2 effects on one trigger: Mutilator, Augmentation.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Mutilator, Salvation. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Countered? 2 of the 5 players Crunch killed built physical armor (Terra, Steel). Anti-heal on Steel, Aurora. We killed Crunch 7 times.",
-    "Copy it? Pilow (Harmonic Currents + Neurotoxin): 47.9% in 655 Crunch offlane games, level with the hero's 48.5%. A standard setup: what made it work was this game, not a secret build."
+    "Copy it? Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": {
@@ -9259,7 +9166,7 @@
     "extras": [],
     "power": {
      "type": "physical",
-     "power": 177,
+     "power": 182,
      "pen": {
       "flat": 0,
       "pct": 0,
@@ -9397,7 +9304,7 @@
        "slug": "earthshaker",
        "name": "Earthshaker",
        "kind": "item",
-       "power": 45,
+       "power": 50,
        "pen": 0,
        "penPct": 0,
        "effects": [
@@ -9455,7 +9362,7 @@
      "lead": {
       "id": "sustain",
       "title": "Healed through fights",
-      "text": "538 healing a minute, more than 90% of Crunch offlane players this patch. It came from Mutilator, Salvation, Iceskorn Talons."
+      "text": "538 healing a minute, more than 92% of Crunch offlane players this patch. It came from Mutilator, Salvation, Iceskorn Talons."
      },
      "tabs": [
       "alive",
@@ -9465,15 +9372,15 @@
      "vsNorm": {
       "dpm": {
        "value": 1171.83,
-       "pct": 81
+       "pct": 87
       },
       "share": {
        "value": 0.22,
-       "pct": 48
+       "pct": 50
       },
       "kp": {
        "value": 0.5,
-       "pct": 88
+       "pct": 90
       },
       "dp10": {
        "value": 2.33,
@@ -9481,18 +9388,18 @@
       },
       "gpm": {
        "value": 524.63,
-       "pct": 68
+       "pct": 76
       },
       "hpm": {
        "value": 537.8,
-       "pct": 90
+       "pct": 92
       },
       "mpm": {
        "value": 1014.7,
-       "pct": 49
+       "pct": 55
       }
      },
-     "normN": 3316
+     "normN": 418
     },
     "worked": {
      "stacks": [
@@ -9525,7 +9432,7 @@
         {
          "name": "Mutilator",
          "kind": "item",
-         "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+         "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
         },
         {
          "name": "Earthshaker",
@@ -9586,8 +9493,8 @@
       }
      ],
      "copy": {
-      "verdict": "standard",
-      "text": "Pilow (Harmonic Currents + Neurotoxin): 47.9% in 655 Crunch offlane games, level with the hero's 48.5%. A standard setup: what made it work was this game, not a secret build."
+      "verdict": "unknown",
+      "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
@@ -9604,10 +9511,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 48.7,
-       "n": 9226,
-       "share": 87,
-       "base": 48.5,
+       "wr": 45.5,
+       "n": 369,
+       "share": 88,
+       "base": 46.4,
        "verdict": "level"
       },
       "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -9619,11 +9526,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 48.4,
-       "n": 1156,
-       "share": 11,
-       "base": 48.5,
-       "verdict": "level"
+       "wr": 51.6,
+       "n": 31,
+       "share": 7,
+       "base": 46.4,
+       "verdict": "above"
       },
       "plain": "Every ability you cast weakens the damage of nearby enemy heroes, stacking up to 3 times. Crunch casts nonstop in melee range, so he keeps it stacked."
      },
@@ -9633,13 +9540,7 @@
       "text": "Casting an ability restores 2.5% of your Missing Health and Missing Mana over 3s (1 tick on cast, then 3 once a second).",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 47.6,
-       "n": 780,
-       "share": 67,
-       "base": 48.5,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Every ability cast restores some missing health and mana. Crunch casts nonstop, so it is steady sustain through a fight."
      },
      {
@@ -9648,13 +9549,7 @@
       "text": "Pilow additionally increases damage enemies take by 1.5% per stack.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 48.2,
-       "n": 958,
-       "share": 83,
-       "base": 48.5,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Your Pilow stacks also make enemies take more damage, so Crunch's ability spam both weakens them and softens them up for your team."
      },
      {
@@ -9664,11 +9559,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.1,
-       "n": 2884,
+       "wr": 45,
+       "n": 111,
        "share": 27,
-       "base": 48.5,
-       "verdict": "above"
+       "base": 46.4,
+       "verdict": "below"
       },
       "plain": "Drop an ice sheet where you dive in: allies on it gain power and speed, enemies on it are slowed. Use it when your team follows you into a fight."
      }
@@ -9676,7 +9571,7 @@
    },
    "power": {
     "type": "physical",
-    "power": 177,
+    "power": 182,
     "pen": {
      "flat": 0,
      "pct": 0,
@@ -9814,7 +9709,7 @@
       "slug": "earthshaker",
       "name": "Earthshaker",
       "kind": "item",
-      "power": 45,
+      "power": 50,
       "pen": 0,
       "penPct": 0,
       "effects": [
@@ -9871,7 +9766,7 @@
     "lead": {
      "id": "sustain",
      "title": "Healed through fights",
-     "text": "538 healing a minute, more than 90% of Crunch offlane players this patch. It came from Mutilator, Salvation, Iceskorn Talons."
+     "text": "538 healing a minute, more than 92% of Crunch offlane players this patch. It came from Mutilator, Salvation, Iceskorn Talons."
     },
     "tabs": [
      "alive",
@@ -9881,15 +9776,15 @@
     "vsNorm": {
      "dpm": {
       "value": 1171.83,
-      "pct": 81
+      "pct": 87
      },
      "share": {
       "value": 0.22,
-      "pct": 48
+      "pct": 50
      },
      "kp": {
       "value": 0.5,
-      "pct": 88
+      "pct": 90
      },
      "dp10": {
       "value": 2.33,
@@ -9897,18 +9792,18 @@
      },
      "gpm": {
       "value": 524.63,
-      "pct": 68
+      "pct": 76
      },
      "hpm": {
       "value": 537.8,
-      "pct": 90
+      "pct": 92
      },
      "mpm": {
       "value": 1014.7,
-      "pct": 49
+      "pct": 55
      }
     },
-    "normN": 3316
+    "normN": 418
    },
    "worked": {
     "stacks": [
@@ -9941,7 +9836,7 @@
        {
         "name": "Mutilator",
         "kind": "item",
-        "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+        "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
        },
        {
         "name": "Earthshaker",
@@ -10002,8 +9897,8 @@
      }
     ],
     "copy": {
-     "verdict": "standard",
-     "text": "Pilow (Harmonic Currents + Neurotoxin): 47.9% in 655 Crunch offlane games, level with the hero's 48.5%. A standard setup: what made it work was this game, not a secret build."
+     "verdict": "unknown",
+     "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": false,
@@ -10030,10 +9925,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 51.7,
-      "n": 27439,
-      "share": 88,
-      "base": 51.5,
+      "wr": 57.1,
+      "n": 794,
+      "share": 89,
+      "base": 56.6,
       "verdict": "level"
      },
      "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
@@ -10045,11 +9940,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.4,
-      "n": 20345,
-      "share": 66,
-      "base": 51.5,
-      "verdict": "level"
+      "wr": 58.2,
+      "n": 510,
+      "share": 57,
+      "base": 56.6,
+      "verdict": "above"
      },
      "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
     },
@@ -10059,13 +9954,7 @@
      "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 51.6,
-      "n": 18561,
-      "share": 91,
-      "base": 51.5,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
     },
     {
@@ -10075,11 +9964,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.4,
-      "n": 17642,
-      "share": 87,
-      "base": 51.5,
-      "verdict": "level"
+      "wr": 60.5,
+      "n": 430,
+      "share": 92,
+      "base": 56.6,
+      "verdict": "above"
      },
      "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
     },
@@ -10090,11 +9979,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.9,
-      "n": 13066,
-      "share": 42,
-      "base": 51.5,
-      "verdict": "level"
+      "wr": 53.8,
+      "n": 355,
+      "share": 40,
+      "base": 56.6,
+      "verdict": "below"
      },
      "plain": "Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward."
     }
@@ -10142,15 +10031,15 @@
     "Heavy Metal (augment): Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.",
     "Sustain: Sanctification: Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity.; 9,907 healing recorded.",
     "Toughness: +1820 health, +120 physical armor, +45% tenacity; took 56,130 damage, mitigated 54,965, died 3 times.",
-    "Loadout augment Heavy Metal: Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch. (game text: Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.) (changes Shield Bash, 6.4s cooldown with their haste) Field: 51.7% in 27439 games, 88% of picks, level the hero-role's 51.5%.",
-    "Loadout Eternal Krix: Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health. (game text: Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.) Field: 51.4% in 20345 games, 66% of picks, level the hero-role's 51.5%.",
-    "Loadout minor Regenerative Tissue: After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base. (game text: After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.) Field: 51.6% in 18561 games, 91% of picks, level the hero-role's 51.5%.",
-    "Loadout minor Cannibalism: Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise. (game text: Takedowns permanently increase your Maximum Health by 25.) Field: 51.4% in 17642 games, 87% of picks, level the hero-role's 51.5%.",
-    "Loadout crest Sanctification: Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 51.9% in 13066 games, 42% of picks, level the hero-role's 51.5%.",
+    "Loadout augment Heavy Metal: Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch. (game text: Heavy Punches and Shield Bash deal Bonus Magical Damage On-Hit equal to 10% of your Total Physical Armor and Magical Armor.) (changes Shield Bash, 6.4s cooldown with their haste) Field: 57.1% in 794 games, 89% of picks, level the hero-role's 56.6%.",
+    "Loadout Eternal Krix: Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health. (game text: Gain 5% (+1% per Level) increased Maximum Health, and bonus size equal to 0.5% of your Maximum Health.) Field: 58.2% in 510 games, 57% of picks, above the hero-role's 56.6%.",
+    "Loadout minor Regenerative Tissue: After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base. (game text: After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.)",
+    "Loadout minor Cannibalism: Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise. (game text: Takedowns permanently increase your Maximum Health by 25.) Field: 60.5% in 430 games, 92% of picks, above the hero-role's 56.6%.",
+    "Loadout crest Sanctification: Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward. (game text: Safeguard:  Grants yourself and nearby Heroes a 150 (+8%) Shield for 3s. While the Shield holds, Heroes gain 50% Tenacity. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 53.8% in 355 games, 40% of picks, below the hero-role's 56.6%.",
     "Stack (Kept alive in fights): 6 effects on one trigger: Raiment of Renewal, Sanctification, Krix, Regenerative Tissue, Cannibalism, Heavy Metal. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "The Eternal was part of it: Krix (Regenerative Tissue + Cannibalism) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 0 of the 3 players Steel killed built magical armor. Anti-heal on Sevarog. We killed Steel 3 times.",
-    "Copy it? Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+    "Copy it? Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
@@ -10365,22 +10254,22 @@
       },
       "dp10": {
        "value": 1,
-       "pct": 32
+       "pct": 31
       },
       "gpm": {
        "value": 434.47,
-       "pct": 74
+       "pct": 88
       },
       "hpm": {
        "value": 330.23,
-       "pct": 92
+       "pct": 98
       },
       "mpm": {
        "value": 1832.17,
-       "pct": 77
+       "pct": 89
       }
      },
-     "normN": 9099
+     "normN": 888
     },
     "worked": {
      "stacks": [
@@ -10438,8 +10327,8 @@
       }
      ],
      "copy": {
-      "verdict": "standard",
-      "text": "Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+      "verdict": "proven",
+      "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
      }
     },
     "loadout": [
@@ -10456,10 +10345,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 51.7,
-       "n": 27439,
-       "share": 88,
-       "base": 51.5,
+       "wr": 57.1,
+       "n": 794,
+       "share": 89,
+       "base": 56.6,
        "verdict": "level"
       },
       "plain": "Heavy punches and Shield Bash deal extra magic damage based on his armor, so the tankier Steel builds, the harder they hit. Alternate attacks to reach the heavy punch."
@@ -10471,11 +10360,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.4,
-       "n": 20345,
-       "share": 66,
-       "base": 51.5,
-       "verdict": "level"
+       "wr": 58.2,
+       "n": 510,
+       "share": 57,
+       "base": 56.6,
+       "verdict": "above"
       },
       "plain": "Plain bonus maximum health that grows each level. It also makes his passive Cybernetic Shell shield bigger, since that shield scales with his max health."
      },
@@ -10485,13 +10374,7 @@
       "text": "After 8s without taking Hero damage, regenerate 0.2/0.4/0.7/1% Max Health per second at Levels 1/6/11/16.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 51.6,
-       "n": 18561,
-       "share": 91,
-       "base": 51.5,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "After 8s without hero damage he slowly regenerates health. Safe recovery between lane trades without going back to base."
      },
      {
@@ -10501,11 +10384,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.4,
-       "n": 17642,
-       "share": 87,
-       "base": 51.5,
-       "verdict": "level"
+       "wr": 60.5,
+       "n": 430,
+       "share": 92,
+       "base": 56.6,
+       "verdict": "above"
       },
       "plain": "Each takedown permanently adds a little max health, which also grows his passive shield. Generic tankiness otherwise."
      },
@@ -10516,11 +10399,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.9,
-       "n": 13066,
-       "share": 42,
-       "base": 51.5,
-       "verdict": "level"
+       "wr": 53.8,
+       "n": 355,
+       "share": 40,
+       "base": 56.6,
+       "verdict": "below"
       },
       "plain": "Shields Steel and nearby allies, and while the shield holds, stuns and slows on them wear off faster. Pop it as he Bull Rushes in so the team follows safely. Also adds an extra ward."
      }
@@ -10700,22 +10583,22 @@
      },
      "dp10": {
       "value": 1,
-      "pct": 32
+      "pct": 31
      },
      "gpm": {
       "value": 434.47,
-      "pct": 74
+      "pct": 88
      },
      "hpm": {
       "value": 330.23,
-      "pct": 92
+      "pct": 98
      },
      "mpm": {
       "value": 1832.17,
-      "pct": 77
+      "pct": 89
      }
     },
-    "normN": 9099
+    "normN": 888
    },
    "worked": {
     "stacks": [
@@ -10773,15 +10656,15 @@
      }
     ],
     "copy": {
-     "verdict": "standard",
-     "text": "Krix (Regenerative Tissue + Cannibalism): 51.6% in 16,390 Steel support games, level with the hero's 51.5%. A standard setup: what made it work was this game, not a secret build."
+     "verdict": "proven",
+     "text": "Krix: 58.2% in 510 Steel support games, above the hero's 56.6%. Proven this patch: worth copying."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.68
+   "score": 0.69
   }
  },
  "streamMatch": {
@@ -11478,16 +11361,16 @@
   },
   "field": {
    "us": {
-    "wr": 50.5,
-    "n": 16612,
+    "wr": 49.9,
+    "n": 2383,
     "band": "40-50% magical"
    },
    "them": {
-    "wr": 46.7,
-    "n": 11162,
+    "wr": 50,
+    "n": 1802,
     "band": "50-60% magical"
    },
-   "best": "20-30% magical (52.9% win)"
+   "best": "30-40% magical (52.1% win)"
   }
  }
 }

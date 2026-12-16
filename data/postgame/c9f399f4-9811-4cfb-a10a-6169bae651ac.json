@@ -7449,8 +7449,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -7531,10 +7531,10 @@
    "style": "mixed",
    "shape": "1t1d",
    "shapeWr": {
-    "n": 54954,
-    "w": 27817,
-    "wr": 50.6,
-    "ci95": 0.4
+    "n": 817,
+    "w": 386,
+    "wr": 47.2,
+    "ci95": 3.4
    }
   },
   "them": {
@@ -7617,10 +7617,10 @@
    "style": "mixed",
    "shape": "1t1d",
    "shapeWr": {
-    "n": 54954,
-    "w": 27817,
-    "wr": 50.6,
-    "ci95": 0.4
+    "n": 817,
+    "w": 386,
+    "wr": 47.2,
+    "ci95": 3.4
    }
   },
   "tankEdge": {
@@ -7664,7 +7664,7 @@
    }
   ],
   "swap": null,
-  "summary": "Draft: 1 tank, 1 diver vs their 1 tank, 1 diver. In 1.18 ranked, our shape won 50.6% and theirs 50.6%."
+  "summary": "Draft: 1 tank, 1 diver vs their 1 tank, 1 diver. In 1.19 ranked, our shape won 47.2% and theirs 47.2%."
  },
  "kitRead": {
   "cc": {
@@ -7998,7 +7998,91 @@
    "hero": "Sparrow",
    "slug": "sparrow",
    "takedowns": 25,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Inner Fury",
+     "text": "Inner Fire now releases a fan of 5 arrows, has 8% more range, and fires 2 more volleys.",
+     "ability": {
+      "name": "Inner Fire",
+      "key": "R",
+      "what": "Unleash a barrage of fanned arrows, firing 12/14/16 volleys over 3.5s.",
+      "cd": 105,
+      "cdHaste": 105
+     },
+     "numbers": [],
+     "field": {
+      "wr": 47.7,
+      "n": 419,
+      "share": 30,
+      "base": 51.4,
+      "verdict": "below"
+     },
+     "plain": "Inner Fire fires a wider spread, reaches farther and lasts longer, so more arrows land on grouped enemies. Best in teamfights where she can channel it from safety."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Weald",
+     "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.",
+     "ability": null,
+     "numbers": [
+      "7 + 1 a level: 25 at level 18"
+     ],
+     "field": {
+      "wr": 52.8,
+      "n": 776,
+      "share": 55,
+      "base": 51.4,
+      "verdict": "above"
+     },
+     "plain": "Hitting a hero below 30% health fires missiles that pass through walls, with more missiles from bonus attack speed, which she builds a lot of. Helps finish low enemies running away."
+    },
+    {
+     "kind": "minor",
+     "name": "Forage",
+     "text": "Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.1,
+      "n": 539,
+      "share": 69,
+      "base": 51.4,
+      "verdict": "level"
+     },
+     "plain": "Extra gold and experience from every minion and monster kill. Generic farming boost, nothing special with her kit."
+    },
+    {
+     "kind": "minor",
+     "name": "Wind-Rider",
+     "text": "Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 52.6,
+      "n": 574,
+      "share": 74,
+      "base": 51.4,
+      "verdict": "above"
+     },
+     "plain": "Leaving stealth after Heightened Senses gives extra attack speed on top of what the ability already grants, so that damage window hits even faster."
+    },
+    {
+     "kind": "crest",
+     "name": "Eviscerator",
+     "text": "Rending Strikes:  Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 49.5,
+      "n": 576,
+      "share": 41,
+      "base": 51.4,
+      "verdict": "below"
+     },
+     "plain": "Activate for faster attacks, healing off damage and bonus damage on basic attacks. Pop it with Heightened Senses to stack Relentless very quickly."
+    }
+   ],
    "haste": {
     "sources": [],
     "total": 0,
@@ -8009,7 +8093,7 @@
     "name": "Inner Fire",
     "base": 105,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 105,
     "inFight": null
    },
@@ -8017,25 +8101,35 @@
    "ultPlus": [],
    "lines": [
     "Lead story: Damage well above normal. 1,898 hero damage a minute, more than 98% of Sparrow carry players this patch (42% of the team's). The damage came from Sky Splitter, Onixian Quiver, Tainted Rounds.",
-    "Sparrow dealt 68,322 hero damage, 42% of their team's, with +160 physical power from items.",
-    "Penetration: Vanquisher 12; against Skylar (level 17 estimated: about 103 physical armor, 91 after penetration) and Crunch (level 17 estimated: about 184 physical armor, 172 after penetration) that is about 6% and 4% more damage (estimate: percent penetration taken before flat).",
+    "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
+    "Sparrow dealt 68,322 hero damage, 42% of their team's, with +172 physical power from items.",
+    "Penetration: Vanquisher 12; against Skylar (level 17: about 103 physical armor, 91 after penetration; took 14,626 physical damage from heroes, 62% of all hero damage they took) and Crunch (level 17: about 184 physical armor, 172 after penetration; took 16,108 physical damage from heroes, 42% of all hero damage they took) that is about 6% and 4% more damage (estimate: percent penetration taken before flat).",
     "Sky Splitter (item): On Successful Basic Attacks: Deal 5% of Target's Current Health as Damage On-Hit. Reduced to 3.5% for Ranged Heroes. Minimum of 12 Damage.",
     "Onixian Quiver (item): On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal.",
     "Onixian Quiver (item): On Melee Heroes only: Increase your Total Critical Strike Chance by 25%. Gain 1% Damage Mitigation for every 10% Missing Health.",
     "Tainted Rounds (item): On Successful Basic Attacks: Reduce the Target's Healing by 45% for 3s. Deal (+10%) (+20%) Damage On-Hit. Increases by up to 100% as the Target's Health decreases.",
     "Storm Breaker (item): While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets.",
-    "Sustain: 14% lifesteal; 1,768 healing recorded.",
-    "Stack (Every basic attack set off): 4 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker.",
-    "Stack (Healing off the damage): 2 effects on one trigger: Sky Splitter, Onixian Quiver.",
+    "Eviscerator (crest): Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s.",
+    "Weald (Eternal): Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage.",
+    "Sustain: 14% lifesteal; 7% omnivamp; 1,768 healing recorded.",
+    "Loadout augment Inner Fury: Inner Fire fires a wider spread, reaches farther and lasts longer, so more arrows land on grouped enemies. Best in teamfights where she can channel it from safety. (game text: Inner Fire now releases a fan of 5 arrows, has 8% more range, and fires 2 more volleys.) (changes Inner Fire, 105s cooldown with their haste) Field: 47.7% in 419 games, 30% of picks, below the hero-role's 51.4%.",
+    "Loadout Eternal Weald: Hitting a hero below 30% health fires missiles that pass through walls, with more missiles from bonus attack speed, which she builds a lot of. Helps finish low enemies running away. (game text: Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.) [7 + 1 a level: 25 at level 18] Field: 52.8% in 776 games, 55% of picks, above the hero-role's 51.4%.",
+    "Loadout minor Forage: Extra gold and experience from every minion and monster kill. Generic farming boost, nothing special with her kit. (game text: Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.) Field: 52.1% in 539 games, 69% of picks, level the hero-role's 51.4%.",
+    "Loadout minor Wind-Rider: Leaving stealth after Heightened Senses gives extra attack speed on top of what the ability already grants, so that damage window hits even faster. (game text: Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth.) Field: 52.6% in 574 games, 74% of picks, above the hero-role's 51.4%.",
+    "Loadout crest Eviscerator: Activate for faster attacks, healing off damage and bonus damage on basic attacks. Pop it with Heightened Senses to stack Relentless very quickly. (game text: Rending Strikes:  Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s.) Field: 49.5% in 576 games, 41% of picks, below the hero-role's 51.4%.",
+    "Stack (Every basic attack set off): 6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker, Eviscerator, Weald.",
+    "Stack (Healing off the damage): 3 effects on one trigger: Sky Splitter, Onixian Quiver, Eviscerator.",
+    "Stack (Finishing damage on low-health targets): 2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it.",
+    "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
     "Countered? 2 of the 5 players Sparrow killed built physical armor (Crunch, Riktor). Anti-heal on Riktor. We killed Sparrow 8 times.",
-    "Copy it? Too few Sparrow carry games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Copy it? Weald (Forage + Wind-Rider): 51.9% in 441 Sparrow carry games, level with the hero's 51.4%. A standard setup: what made it work was this game, not a secret build."
    ],
    "card": {
     "ult": {
      "name": "Inner Fire",
      "base": 105,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 105,
      "inFight": null
     },
@@ -8044,14 +8138,14 @@
      "kills": 15,
      "assists": 10
     },
-    "heals": false,
+    "heals": true,
     "lesson": null,
     "haste": [],
     "fight": null,
     "extras": [],
     "power": {
      "type": "physical",
-     "power": 160,
+     "power": 172,
      "pen": {
       "flat": 12,
       "pct": 0,
@@ -8068,8 +8162,11 @@
        "more": 6,
        "diedTo": 7,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 14626,
+        "total": 23606
+       }
       },
       {
        "name": "Xeebs",
@@ -8079,41 +8176,53 @@
        "more": 4,
        "diedTo": 3,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 16108,
+        "total": 38517
+       }
       },
       {
        "name": "Cuban Noobster",
        "hero": "Argus",
-       "armor": 99,
-       "after": 87,
+       "armor": 106,
+       "after": 94,
        "more": 6,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 13794,
+        "total": 29754
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Riktor",
-       "armor": 217,
-       "after": 205,
+       "armor": 210,
+       "after": 198,
        "more": 4,
        "diedTo": 2,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 24652,
+        "total": 47219
+       }
       },
       {
        "name": "☠S Y N T 🅰 X☠",
        "hero": "Murdock",
-       "armor": 110,
-       "after": 98,
+       "armor": 117,
+       "after": 105,
        "more": 6,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 7256,
+        "total": 22566
+       }
       }
      ],
      "level": 17,
@@ -8142,6 +8251,16 @@
        "name": "Storm Breaker",
        "kind": "item",
        "how": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets."
+      },
+      {
+       "name": "Eviscerator",
+       "kind": "crest",
+       "how": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+      },
+      {
+       "name": "Weald",
+       "kind": "Eternal",
+       "how": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage."
       }
      ],
      "items": [
@@ -8198,6 +8317,17 @@
        "effects": [
         "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets."
        ]
+      },
+      {
+       "slug": "eviscerator",
+       "name": "Eviscerator",
+       "kind": "crest",
+       "power": 12,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+       ]
       }
      ],
      "dealt": {
@@ -8206,7 +8336,8 @@
      },
      "sustain": {
       "stats": [
-       "14% lifesteal"
+       "14% lifesteal",
+       "7% omnivamp"
       ],
       "effects": [],
       "healing": 1768
@@ -8240,7 +8371,7 @@
       },
       "dp10": {
        "value": 2.22,
-       "pct": 69
+       "pct": 65
       },
       "gpm": {
        "value": 653.56,
@@ -8248,14 +8379,14 @@
       },
       "hpm": {
        "value": 49.11,
-       "pct": 28
+       "pct": 30
       },
       "mpm": {
        "value": 1015.36,
        "pct": 98
       }
      },
-     "normN": 9308
+     "normN": 1403
     },
     "worked": {
      "stacks": [
@@ -8282,9 +8413,19 @@
          "name": "Storm Breaker",
          "kind": "item",
          "text": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets. Deal 70 (+20%) Damage. Applies On-Hit effects."
+        },
+        {
+         "name": "Eviscerator",
+         "kind": "crest",
+         "text": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+        },
+        {
+         "name": "Weald",
+         "kind": "Eternal",
+         "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
         }
        ],
-       "text": "4 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker."
+       "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker, Eviscerator, Weald."
       },
       {
        "family": "heal",
@@ -8299,12 +8440,34 @@
          "name": "Onixian Quiver",
          "kind": "item",
          "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+        },
+        {
+         "name": "Eviscerator",
+         "kind": "crest",
+         "text": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
         }
        ],
-       "text": "2 effects on one trigger: Sky Splitter, Onixian Quiver."
+       "text": "3 effects on one trigger: Sky Splitter, Onixian Quiver, Eviscerator."
+      },
+      {
+       "family": "lowHealth",
+       "title": "Finishing damage on low-health targets",
+       "members": [
+        {
+         "name": "Vanquisher",
+         "kind": "item",
+         "text": "On taking a Hero below 5% Health: Execute them."
+        },
+        {
+         "name": "Weald",
+         "kind": "Eternal",
+         "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
+        }
+       ],
+       "text": "2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
      "countered": [
       {
        "ok": false,
@@ -8320,15 +8483,99 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Sparrow carry games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "standard",
+      "text": "Weald (Forage + Wind-Rider): 51.9% in 441 Sparrow carry games, level with the hero's 51.4%. A standard setup: what made it work was this game, not a secret build."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Inner Fury",
+      "text": "Inner Fire now releases a fan of 5 arrows, has 8% more range, and fires 2 more volleys.",
+      "ability": {
+       "name": "Inner Fire",
+       "key": "R",
+       "what": "Unleash a barrage of fanned arrows, firing 12/14/16 volleys over 3.5s.",
+       "cd": 105,
+       "cdHaste": 105
+      },
+      "numbers": [],
+      "field": {
+       "wr": 47.7,
+       "n": 419,
+       "share": 30,
+       "base": 51.4,
+       "verdict": "below"
+      },
+      "plain": "Inner Fire fires a wider spread, reaches farther and lasts longer, so more arrows land on grouped enemies. Best in teamfights where she can channel it from safety."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Weald",
+      "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness.",
+      "ability": null,
+      "numbers": [
+       "7 + 1 a level: 25 at level 18"
+      ],
+      "field": {
+       "wr": 52.8,
+       "n": 776,
+       "share": 55,
+       "base": 51.4,
+       "verdict": "above"
+      },
+      "plain": "Hitting a hero below 30% health fires missiles that pass through walls, with more missiles from bonus attack speed, which she builds a lot of. Helps finish low enemies running away."
+     },
+     {
+      "kind": "minor",
+      "name": "Forage",
+      "text": "Gain 3 additional Gold and 3 additional XP per Minion or Monster kill.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.1,
+       "n": 539,
+       "share": 69,
+       "base": 51.4,
+       "verdict": "level"
+      },
+      "plain": "Extra gold and experience from every minion and monster kill. Generic farming boost, nothing special with her kit."
+     },
+     {
+      "kind": "minor",
+      "name": "Wind-Rider",
+      "text": "Gain 15% (+1% per Level) Bonus Attack Speed for 4s after using a Dash, Leap, Teleport, or upon leaving Stealth.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 52.6,
+       "n": 574,
+       "share": 74,
+       "base": 51.4,
+       "verdict": "above"
+      },
+      "plain": "Leaving stealth after Heightened Senses gives extra attack speed on top of what the ability already grants, so that damage window hits even faster."
+     },
+     {
+      "kind": "crest",
+      "name": "Eviscerator",
+      "text": "Rending Strikes:  Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 49.5,
+       "n": 576,
+       "share": 41,
+       "base": 51.4,
+       "verdict": "below"
+      },
+      "plain": "Activate for faster attacks, healing off damage and bonus damage on basic attacks. Pop it with Heightened Senses to stack Relentless very quickly."
+     }
+    ]
    },
    "power": {
     "type": "physical",
-    "power": 160,
+    "power": 172,
     "pen": {
      "flat": 12,
      "pct": 0,
@@ -8345,8 +8592,11 @@
       "more": 6,
       "diedTo": 7,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 14626,
+       "total": 23606
+      }
      },
      {
       "name": "Xeebs",
@@ -8356,41 +8606,53 @@
       "more": 4,
       "diedTo": 3,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 16108,
+       "total": 38517
+      }
      },
      {
       "name": "Cuban Noobster",
       "hero": "Argus",
-      "armor": 99,
-      "after": 87,
+      "armor": 106,
+      "after": 94,
       "more": 6,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 13794,
+       "total": 29754
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Riktor",
-      "armor": 217,
-      "after": 205,
+      "armor": 210,
+      "after": 198,
       "more": 4,
       "diedTo": 2,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 24652,
+       "total": 47219
+      }
      },
      {
       "name": "☠S Y N T 🅰 X☠",
       "hero": "Murdock",
-      "armor": 110,
-      "after": 98,
+      "armor": 117,
+      "after": 105,
       "more": 6,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 7256,
+       "total": 22566
+      }
      }
     ],
     "level": 17,
@@ -8419,6 +8681,16 @@
       "name": "Storm Breaker",
       "kind": "item",
       "how": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets."
+     },
+     {
+      "name": "Eviscerator",
+      "kind": "crest",
+      "how": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+     },
+     {
+      "name": "Weald",
+      "kind": "Eternal",
+      "how": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage."
      }
     ],
     "items": [
@@ -8475,6 +8747,17 @@
       "effects": [
        "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets."
       ]
+     },
+     {
+      "slug": "eviscerator",
+      "name": "Eviscerator",
+      "kind": "crest",
+      "power": 12,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+      ]
      }
     ],
     "dealt": {
@@ -8483,7 +8766,8 @@
     },
     "sustain": {
      "stats": [
-      "14% lifesteal"
+      "14% lifesteal",
+      "7% omnivamp"
      ],
      "effects": [],
      "healing": 1768
@@ -8516,7 +8800,7 @@
      },
      "dp10": {
       "value": 2.22,
-      "pct": 69
+      "pct": 65
      },
      "gpm": {
       "value": 653.56,
@@ -8524,14 +8808,14 @@
      },
      "hpm": {
       "value": 49.11,
-      "pct": 28
+      "pct": 30
      },
      "mpm": {
       "value": 1015.36,
       "pct": 98
      }
     },
-    "normN": 9308
+    "normN": 1403
    },
    "worked": {
     "stacks": [
@@ -8558,9 +8842,19 @@
         "name": "Storm Breaker",
         "kind": "item",
         "text": "While moving or landing Basic Attacks: Generate stacks of Momentum. At 100 stacks empower your next Basic Attack On-Hit. Release a bolt of lightning that chains to 7 Targets. Deal 70 (+20%) Damage. Applies On-Hit effects."
+       },
+       {
+        "name": "Eviscerator",
+        "kind": "crest",
+        "text": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
+       },
+       {
+        "name": "Weald",
+        "kind": "Eternal",
+        "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
        }
       ],
-      "text": "4 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker."
+      "text": "6 effects on one trigger: Sky Splitter, Onixian Quiver, Tainted Rounds, Storm Breaker, Eviscerator, Weald."
      },
      {
       "family": "heal",
@@ -8575,12 +8869,34 @@
         "name": "Onixian Quiver",
         "kind": "item",
         "text": "On Ranged Basic Attack: Fire 2 additional projectiles. Each deals 10-35% (increases with Range) () Damage. Can Critically Strike and apply Lifesteal."
+       },
+       {
+        "name": "Eviscerator",
+        "kind": "crest",
+        "text": "Gain 20% Attack Speed and 8% Omnivamp for 6s. Empower your Basic Attacks to deal (+10%) Damage On-Hit for 6s."
        }
       ],
-      "text": "2 effects on one trigger: Sky Splitter, Onixian Quiver."
+      "text": "3 effects on one trigger: Sky Splitter, Onixian Quiver, Eviscerator."
+     },
+     {
+      "family": "lowHealth",
+      "title": "Finishing damage on low-health targets",
+      "members": [
+       {
+        "name": "Vanquisher",
+        "kind": "item",
+        "text": "On taking a Hero below 5% Health: Execute them."
+       },
+       {
+        "name": "Weald",
+        "kind": "Eternal",
+        "text": "Damaging an Enemy Hero below 30% Health fires 4 (+1 per 30% Bonus Attack Speed) projectiles that each deal 7 (+1 per level) True Damage. Missiles travel through walls and disappear after 3000u. 10s cooldown per Hero. On-hit effects apply at 20% effectiveness."
+       }
+      ],
+      "text": "2 effects on one trigger: Vanquisher, Weald. Once a fight started going their way, these finished it."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Weald (Forage + Wind-Rider) sits on the same triggers as the items (every basic attack set off; finishing damage on low-health targets), so the same hits paid out twice.",
     "countered": [
      {
       "ok": false,
@@ -8596,8 +8912,8 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Sparrow carry games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "standard",
+     "text": "Weald (Forage + Wind-Rider): 51.9% in 441 Sparrow carry games, level with the hero's 51.4%. A standard setup: what made it work was this game, not a secret build."
     }
    },
    "us": false,
@@ -8606,38 +8922,125 @@
     "nemesis",
     "standout"
    ],
-   "score": 1.62
+   "score": 1.64
   },
   "muriel": {
    "hero": "Muriel",
    "slug": "muriel",
    "takedowns": 26,
-   "loadout": [],
+   "loadout": [
+    {
+     "kind": "augment",
+     "name": "Sacrosanct",
+     "text": "Casting Reversal of Fortune on an Allied Hero immediately creates a Consecrated Ground at the current level at the target location.",
+     "ability": {
+      "name": "Consecrated Ground",
+      "key": "Q",
+      "what": "Sanctify the ground with an angelic light for 6s.",
+      "cd": 20,
+      "cdHaste": 13.3
+     },
+     "numbers": [],
+     "field": {
+      "wr": 54.8,
+      "n": 177,
+      "share": 43,
+      "base": 56.4,
+      "verdict": "below"
+     },
+     "plain": "Flying in with Reversal of Fortune drops a Consecrated Ground at the ally you save, healing them and boosting their attack speed while enemies inside attack slower and take magic damage."
+    },
+    {
+     "kind": "Eternal",
+     "name": "Exarch",
+     "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 56,
+      "n": 341,
+      "share": 83,
+      "base": 56.4,
+      "verdict": "level"
+     },
+     "plain": "Every Alacrity shield, Reversal shield and Consecrated Ground heal makes that ally attack faster with bonus magic damage. Best when shielding your carry right as they start hitting."
+    },
+    {
+     "kind": "minor",
+     "name": "Preservation",
+     "text": "Healing or shielding you receive is increased by 10%.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 59.3,
+      "n": 86,
+      "share": 25,
+      "base": 56.4,
+      "verdict": "above"
+     }
+    },
+    {
+     "kind": "minor",
+     "name": "Fervour",
+     "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power).",
+     "ability": null,
+     "numbers": [
+      "2 + 0.5 a level: 10.5 at level 17"
+     ],
+     "field": {
+      "wr": 55.6,
+      "n": 261,
+      "share": 77,
+      "base": 56.4,
+      "verdict": "level"
+     },
+     "plain": "Your basic attacks on enemy heroes heal you and nearby allies. Poke with basic attacks in lane to keep your carry topped up between Alacrity shields."
+    },
+    {
+     "kind": "crest",
+     "name": "Tranquility",
+     "text": "Grace:  Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+     "ability": null,
+     "numbers": [],
+     "field": {
+      "wr": 57.2,
+      "n": 283,
+      "share": 69,
+      "base": 56.4,
+      "verdict": "level"
+     },
+     "plain": "An area heal plus a short damage cut for you and nearby allies. Save it for the big burst in a fight, on top of your shields; it also gives you an extra ward."
+    }
+   ],
    "haste": {
     "sources": [
      {
       "what": "Marshal",
       "amount": 15,
+      "note": "bought at 9:46",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 9:46"
      },
      {
       "what": "Crystal Tear",
       "amount": 10,
+      "note": "bought at 24:12",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 24:12"
      },
      {
       "what": "Lifecore",
       "amount": 15,
+      "note": "bought at 28:35",
       "kind": "item",
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 28:35"
      },
      {
       "what": "Dawnstar",
       "amount": 10,
+      "note": "bought at 34:05",
       "kind": "item",
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 34:05"
      }
     ],
     "total": 50,
@@ -8648,7 +9051,7 @@
     "name": "Reversal Of Fortune",
     "base": 135,
     "rank": 3,
-    "rankKnown": false,
+    "rankKnown": true,
     "endGame": 90,
     "inFight": null
    },
@@ -8656,25 +9059,33 @@
    "ultPlus": [],
    "lines": [
     "Lead story: Healed through fights. 831 healing a minute, more than 98% of Muriel support players this patch.",
-    "Reversal Of Fortune at top rank: 135s base, about 90s by the end (33% shorter) from 50 ability haste: Marshal 15, Crystal Tear 10, Lifecore 15, Dawnstar 10.",
+    "Reversal Of Fortune at rank 3: 135s base, about 90s by the end (33% shorter) from 50 ability haste: Marshal 15, Crystal Tear 10, Lifecore 15, Dawnstar 10.",
     "Muriel dealt 15,379 hero damage, 10% of their team's, with +260 magical power from items.",
     "Everbloom (item): On Healing or Shielding an Ally: Grant them 5% Damage Mitigation and 20 Tenacity for 2s.",
     "Lifecore (item): Upon damaging Heroes: Gain charges equal to 15% of damage dealt. At 100 charges, damage a Hero to trigger Healing Wisp.",
     "Dawnstar (item): On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks.",
-    "Sustain: 46% heal and shield power; Windcaller: On Healing or Shielding an Ally: You both gain 8% Movement Speed for 1.5s. Cooldown is per Target.; Everbloom: On Healing or Shielding an Ally: Grant them 5% Damage Mitigation and 20 Tenacity for 2s.; Crystal Tear: On Healing or Shielding Heroes: You both gain 30 Magical Power for 5s. You both gain 15 Ability Haste for 5s.; Lifecore: Upon damaging Heroes: Gain charges equal to 15% of damage dealt. At 100 charges, damage a Hero to trigger Healing Wisp.; Lifecore: Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%).; 29,898 healing recorded.",
-    "Toughness: +425 health, +30 physical armor; took 42,105 damage, mitigated 25,819, died 12 times.",
-    "Stack (Healing off the damage): 4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore.",
-    "Stack (Kept alive in fights): 4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
-    "Stack (Every basic attack set off): 2 effects on one trigger: Marshal, Dawnstar.",
+    "Tranquility (crest): Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s.",
+    "Exarch (Eternal): Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+    "Sustain: 46% heal and shield power; Windcaller: On Healing or Shielding an Ally: You both gain 8% Movement Speed for 1.5s. Cooldown is per Target.; Everbloom: On Healing or Shielding an Ally: Grant them 5% Damage Mitigation and 20 Tenacity for 2s.; Crystal Tear: On Healing or Shielding Heroes: You both gain 30 Magical Power for 5s. You both gain 15 Ability Haste for 5s.; Lifecore: Upon damaging Heroes: Gain charges equal to 15% of damage dealt. At 100 charges, damage a Hero to trigger Healing Wisp.; Lifecore: Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%).; Tranquility: Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s.; Preservation: Healing or shielding you receive is increased by 10%.; Fervour: Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power).; 29,898 healing recorded.",
+    "Toughness: +525 health, +30 physical armor; took 42,105 damage, mitigated 25,819, died 12 times.",
+    "Loadout augment Sacrosanct: Flying in with Reversal of Fortune drops a Consecrated Ground at the ally you save, healing them and boosting their attack speed while enemies inside attack slower and take magic damage. (game text: Casting Reversal of Fortune on an Allied Hero immediately creates a Consecrated Ground at the current level at the target location.) (changes Consecrated Ground, 13.3s cooldown with their haste) Field: 54.8% in 177 games, 43% of picks, below the hero-role's 56.4%.",
+    "Loadout Eternal Exarch: Every Alacrity shield, Reversal shield and Consecrated Ground heal makes that ally attack faster with bonus magic damage. Best when shielding your carry right as they start hitting. (game text: Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.) Field: 56% in 341 games, 83% of picks, level the hero-role's 56.4%.",
+    "Loadout minor Preservation: Healing or shielding you receive is increased by 10%. Field: 59.3% in 86 games, 25% of picks, above the hero-role's 56.4%.",
+    "Loadout minor Fervour: Your basic attacks on enemy heroes heal you and nearby allies. Poke with basic attacks in lane to keep your carry topped up between Alacrity shields. (game text: Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power).) [2 + 0.5 a level: 10.5 at level 17] Field: 55.6% in 261 games, 77% of picks, level the hero-role's 56.4%.",
+    "Loadout crest Tranquility: An area heal plus a short damage cut for you and nearby allies. Save it for the big burst in a fight, on top of your shields; it also gives you an extra ward. (game text: Grace:  Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.) Field: 57.2% in 283 games, 69% of picks, level the hero-role's 56.4%.",
+    "Stack (Healing off the damage): 8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour.",
+    "Stack (Kept alive in fights): 8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
+    "Stack (Every basic attack set off): 4 effects on one trigger: Marshal, Dawnstar, Exarch, Fervour.",
+    "The Eternal was part of it: Exarch (Preservation + Fervour) sits on the same triggers as the items (healing off the damage; kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
     "Countered? 1 of the 3 players Muriel killed built magical armor (Riktor). Anti-heal on Riktor. We killed Muriel 12 times.",
-    "Copy it? Too few Muriel support games with this Eternal or core this patch to say whether it wins elsewhere."
+    "Copy it? Exarch: 56% in 341 Muriel support games, level with the hero's 56.4%. A standard setup: what made it work was this game, not a secret build."
    ],
    "card": {
     "ult": {
      "name": "Reversal Of Fortune",
      "base": 135,
      "rank": 3,
-     "rankKnown": false,
+     "rankKnown": true,
      "endGame": 90,
      "inFight": null
     },
@@ -8690,25 +9101,25 @@
       "name": "Marshal",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 9:46"
      },
      {
       "name": "Crystal Tear",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 24:12"
      },
      {
       "name": "Lifecore",
       "kind": "item",
       "amount": 15,
-      "how": "+15 ability haste"
+      "how": "+15 ability haste, bought at 28:35"
      },
      {
       "name": "Dawnstar",
       "kind": "item",
       "amount": 10,
-      "how": "+10 ability haste"
+      "how": "+10 ability haste, bought at 34:05"
      }
     ],
     "fight": null,
@@ -8730,41 +9141,53 @@
        "more": 0,
        "diedTo": 1,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 7042,
+        "total": 23606
+       }
       },
       {
        "name": "Willy Guggenheim",
        "hero": "Riktor",
-       "armor": 145,
-       "after": 145,
+       "armor": 143,
+       "after": 143,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 16,
+       "levelKnown": true,
+       "taken": {
+        "type": 16827,
+        "total": 47219
+       }
       },
       {
        "name": "☠S Y N T 🅰 X☠",
        "hero": "Murdock",
-       "armor": 46,
-       "after": 46,
+       "armor": 48,
+       "after": 48,
        "more": 0,
        "diedTo": 1,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 11699,
+        "total": 22566
+       }
       },
       {
        "name": "Cuban Noobster",
        "hero": "Argus",
-       "armor": 47,
-       "after": 47,
+       "armor": 49,
+       "after": 49,
        "more": 0,
        "diedTo": 0,
-       "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "level": 18,
+       "levelKnown": true,
+       "taken": {
+        "type": 12873,
+        "total": 29754
+       }
       },
       {
        "name": "Xeebs",
@@ -8774,8 +9197,11 @@
        "more": 0,
        "diedTo": 0,
        "level": 17,
-       "levelKnown": false,
-       "taken": null
+       "levelKnown": true,
+       "taken": {
+        "type": 18019,
+        "total": 38517
+       }
       }
      ],
      "level": 17,
@@ -8794,6 +9220,16 @@
        "name": "Dawnstar",
        "kind": "item",
        "how": "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
+      },
+      {
+       "name": "Tranquility",
+       "kind": "crest",
+       "how": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+      },
+      {
+       "name": "Exarch",
+       "kind": "Eternal",
+       "how": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
       }
      ],
      "items": [
@@ -8856,6 +9292,17 @@
        "effects": [
         "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
        ]
+      },
+      {
+       "slug": "tranquility",
+       "name": "Tranquility",
+       "kind": "crest",
+       "power": 0,
+       "pen": 0,
+       "penPct": 0,
+       "effects": [
+        "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+       ]
       }
      ],
      "dealt": {
@@ -8891,13 +9338,28 @@
         "name": "Lifecore",
         "kind": "item",
         "how": "Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%)."
+       },
+       {
+        "name": "Tranquility",
+        "kind": "item",
+        "how": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "how": "Healing or shielding you receive is increased by 10%."
+       },
+       {
+        "name": "Fervour",
+        "kind": "Eternal minor",
+        "how": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
        }
       ],
       "healing": 29898
      },
      "tough": {
       "stats": [
-       "+425 health",
+       "+525 health",
        "+30 physical armor"
       ],
       "taken": 42105,
@@ -8910,7 +9372,7 @@
      "lead": {
       "id": "sustain",
       "title": "Healed through fights",
-      "text": "831 healing a minute, more than 98% of Muriel support players this patch. It came from Windcaller, Everbloom, Crystal Tear."
+      "text": "831 healing a minute, more than 98% of Muriel support players this patch. It came from the Eternal setup (Exarch, Preservation, Fervour) plus Tranquility, Windcaller, Everbloom."
      },
      "tabs": [
       "alive",
@@ -8920,11 +9382,11 @@
      "vsNorm": {
       "dpm": {
        "value": 427.19,
-       "pct": 90
+       "pct": 93
       },
       "share": {
        "value": 0.1,
-       "pct": 79
+       "pct": 76
       },
       "kp": {
        "value": 0.79,
@@ -8936,7 +9398,7 @@
       },
       "gpm": {
        "value": 458.5,
-       "pct": 92
+       "pct": 98
       },
       "hpm": {
        "value": 830.5,
@@ -8944,10 +9406,10 @@
       },
       "mpm": {
        "value": 717.19,
-       "pct": 87
+       "pct": 94
       }
      },
-     "normN": 3764
+     "normN": 411
     },
     "worked": {
      "stacks": [
@@ -8974,9 +9436,29 @@
          "name": "Lifecore",
          "kind": "item",
          "text": "Upon damaging Heroes: Gain charges equal to 15% of damage dealt. At 100 charges, damage a Hero to trigger Healing Wisp."
+        },
+        {
+         "name": "Tranquility",
+         "kind": "crest",
+         "text": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+        },
+        {
+         "name": "Exarch",
+         "kind": "Eternal",
+         "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+        },
+        {
+         "name": "Preservation",
+         "kind": "Eternal minor",
+         "text": "Healing or shielding you receive is increased by 10%."
+        },
+        {
+         "name": "Fervour",
+         "kind": "Eternal minor",
+         "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
         }
        ],
-       "text": "4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore."
+       "text": "8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour."
       },
       {
        "family": "tough",
@@ -9001,9 +9483,29 @@
          "name": "Lifecore",
          "kind": "item",
          "text": "Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%)."
+        },
+        {
+         "name": "Tranquility",
+         "kind": "crest",
+         "text": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+        },
+        {
+         "name": "Exarch",
+         "kind": "Eternal",
+         "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+        },
+        {
+         "name": "Preservation",
+         "kind": "Eternal minor",
+         "text": "Healing or shielding you receive is increased by 10%."
+        },
+        {
+         "name": "Fervour",
+         "kind": "Eternal minor",
+         "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
         }
        ],
-       "text": "4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+       "text": "8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
       },
       {
        "family": "attack",
@@ -9018,12 +9520,22 @@
          "name": "Dawnstar",
          "kind": "item",
          "text": "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
+        },
+        {
+         "name": "Exarch",
+         "kind": "Eternal",
+         "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+        },
+        {
+         "name": "Fervour",
+         "kind": "Eternal minor",
+         "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
         }
        ],
-       "text": "2 effects on one trigger: Marshal, Dawnstar."
+       "text": "4 effects on one trigger: Marshal, Dawnstar, Exarch, Fervour."
       }
      ],
-     "eternalPart": null,
+     "eternalPart": "The Eternal was part of it: Exarch (Preservation + Fervour) sits on the same triggers as the items (healing off the damage; kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
      "countered": [
       {
        "ok": false,
@@ -9039,11 +9551,94 @@
       }
      ],
      "copy": {
-      "verdict": "unknown",
-      "text": "Too few Muriel support games with this Eternal or core this patch to say whether it wins elsewhere."
+      "verdict": "standard",
+      "text": "Exarch: 56% in 341 Muriel support games, level with the hero's 56.4%. A standard setup: what made it work was this game, not a secret build."
      }
     },
-    "loadout": []
+    "loadout": [
+     {
+      "kind": "augment",
+      "name": "Sacrosanct",
+      "text": "Casting Reversal of Fortune on an Allied Hero immediately creates a Consecrated Ground at the current level at the target location.",
+      "ability": {
+       "name": "Consecrated Ground",
+       "key": "Q",
+       "what": "Sanctify the ground with an angelic light for 6s.",
+       "cd": 20,
+       "cdHaste": 13.3
+      },
+      "numbers": [],
+      "field": {
+       "wr": 54.8,
+       "n": 177,
+       "share": 43,
+       "base": 56.4,
+       "verdict": "below"
+      },
+      "plain": "Flying in with Reversal of Fortune drops a Consecrated Ground at the ally you save, healing them and boosting their attack speed while enemies inside attack slower and take magic damage."
+     },
+     {
+      "kind": "Eternal",
+      "name": "Exarch",
+      "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 56,
+       "n": 341,
+       "share": 83,
+       "base": 56.4,
+       "verdict": "level"
+      },
+      "plain": "Every Alacrity shield, Reversal shield and Consecrated Ground heal makes that ally attack faster with bonus magic damage. Best when shielding your carry right as they start hitting."
+     },
+     {
+      "kind": "minor",
+      "name": "Preservation",
+      "text": "Healing or shielding you receive is increased by 10%.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 59.3,
+       "n": 86,
+       "share": 25,
+       "base": 56.4,
+       "verdict": "above"
+      }
+     },
+     {
+      "kind": "minor",
+      "name": "Fervour",
+      "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power).",
+      "ability": null,
+      "numbers": [
+       "2 + 0.5 a level: 10.5 at level 17"
+      ],
+      "field": {
+       "wr": 55.6,
+       "n": 261,
+       "share": 77,
+       "base": 56.4,
+       "verdict": "level"
+      },
+      "plain": "Your basic attacks on enemy heroes heal you and nearby allies. Poke with basic attacks in lane to keep your carry topped up between Alacrity shields."
+     },
+     {
+      "kind": "crest",
+      "name": "Tranquility",
+      "text": "Grace:  Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s. Visionary:  Gain Solstone. Increase Ward Cap from 2 to 3. Pacifist:  Receive diminishing Gold from Minion kills.",
+      "ability": null,
+      "numbers": [],
+      "field": {
+       "wr": 57.2,
+       "n": 283,
+       "share": 69,
+       "base": 56.4,
+       "verdict": "level"
+      },
+      "plain": "An area heal plus a short damage cut for you and nearby allies. Save it for the big burst in a fight, on top of your shields; it also gives you an extra ward."
+     }
+    ]
    },
    "power": {
     "type": "magical",
@@ -9062,41 +9657,53 @@
       "more": 0,
       "diedTo": 1,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 7042,
+       "total": 23606
+      }
      },
      {
       "name": "Willy Guggenheim",
       "hero": "Riktor",
-      "armor": 145,
-      "after": 145,
+      "armor": 143,
+      "after": 143,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 16,
+      "levelKnown": true,
+      "taken": {
+       "type": 16827,
+       "total": 47219
+      }
      },
      {
       "name": "☠S Y N T 🅰 X☠",
       "hero": "Murdock",
-      "armor": 46,
-      "after": 46,
+      "armor": 48,
+      "after": 48,
       "more": 0,
       "diedTo": 1,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 11699,
+       "total": 22566
+      }
      },
      {
       "name": "Cuban Noobster",
       "hero": "Argus",
-      "armor": 47,
-      "after": 47,
+      "armor": 49,
+      "after": 49,
       "more": 0,
       "diedTo": 0,
-      "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "level": 18,
+      "levelKnown": true,
+      "taken": {
+       "type": 12873,
+       "total": 29754
+      }
      },
      {
       "name": "Xeebs",
@@ -9106,8 +9713,11 @@
       "more": 0,
       "diedTo": 0,
       "level": 17,
-      "levelKnown": false,
-      "taken": null
+      "levelKnown": true,
+      "taken": {
+       "type": 18019,
+       "total": 38517
+      }
      }
     ],
     "level": 17,
@@ -9126,6 +9736,16 @@
       "name": "Dawnstar",
       "kind": "item",
       "how": "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
+     },
+     {
+      "name": "Tranquility",
+      "kind": "crest",
+      "how": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+     },
+     {
+      "name": "Exarch",
+      "kind": "Eternal",
+      "how": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
      }
     ],
     "items": [
@@ -9188,6 +9808,17 @@
       "effects": [
        "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
       ]
+     },
+     {
+      "slug": "tranquility",
+      "name": "Tranquility",
+      "kind": "crest",
+      "power": 0,
+      "pen": 0,
+      "penPct": 0,
+      "effects": [
+       "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+      ]
      }
     ],
     "dealt": {
@@ -9223,13 +9854,28 @@
        "name": "Lifecore",
        "kind": "item",
        "how": "Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%)."
+      },
+      {
+       "name": "Tranquility",
+       "kind": "item",
+       "how": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+      },
+      {
+       "name": "Preservation",
+       "kind": "Eternal minor",
+       "how": "Healing or shielding you receive is increased by 10%."
+      },
+      {
+       "name": "Fervour",
+       "kind": "Eternal minor",
+       "how": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
       }
      ],
      "healing": 29898
     },
     "tough": {
      "stats": [
-      "+425 health",
+      "+525 health",
       "+30 physical armor"
      ],
      "taken": 42105,
@@ -9241,7 +9887,7 @@
     "lead": {
      "id": "sustain",
      "title": "Healed through fights",
-     "text": "831 healing a minute, more than 98% of Muriel support players this patch. It came from Windcaller, Everbloom, Crystal Tear."
+     "text": "831 healing a minute, more than 98% of Muriel support players this patch. It came from the Eternal setup (Exarch, Preservation, Fervour) plus Tranquility, Windcaller, Everbloom."
     },
     "tabs": [
      "alive",
@@ -9251,11 +9897,11 @@
     "vsNorm": {
      "dpm": {
       "value": 427.19,
-      "pct": 90
+      "pct": 93
      },
      "share": {
       "value": 0.1,
-      "pct": 79
+      "pct": 76
      },
      "kp": {
       "value": 0.79,
@@ -9267,7 +9913,7 @@
      },
      "gpm": {
       "value": 458.5,
-      "pct": 92
+      "pct": 98
      },
      "hpm": {
       "value": 830.5,
@@ -9275,10 +9921,10 @@
      },
      "mpm": {
       "value": 717.19,
-      "pct": 87
+      "pct": 94
      }
     },
-    "normN": 3764
+    "normN": 411
    },
    "worked": {
     "stacks": [
@@ -9305,9 +9951,29 @@
         "name": "Lifecore",
         "kind": "item",
         "text": "Upon damaging Heroes: Gain charges equal to 15% of damage dealt. At 100 charges, damage a Hero to trigger Healing Wisp."
+       },
+       {
+        "name": "Tranquility",
+        "kind": "crest",
+        "text": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+       },
+       {
+        "name": "Exarch",
+        "kind": "Eternal",
+        "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "text": "Healing or shielding you receive is increased by 10%."
+       },
+       {
+        "name": "Fervour",
+        "kind": "Eternal minor",
+        "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
        }
       ],
-      "text": "4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore."
+      "text": "8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour."
      },
      {
       "family": "tough",
@@ -9332,9 +9998,29 @@
         "name": "Lifecore",
         "kind": "item",
         "text": "Fire a healing wisp at the Lowest Health Allied Hero within a 1000u radius. Heals for 100 (+40%)."
+       },
+       {
+        "name": "Tranquility",
+        "kind": "crest",
+        "text": "Heal yourself and nearby Heroes by 150 (+70%). Also grant 10% Damage Mitigation for 2s."
+       },
+       {
+        "name": "Exarch",
+        "kind": "Eternal",
+        "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+       },
+       {
+        "name": "Preservation",
+        "kind": "Eternal minor",
+        "text": "Healing or shielding you receive is increased by 10%."
+       },
+       {
+        "name": "Fervour",
+        "kind": "Eternal minor",
+        "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
        }
       ],
-      "text": "4 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
+      "text": "8 effects on one trigger: Windcaller, Everbloom, Crystal Tear, Lifecore, Tranquility, Exarch, Preservation, Fervour. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went."
      },
      {
       "family": "attack",
@@ -9349,12 +10035,22 @@
         "name": "Dawnstar",
         "kind": "item",
         "text": "On Basic Attacking Heroes: Reduce their damage dealt by 2.5% for 3s. Stacks up to 5 times. Melee basic attacks apply 2 stacks."
+       },
+       {
+        "name": "Exarch",
+        "kind": "Eternal",
+        "text": "Healing or Shielding a target (including yourself) grants them 10% Total Attack Speed and empowers their Basic Attacks to deal 10% bonus Magical Damage On-Hit for 4s."
+       },
+       {
+        "name": "Fervour",
+        "kind": "Eternal minor",
+        "text": "Basic Attacks against Enemy Heroes heal you and allies within 1000 units for 2 (+0.5 per level)(+5% Magical Power)."
        }
       ],
-      "text": "2 effects on one trigger: Marshal, Dawnstar."
+      "text": "4 effects on one trigger: Marshal, Dawnstar, Exarch, Fervour."
      }
     ],
-    "eternalPart": null,
+    "eternalPart": "The Eternal was part of it: Exarch (Preservation + Fervour) sits on the same triggers as the items (healing off the damage; kept alive in fights; every basic attack set off), so the same fights paid out in both damage and staying power.",
     "countered": [
      {
       "ok": false,
@@ -9370,18 +10066,105 @@
      }
     ],
     "copy": {
-     "verdict": "unknown",
-     "text": "Too few Muriel support games with this Eternal or core this patch to say whether it wins elsewhere."
+     "verdict": "standard",
+     "text": "Exarch: 56% in 341 Muriel support games, level with the hero's 56.4%. A standard setup: what made it work was this game, not a secret build."
     }
    },
    "us": false,
    "why": [
     "standout"
    ],
-   "score": 0.55
+   "score": 0.56
   }
  },
- "damageMix": null,
+ "damageMix": {
+  "us": {
+   "physical": 108786,
+   "magical": 49042,
+   "true": 4042,
+   "total": 161870
+  },
+  "them": {
+   "physical": 76138,
+   "magical": 66037,
+   "true": 18761,
+   "total": 160936
+  },
+  "trueFrom": [
+   {
+    "hero": "Sparrow",
+    "us": false,
+    "amount": 11778,
+    "share": 17,
+    "from": [
+     {
+      "name": "Weald",
+      "kind": "Eternal"
+     }
+    ]
+   },
+   {
+    "hero": "Renna",
+    "us": false,
+    "amount": 5699,
+    "share": 13,
+    "from": []
+   },
+   {
+    "hero": "Steel",
+    "us": false,
+    "amount": 910,
+    "share": 6,
+    "from": []
+   }
+  ],
+  "armor": {
+   "us": {
+    "faced": "mixed",
+    "physical": [
+     "Riktor",
+     "Crunch"
+    ],
+    "magical": [
+     "Riktor"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 150,
+     "magical": 85
+    }
+   },
+   "them": {
+    "faced": "physical",
+    "physical": [
+     "Muriel",
+     "Boris",
+     "Steel"
+    ],
+    "magical": [
+     "Steel"
+    ],
+    "of": 5,
+    "points": {
+     "physical": 260,
+     "magical": 85
+    }
+   }
+  },
+  "field": {
+   "us": {
+    "wr": 52.1,
+    "n": 2486,
+    "band": "30-40% magical"
+   },
+   "them": {
+    "wr": 49.9,
+    "n": 2383,
+    "band": "40-50% magical"
+   },
+   "best": "30-40% magical (52.1% win)"
+  }
+ },
  "buildNotes": [
   {
    "pid": "960c0d93-107b-4313-b43b-4ed2a5f88b83",
@@ -9390,8 +10173,8 @@
    "lane": {
     "opp": "Sparrow",
     "oppSlug": "sparrow",
-    "wr": 49.4,
-    "n": 1010
+    "wr": 47.3,
+    "n": 50
    },
    "adapt": [],
    "needs": [
@@ -9409,28 +10192,6 @@
    "core": {
     "items": [
      {
-      "slug": "lightning-hawk",
-      "name": "Lightning Hawk",
-      "has": false
-     },
-     {
-      "slug": "scattershot",
-      "name": "Scattershot",
-      "has": false
-     },
-     {
-      "slug": "equinox",
-      "name": "Equinox",
-      "has": false
-     }
-    ],
-    "wr": 52.9,
-    "n": 527
-   },
-   "coreVs": {
-    "vs": "Sparrow",
-    "items": [
-     {
       "slug": "plasma-blade",
       "name": "Plasma Blade",
       "has": true
@@ -9446,12 +10207,10 @@
       "has": true
      }
     ],
-    "wr": 50.5,
-    "n": 93,
-    "pairN": 779,
-    "pairWr": 47,
-    "basis": "most played"
+    "wr": 56.8,
+    "n": 88
    },
+   "coreVs": null,
    "built": [
     {
      "slug": "plasma-blade",
@@ -9486,8 +10245,8 @@
    "lane": {
     "opp": "Renna",
     "oppSlug": "renna",
-    "wr": 50.2,
-    "n": 886
+    "wr": 50.1,
+    "n": 37
    },
    "adapt": [],
    "needs": [
@@ -9500,6 +10259,11 @@
    "core": {
     "items": [
      {
+      "slug": "azure-core",
+      "name": "Azure Core",
+      "has": true
+     },
+     {
       "slug": "combustion",
       "name": "Combustion",
       "has": false
@@ -9508,41 +10272,12 @@
       "slug": "wraith-leggings",
       "name": "Wraith Leggings",
       "has": true
-     },
-     {
-      "slug": "azure-core",
-      "name": "Azure Core",
-      "has": true
      }
     ],
-    "wr": 59.4,
-    "n": 197
+    "wr": 59.1,
+    "n": 44
    },
-   "coreVs": {
-    "vs": "Renna",
-    "items": [
-     {
-      "slug": "azure-core",
-      "name": "Azure Core",
-      "has": true
-     },
-     {
-      "slug": "entropy",
-      "name": "Entropy",
-      "has": true
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": true
-     }
-    ],
-    "wr": 56.9,
-    "n": 123,
-    "pairN": 544,
-    "pairWr": 46.9,
-    "basis": "most played"
-   },
+   "coreVs": null,
    "built": [
     {
      "slug": "entropy",
@@ -9573,42 +10308,68 @@
    "lane": {
     "opp": "Muriel",
     "oppSlug": "muriel",
-    "wr": 47.4,
-    "n": 673
+    "wr": 48.3,
+    "n": 21
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "void-helm",
+     "name": "Void Helm",
+     "into": 19,
+     "usual": 2,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Muriel"
+    },
+    {
+     "slug": "transference",
+     "name": "Transference",
+     "into": 38,
+     "usual": 25,
+     "wr": 59.1,
+     "n": 171,
+     "has": true,
+     "vs": "Muriel"
+    },
+    {
+     "slug": "fist-of-razuul",
+     "name": "Fist Of Razuul",
+     "into": 14,
+     "usual": 5,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Muriel"
+    }
+   ],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Muriel, Renna, Boris)",
      "answer": "anti-heal (Tainted Guard or Tainted Bastion)",
-     "has": true
-    },
-    {
-     "why": "Muriel wins this lane 52.6% of the time",
-     "answer": "magical armor",
      "has": true
     }
    ],
    "core": {
     "items": [
      {
-      "slug": "forticus",
-      "name": "Forticus",
+      "slug": "dynamo",
+      "name": "Dynamo",
       "has": false
      },
      {
-      "slug": "tainted-guard",
-      "name": "Tainted Guard",
-      "has": true
+      "slug": "xenia",
+      "name": "Xenia",
+      "has": false
      },
      {
-      "slug": "transference",
-      "name": "Transference",
-      "has": true
+      "slug": "frosted-lure",
+      "name": "Frosted Lure",
+      "has": false
      }
     ],
-    "wr": 58,
-    "n": 138
+    "wr": 48,
+    "n": 50
    },
    "coreVs": null,
    "built": [
@@ -9634,24 +10395,8 @@
    "pid": "4e11fcc0-fae3-4340-b44d-aae9435072bb",
    "hero": "Murdock",
    "role": "offlane",
-   "lane": {
-    "opp": "Steel",
-    "oppSlug": "steel",
-    "wr": 49.6,
-    "n": 82
-   },
-   "adapt": [
-    {
-     "slug": "demolisher",
-     "name": "Demolisher",
-     "into": 23,
-     "usual": 10,
-     "wr": 51.9,
-     "n": 287,
-     "has": true,
-     "vs": "Steel"
-    }
-   ],
+   "lane": null,
+   "adapt": [],
    "needs": [
     {
      "why": "3 enemy kits heal themselves (Muriel, Renna, Boris)",
@@ -9659,27 +10404,7 @@
      "has": false
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "lightning-hawk",
-      "name": "Lightning Hawk",
-      "has": false
-     },
-     {
-      "slug": "vanquisher",
-      "name": "Vanquisher",
-      "has": true
-     },
-     {
-      "slug": "imperator",
-      "name": "Imperator",
-      "has": true
-     }
-    ],
-    "wr": 57.7,
-    "n": 274
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -9711,17 +10436,17 @@
    "lane": {
     "opp": "Boris",
     "oppSlug": "boris",
-    "wr": 50.9,
-    "n": 229
+    "wr": 49.8,
+    "n": 25
    },
    "adapt": [
     {
-     "slug": "tainted-blade",
-     "name": "Tainted Blade",
-     "into": 31,
-     "usual": 20,
-     "wr": 51.7,
-     "n": 1509,
+     "slug": "mutilator",
+     "name": "Mutilator",
+     "into": 46,
+     "usual": 25,
+     "wr": 55.1,
+     "n": 78,
      "has": false,
      "vs": "Boris"
     }
@@ -9738,27 +10463,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "berserkers-axe",
-      "name": "Berserker's Axe",
-      "has": true
-     },
-     {
-      "slug": "augmentation",
-      "name": "Augmentation",
-      "has": false
-     },
-     {
-      "slug": "draconum",
-      "name": "Draconum",
-      "has": false
-     }
-    ],
-    "wr": 61.2,
-    "n": 147
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {

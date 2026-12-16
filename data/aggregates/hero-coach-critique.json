@@ -1,25 +1,439 @@
 {
- "generatedAt": "2026-11-11T10:10:56.738Z",
+ "generatedAt": "2026-12-16T10:22:51.613Z",
  "scope": [
   "herocoach"
  ],
  "source": "independent (non-author) general-purpose agent reviewing data/aggregates/build-reasoning.json + hero-coach-lines.json + the coach report against their own source blocks; suggested rewrites ground-checked by copy-verify, then applied back",
- "reviewedLines": 316,
- "flaggedLines": 1,
- "agreementRate": 0.997,
- "rewritesGrounded": 1,
+ "reviewedLines": 214,
+ "flaggedLines": 46,
+ "agreementRate": 0.785,
+ "rewritesGrounded": 46,
  "rewritesDropped": 0,
- "applied": 1,
+ "applied": 46,
  "unmatched": 0,
  "heroes": {},
  "heroCoach": {
-  "kallari": {
+  "boris": {
+   "jungle": [
+    {
+     "quote": "Mark a target with Detection Protocol and ride the scent trail into the gank, Chrono Swipe through them, then Primeval Roar to soak their reply and explode it. Once the magic items land, grab their carry with Ursine Burst and slam them into your team.",
+     "severity": "low",
+     "issue": "claims Ursine Burst slams the target into your team; the text gives no control over where they land",
+     "rewrite": "Mark a target with Detection Protocol and ride the scent trail in, Chrono Swipe through them, then Primeval Roar to soak their reply. Once the magic items land, grab their carry with Ursine Burst and slam them down."
+    },
+    {
+     "quote": "All four jungle matchups listed favor them; skip early duels, guard your camps, and gank lanes that have a stun or slow ready.",
+     "severity": "med",
+     "issue": "says four matchups are listed; six are listed, all favoring them",
+     "rewrite": "Every jungle matchup listed favors them; skip early duels, guard your camps, and gank lanes that have a stun or slow ready."
+    }
+   ]
+  },
+  "crunch": {
+   "offlane": [
+    {
+     "quote": "Every offlane matchup listed favors them; if Steel or Greystone out-trade you, keep Forward Crunch to escape instead of opening with it.",
+     "severity": "med",
+     "issue": "says every matchup favors them; Grux is even and Bayle is ours",
+     "rewrite": "Most offlane matchups listed favor them; if Steel or Greystone out-trade you, keep Forward Crunch to escape instead of opening with it."
+    }
+   ]
+  },
+  "drongo": {
+   "carry": [
+    {
+     "quote": "Sparrow, Murdock and Kira beat you here; farm safely until your crit items are in instead of trading every wave.",
+     "severity": "high",
+     "issue": "names Kira, who is not in the listed matchups",
+     "rewrite": "Sparrow and Murdock beat you here; farm safely until your crit items are in instead of trading every wave."
+    }
+   ]
+  },
+  "eden": {
+   "carry": [
+    {
+     "quote": "Sparrow, Murdock and Kira beat you here; stay ranged and farm, and only shift to melee after they've burned their escape.",
+     "severity": "high",
+     "issue": "names Kira, who is not in the listed matchups (Drongo is the third losing one)",
+     "rewrite": "Sparrow, Murdock and Drongo beat you here; stay ranged and farm, and only shift to melee after they've burned their escape."
+    }
+   ],
+   "midlane": [
+    {
+     "quote": "Into Lt. Belica, Gadget or Countess, stay ranged and dodge their stuns before diving, because a failed dive leaves you stuck close.",
+     "severity": "low",
+     "issue": "calls their tools stuns; Gadget roots and Countess suppresses",
+     "rewrite": "Into Lt. Belica, Gadget or Countess, stay ranged and dodge their lockdown abilities before diving, because a failed dive leaves you stuck close."
+    }
+   ]
+  },
+  "greystone": {
+   "offlane": [
+    {
+     "quote": "Steel beats you here; don't leap first into him, trade after he's used his engage and keep Stone Forged Soul ready.",
+     "severity": "med",
+     "issue": "says Steel beats you; the Steel matchup is even",
+     "rewrite": "Steel and Zarus are even lanes; don't leap first into them, trade after they've used their engage and keep Stone Forged Soul ready."
+    }
+   ]
+  },
+  "grux": {
+   "jungle": [
+    {
+     "quote": "Kwang and Serath favor them; do not chase either alone through their jungle, gank lanes where your laner adds damage.",
+     "severity": "med",
+     "issue": "says Serath favors them; the Serath matchup is even",
+     "rewrite": "Kwang favors them and Serath is even; do not chase either alone through their jungle, gank lanes where your laner adds damage."
+    }
+   ]
+  },
+  "iggy-scorch": {
+   "offlane": [
+    {
+     "quote": "Greystone favors them, so keep turrets back and stay at range rather than letting him leap onto you.",
+     "severity": "med",
+     "issue": "claims a Greystone leap not in the SOURCE",
+     "rewrite": "Greystone favors them, so keep your Flame Turrets behind you and fight from range instead of trading up close."
+    }
+   ]
+  },
+  "ikra": {
+   "carry": [
+    {
+     "quote": "Murdock is an even lane; don't throw Narcosis first, because missing it leaves you nothing to stop his trade.",
+     "severity": "high",
+     "issue": "SOURCE marks Murdock as theirs, not even",
+     "rewrite": "Murdock beats you here; don't throw Narcosis first, because missing it leaves you nothing to stop his trade."
+    }
+   ],
+   "midlane": [
+    {
+     "quote": "Gideon and Gadget beat you here; if they chunk you first, farm by popping bubbles on the wave and wait for help.",
+     "severity": "high",
+     "issue": "Gideon is not in this lane's matchups; 'chunk' is jargon",
+     "rewrite": "Iggy & Scorch, Gadget and Countess beat you here; if they hit you hard, farm by popping bubbles on the wave and wait for help."
+    }
+   ]
+  },
+  "kaelen": {
+   "jungle": [
+    {
+     "quote": "Open with Rimefang to slow and lay Rimeglass, then Winter's Pursuit onto the frostbitten target for double damage and a root, and Razorstorm on the ice. Once your items land, Frostfall into the fight to cleanse and leave a Rimestorm behind.",
+     "severity": "med",
+     "issue": "Winter's Pursuit deals 175% on Frostbite, not double",
+     "rewrite": "Open with Rimefang to slow and lay Rimeglass, then Winter's Pursuit onto the frostbitten target for extra damage and a root, and Razorstorm on the ice. Once your items land, Frostfall into the fight to cleanse and leave a Rimestorm behind."
+    }
+   ]
+  },
+  "kwang": {
+   "offlane": [
+    {
+     "quote": "Every offlane matchup listed favors you, so ganks are the danger; with your dash used, back off when their jungler is missing.",
+     "severity": "low",
+     "issue": "jargon 'ganks' and awkward phrasing",
+     "rewrite": "Every listed offlane matchup favors you, so watch their jungler; back off when Surge of the Heavens is used and their jungler is missing."
+    }
+   ]
+  },
+  "lt-belica": {
+   "midlane": [
+    {
+     "quote": "Gideon, Gadget and Iggy & Scorch beat you here; if they shove you under tower, save Seismic Assault for the gank, not wave clear.",
+     "severity": "low",
+     "issue": "jargon 'shove', 'gank', 'wave clear'",
+     "rewrite": "Gideon, Gadget and Iggy & Scorch beat you here; when pushed to your tower, save Seismic Assault for your jungler's arrival, not minions."
+    }
+   ]
+  },
+  "maco": {
    "support": [
     {
-     "quote": "Into Riktor or Dekker, an early Shadow Dance gets punished; hold it until their stuns are spent, then dash in.",
+     "quote": "Riktor, Dekker and Mourn beat you in lane; against them, stop leaping in first and keep Maco Fly! to escape.",
+     "severity": "med",
+     "issue": "Maco Fly! is a leap-in slam, not described as an escape",
+     "rewrite": "Riktor, Dekker and Mourn beat you in lane; against them, don't leap in first, and keep Maco Sparkle! ready to stun them when they engage."
+    }
+   ]
+  },
+  "morigesh": {
+   "midlane": [
+    {
+     "quote": "Gideon and Gadget beat you in lane; if they outrange you, farm with Hive and keep Swarm for escaping.",
+     "severity": "high",
+     "issue": "Gideon is not in this lane's matchups",
+     "rewrite": "Iggy & Scorch, Gadget and Countess beat you in lane; if they outrange you, farm with Hive and keep Swarm for escaping."
+    }
+   ]
+  },
+  "muriel": {
+   "support": [
+    {
+     "quote": "Charge Serenity to full to stun your lane opponent, then drop Consecrated Ground under your carry and throw Alacrity at whoever is taking hits. Once Noxia is done your shields hit harder, so save Reversal Of Fortune to fly in and save a teammate.",
+     "severity": "med",
+     "issue": "claims Noxia makes shields stronger; not in SOURCE",
+     "rewrite": "Charge Serenity to full to stun your lane opponent, then drop Consecrated Ground under your carry and throw Alacrity at whoever is taking hits. Once Lifecore and Noxia are done, save Reversal Of Fortune to fly in and save a teammate."
+    },
+    {
+     "quote": "When Riktor or Dekker catch you alone, stop charging Serenity in the open; stay behind your carry and keep Alacrity ready for yourself.",
+     "severity": "med",
+     "issue": "Alacrity shields the first allied hero it touches; SOURCE doesn't say Muriel can shield herself",
+     "rewrite": "When Riktor or Dekker catch you alone, stop charging Serenity in the open; stay behind your carry and keep Alacrity ready to shield them."
+    }
+   ]
+  },
+  "neon": {
+   "midlane": [
+    {
+     "quote": "Lt. Belica, Gideon and Gadget beat you in lane; farm safely when behind and only trade when your abilities are ready.",
+     "severity": "high",
+     "issue": "Gideon is not in this lane's matchups",
+     "rewrite": "Lt. Belica, Iggy & Scorch, Gadget and Countess beat you in lane; farm safely when behind and only trade when your abilities are ready."
+    }
+   ]
+  },
+  "revenant": {
+   "carry": [
+    {
+     "quote": "Nearly every lane matchup reads theirs; when losing trades, farm safely and save Reckoning for picks, not lane duels.",
      "severity": "low",
-     "issue": "claims about the opponents' stuns are not in the source kit data",
-     "rewrite": "Into Riktor or Dekker, don't open with Shadow Dance; wait until they have used their big abilities, then dash in."
+     "issue": "jargon 'picks'",
+     "rewrite": "Nearly every lane matchup reads theirs; when losing trades, farm safely and save Reckoning for catching a lone enemy, not lane duels."
+    }
+   ]
+  },
+  "scarlett": {
+   "offlane": [
+    {
+     "quote": "Dash in with First Intent for the shield, land the outer edge of Ashen Vow to empower Cindara, then finish with Minueta on a low target. Once Resolution and The Perforator are done, open with Swan Song and stay Ablaze through the fight.",
+     "severity": "low",
+     "issue": "\"stay Ablaze through the fight\" overstates it; Ablaze lasts 8-12s after Swan Song",
+     "rewrite": "Dash in with First Intent for the shield, land the outer edge of Ashen Vow to empower Cindara, then finish with Minueta on a low target. Once Resolution and The Perforator are done, open with Swan Song and use Minueta while your blade is Ablaze."
+    },
+    {
+     "quote": "Most offlane matchups read theirs; if you lose early trades, farm with Ashen Vow and wait for Swan Song before engaging.",
+     "severity": "low",
+     "issue": "\"read theirs\" is internal verdict jargon",
+     "rewrite": "Most offlane matchups favor the enemy; if you lose early trades, farm with Ashen Vow and wait for Swan Song before engaging."
+    }
+   ],
+   "jungle": [
+    {
+     "quote": "Dash in with First Intent, swing Ashen Vow at the outer edge to slow them, and finish low targets with Minueta. Once The Perforator is done, use Swan Song to lock the carry down and dive through their front line.",
+     "severity": "med",
+     "issue": "Swan Song chains the FIRST enemy hero hit, so it cannot reach the carry through the front line",
+     "rewrite": "Dash in with First Intent, swing Ashen Vow at the outer edge to slow them, and finish low targets with Minueta. Once The Perforator is done, use Swan Song on the carry only when no other enemy hero stands in front."
+    }
+   ]
+  },
+  "serath": {
+   "offlane": [
+    {
+     "quote": "Trade with Chastise to slow your lane opponent, then keep hitting before diving back in with Ascend. Once Mutilator is done, turn on Heresy in fights and grab the visage after a takedown to reset your abilities.",
+     "severity": "med",
+     "issue": "the visage cuts basic ability cooldowns by 65%, it does not reset them",
+     "rewrite": "Trade with Chastise to slow your lane opponent and reset your basic attack, then dive in with Ascend. Once Mutilator is done, turn on Heresy in fights and touch the visage after a takedown for a free Heresy and shorter cooldowns."
+    }
+   ]
+  },
+  "sevarog": {
+   "offlane": [
+    {
+     "quote": "Every offlane matchup here reads theirs; when losing trades, farm Souls near your tower with Siphon instead of forcing fights.",
+     "severity": "med",
+     "issue": "wrong: Bayle reads ours, not every matchup; \"reads theirs\" is jargon",
+     "rewrite": "Most offlane matchups favor the enemy; when losing trades, farm Souls near your tower with Siphon instead of forcing fights."
+    }
+   ]
+  },
+  "shinbi": {
+   "offlane": [
+    {
+     "quote": "Every offlane matchup reads theirs; if they win early trades, farm with Line Tempo and keep Rushing Beat to escape.",
+     "severity": "med",
+     "issue": "wrong: Bayle reads ours, not every matchup; \"reads theirs\" is jargon",
+     "rewrite": "Most offlane matchups favor the enemy; if they win early trades, farm with Line Tempo and keep a Rushing Beat charge to get away."
+    }
+   ],
+   "jungle": [
+    {
+     "quote": "Close in with Rushing Beat, hit Line Tempo, and start Circle Rhythm as you stick to them so each ability adds a mark. Once Timewarp is done your abilities come back faster, so fill your Track stacks quickly and end the fight with All-Kill!",
+     "severity": "low",
+     "issue": "Timewarp's effect (faster ability cooldowns) is not stated in the SOURCE",
+     "rewrite": "Close in with Rushing Beat, hit Line Tempo, and start Circle Rhythm as you stick to them so each ability adds a mark. Once Timewarp is done, fill your Track stacks and end the fight with All-Kill!"
+    }
+   ]
+  },
+  "skylar": {
+   "carry": [
+    {
+     "quote": "TwinBlast, Sparrow, Murdock and Kira beat you in lane; if you lose trades, farm with Plasma Grenade and wait for items.",
+     "severity": "high",
+     "issue": "Kira is not in the SOURCE matchups; Eden and Drongo also read theirs",
+     "rewrite": "TwinBlast, Sparrow, Murdock, Eden and Drongo beat you in lane; if you lose trades, farm with Plasma Grenade and wait for items."
+    }
+   ]
+  },
+  "sparrow": {
+   "carry": [
+    {
+     "quote": "Murdock and Kira beat you in lane; against them, poke with Piercing Shot from range and stop trading basic attacks.",
+     "severity": "high",
+     "issue": "Kira is not in the SOURCE matchups; only Murdock reads theirs",
+     "rewrite": "Murdock beats you in lane; against him, poke with Piercing Shot from range and stop trading basic attacks."
+    }
+   ]
+  },
+  "steel": {
+   "offlane": [
+    {
+     "quote": "Your lane matchups all read ours, so the danger is overstaying; when your shield breaks, back off and let Cybernetic Shell refresh.",
+     "severity": "med",
+     "issue": "wrong: Greystone and Zarus read even, not ours; \"read ours\" is jargon",
+     "rewrite": "Most of your lane matchups favor you, so the danger is overstaying; when your shield breaks, back off and let Cybernetic Shell refresh."
+    }
+   ],
+   "support": [
+    {
+     "quote": "Dekker is the matchup marked theirs; hold Force Shield until they commit instead of rushing in first.",
+     "severity": "low",
+     "issue": "\"marked theirs\" is internal verdict jargon",
+     "rewrite": "Dekker is the one lane matchup that favors the enemy; hold Force Shield until they commit instead of rushing in first."
+    }
+   ]
+  },
+  "terra": {
+   "offlane": [
+    {
+     "quote": "Hit Highland Hurl to slow and shred armor, then Ruthless Assault up close to build Hersir stacks for an empowered Wild Rush. Once Viper and Deathstalker are done, cast Unstoppable Force to dive towers and soak the fight.",
+     "severity": "low",
+     "issue": "\"dive towers\" and \"soak\" are jargon; Unstoppable Force disables nearby towers",
+     "rewrite": "Hit Highland Hurl to slow and shred armor, then Ruthless Assault up close to build Hersir stacks for an empowered Wild Rush. Once Viper and Deathstalker are done, cast Unstoppable Force to shut off nearby enemy towers and take hits for your team."
+    },
+    {
+     "quote": "Nearly every offlane matchup reads theirs; if they win trades, farm near your tower and wait for Unstoppable Force.",
+     "severity": "low",
+     "issue": "\"reads theirs\" is internal verdict jargon",
+     "rewrite": "Most offlane matchups favor the enemy; if they win trades, farm near your tower and wait for Unstoppable Force."
+    }
+   ],
+   "jungle": [
+    {
+     "quote": "Charge Wild Rush from out of sight to gank, then Highland Hurl and Ruthless Assault to stack Hersir for an empowered root. Once Viper and Deathstalker are done, cast Unstoppable Force to dive towers with your laners.",
+     "severity": "low",
+     "issue": "\"dive towers\" is jargon; the empowered root comes from the next Highland Hurl",
+     "rewrite": "Charge Wild Rush from out of sight to surprise a lane, then use Highland Hurl and Ruthless Assault to stack Hersir so your next Highland Hurl roots. Once Viper and Deathstalker are done, cast Unstoppable Force to shut off nearby towers for your team."
+    }
+   ]
+  },
+  "twinblast": {
+   "carry": [
+    {
+     "quote": "Sparrow, Murdock, Kira and Drongo beat you in lane; keep Rocket Dash ready to escape instead of trading in their range.",
+     "severity": "high",
+     "issue": "Kira is not in the SOURCE matchups",
+     "rewrite": "Sparrow, Murdock and Drongo beat you in lane; keep Rocket Dash ready to escape instead of trading in their range."
+    }
+   ]
+  },
+  "valmont": {
+   "midlane": [
+    {
+     "quote": "Getting stunned breaks your bind, so against Lt. Belica, Gideon, Gadget or Iggy & Scorch grip only after they use theirs.",
+     "severity": "high",
+     "issue": "Gideon is not in the SOURCE matchups; their stuns are not in the SOURCE",
+     "rewrite": "Getting stunned breaks your bind; into Lt. Belica, Gadget, Iggy & Scorch or Countess, wait for them to use their abilities before you use Arterial Grip."
+    }
+   ]
+  },
+  "wraith": {
+   "carry": [
+    {
+     "quote": "TwinBlast, Sparrow, Murdock and Kira beat you in lane; poke from range with Knock, Knock! instead of trading up close.",
+     "severity": "high",
+     "issue": "Kira is not in the SOURCE matchups; Eden also reads theirs",
+     "rewrite": "TwinBlast, Sparrow, Murdock and Eden beat you in lane; poke from range with Knock, Knock! instead of trading up close."
+    }
+   ],
+   "midlane": [
+    {
+     "quote": "Almost every mid matchup reads theirs; farm with Knock, Knock! from range and roam instead of dueling in lane.",
+     "severity": "low",
+     "issue": "\"reads theirs\" is internal verdict jargon",
+     "rewrite": "Almost every mid matchup favors the enemy; farm with Knock, Knock! from range and help other lanes instead of dueling in lane."
+    }
+   ]
+  },
+  "wukong": {
+   "jungle": [
+    {
+     "quote": "Every jungle matchup reads theirs; avoid duels with the enemy jungler and gank lanes where your stun lands.",
+     "severity": "med",
+     "issue": "wrong: Boris reads ours, not every matchup; \"reads theirs\" is jargon",
+     "rewrite": "Almost every jungle matchup favors the enemy; avoid duels with the enemy jungler and gank lanes where your stun lands."
+    }
+   ]
+  },
+  "yin": {
+   "jungle": [
+    {
+     "quote": "Every jungle matchup reads theirs; skip early duels and gank lanes where Lash Kick can land first.",
+     "severity": "med",
+     "issue": "wrong: Boris reads ours, not every matchup; \"reads theirs\" is jargon",
+     "rewrite": "Almost every jungle matchup favors the enemy; skip early duels and gank lanes where Lash Kick can land first."
+    }
+   ]
+  },
+  "yurei": {
+   "jungle": [
+    {
+     "quote": "Every jungle matchup reads theirs; skip early duels and gank lanes where Whispering Echoes can land first.",
+     "severity": "med",
+     "issue": "wrong: Boris reads ours, not every matchup; \"reads theirs\" is jargon",
+     "rewrite": "Almost every jungle matchup favors the enemy; skip early duels and gank lanes where Whispering Echoes can land first."
+    }
+   ]
+  },
+  "zarus": {
+   "offlane": [
+    {
+     "quote": "Steel beats you in lane here; against Steel, block with Barricade and wait out the stun instead of chasing.",
+     "severity": "high",
+     "issue": "wrong: Steel reads even, not theirs; no matchup here reads theirs, and Steel's stun is not in the SOURCE",
+     "rewrite": "Greystone and Steel are your closest lane matchups; block their trades with Barricade and hit back with its stun instead of chasing."
+    }
+   ],
+   "jungle": [
+    {
+     "quote": "Kwang is the one matchup marked theirs; avoid duels with Kwang and fight where your team can follow.",
+     "severity": "low",
+     "issue": "\"marked theirs\" is internal verdict jargon",
+     "rewrite": "Kwang is the one jungle matchup that favors the enemy; avoid duels with Kwang and fight where your team can follow."
+    }
+   ]
+  },
+  "zinx": {
+   "support": [
+    {
+     "quote": "Every support matchup reads theirs; stay behind your carry and save Ricochet for when they engage.",
+     "severity": "low",
+     "issue": "\"reads theirs\" is internal verdict jargon",
+     "rewrite": "Every support matchup favors the enemy; stay behind your carry and save Ricochet for when they engage."
+    }
+   ],
+   "offlane": [
+    {
+     "quote": "Every listed lane matchup goes their way; do not trade into bruisers, keep your distance, and heal yourself with Infuse instead.",
+     "severity": "high",
+     "issue": "Infuse heals an Ally; the SOURCE does not say Zinx can heal herself with it",
+     "rewrite": "Every listed lane matchup goes their way; do not trade into bruisers, keep your distance, and farm safely until your jungler comes."
+    }
+   ],
+   "midlane": [
+    {
+     "quote": "Every listed lane matchup goes their way; do not fight early, stay back, and use Infuse to heal yourself through their pressure.",
+     "severity": "high",
+     "issue": "Infuse heals an Ally; the SOURCE does not say Zinx can heal herself with it",
+     "rewrite": "Every listed lane matchup goes their way; do not fight early, stay back, and farm safely until your team can help."
     }
    ]
   }

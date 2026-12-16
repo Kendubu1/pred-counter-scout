@@ -7705,8 +7705,8 @@
  },
  "teamComp": {
   "field": {
-   "patch": "1.18",
-   "matches": 110084
+   "patch": "1.19",
+   "matches": 1759
   },
   "us": {
    "heroes": [
@@ -7787,10 +7787,10 @@
    "style": "mixed",
    "shape": "0t2d",
    "shapeWr": {
-    "n": 62204,
-    "w": 29917,
-    "wr": 48.1,
-    "ci95": 0.4
+    "n": 1139,
+    "w": 555,
+    "wr": 48.7,
+    "ci95": 2.9
    }
   },
   "them": {
@@ -7817,7 +7817,11 @@
       "diver",
       "engage",
       "sustain"
-     ]
+     ],
+     "playedTank": {
+      "mpm": 1882,
+      "x": 1.5
+     }
     },
     {
      "slug": "countess",
@@ -7864,7 +7868,7 @@
     "control": 1
    },
    "tanks": 0,
-   "gameTanks": 0,
+   "gameTanks": 1,
    "divers": 3,
    "engage": 1,
    "mages": 0,
@@ -7872,10 +7876,10 @@
    "style": "dive",
    "shape": "0t2d",
    "shapeWr": {
-    "n": 62204,
-    "w": 29917,
-    "wr": 48.1,
-    "ci95": 0.4
+    "n": 1139,
+    "w": 555,
+    "wr": 48.7,
+    "ci95": 2.9
    }
   },
   "tankEdge": {
@@ -7884,7 +7888,7 @@
   },
   "diverEdge": {
    "diff": -1,
-   "wr": 51.7
+   "wr": 48.8
   },
   "checks": [
    {
@@ -7894,8 +7898,8 @@
    },
    {
     "id": "tank-count",
-    "ok": true,
-    "text": "Matched or beat their tank heroes in the draft (0 v 0)."
+    "ok": false,
+    "text": "Matched their tank heroes in the draft (0 v 0), but were out-tanked in the game. In the game, counting heroes who played as tanks: 0 v 1. Theirs: Rampage (1,882 mitigated a minute, 1.5x an average jungler's)."
    },
    {
     "id": "divers",
@@ -7924,26 +7928,26 @@
    "reason": "Crunch is a second diver",
    "options": [
     {
-     "slug": "kaelen",
-     "name": "Kaelen",
-     "wr": 54.7,
-     "n": 7884
-    },
-    {
-     "slug": "riktor",
-     "name": "Riktor",
-     "wr": 51.3,
-     "n": 5522
-    },
-    {
      "slug": "steel",
      "name": "Steel",
-     "wr": 50.6,
-     "n": 11353
+     "wr": 49.7,
+     "n": 435
+    },
+    {
+     "slug": "aurora",
+     "name": "Aurora",
+     "wr": 47.1,
+     "n": 505
+    },
+    {
+     "slug": "sevarog",
+     "name": "Sevarog",
+     "wr": 45.9,
+     "n": 340
     }
    ]
   },
-  "summary": "Draft: 0 tanks, 2 divers vs their 0 tanks, 3 divers. In 1.18 ranked, our shape won 48.1% and theirs 48.1%."
+  "summary": "Draft: 0 tanks, 2 divers vs their 0 tanks, 3 divers. In 1.19 ranked, our shape won 48.7% and theirs 48.7%. Rampage played as a tank without being a tank hero."
  },
  "kitRead": {
   "cc": {
@@ -8147,13 +8151,39 @@
    "pid": "d39e8be8-2090-4956-b138-cabea886aceb",
    "hero": "Crunch",
    "role": "offlane",
-   "lane": {
-    "opp": "Scarlett",
-    "oppSlug": "scarlett",
-    "wr": 46.9,
-    "n": 434
-   },
-   "adapt": [],
+   "lane": null,
+   "adapt": [
+    {
+     "slug": "augmentation",
+     "name": "Augmentation",
+     "into": 90,
+     "usual": 67,
+     "wr": 47.3,
+     "n": 264,
+     "has": true,
+     "vs": "Scarlett"
+    },
+    {
+     "slug": "earthshaker",
+     "name": "Earthshaker",
+     "into": 24,
+     "usual": 6,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Scarlett"
+    },
+    {
+     "slug": "forticus",
+     "name": "Forticus",
+     "into": 14,
+     "usual": 4,
+     "wr": null,
+     "n": null,
+     "has": false,
+     "vs": "Scarlett"
+    }
+   ],
    "needs": [
     {
      "why": "4 enemy kits heal themselves (Eden, Rampage, Countess, Zinx)",
@@ -8161,27 +8191,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "mutilator",
-      "name": "Mutilator",
-      "has": false
-     },
-     {
-      "slug": "tainted-blade",
-      "name": "Tainted Blade",
-      "has": true
-     },
-     {
-      "slug": "augmentation",
-      "name": "Augmentation",
-      "has": true
-     }
-    ],
-    "wr": 58.9,
-    "n": 124
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -8210,24 +8220,8 @@
    "pid": "a0c393cc-1437-4bdc-8168-64676ce2166c",
    "hero": "Argus",
    "role": "midlane",
-   "lane": {
-    "opp": "Countess",
-    "oppSlug": "countess",
-    "wr": 52.3,
-    "n": 194
-   },
-   "adapt": [
-    {
-     "slug": "tainted-scepter",
-     "name": "Tainted Scepter",
-     "into": 39,
-     "usual": 22,
-     "wr": 52.5,
-     "n": 2912,
-     "has": true,
-     "vs": "Countess"
-    }
-   ],
+   "lane": null,
+   "adapt": [],
    "needs": [
     {
      "why": "4 enemy kits heal themselves (Eden, Rampage, Countess, Zinx)",
@@ -8238,6 +8232,11 @@
    "core": {
     "items": [
      {
+      "slug": "azure-core",
+      "name": "Azure Core",
+      "has": true
+     },
+     {
       "slug": "combustion",
       "name": "Combustion",
       "has": false
@@ -8246,41 +8245,12 @@
       "slug": "wraith-leggings",
       "name": "Wraith Leggings",
       "has": true
-     },
-     {
-      "slug": "azure-core",
-      "name": "Azure Core",
-      "has": true
      }
     ],
-    "wr": 59.4,
-    "n": 197
+    "wr": 59.1,
+    "n": 44
    },
-   "coreVs": {
-    "vs": "Countess",
-    "items": [
-     {
-      "slug": "azure-core",
-      "name": "Azure Core",
-      "has": true
-     },
-     {
-      "slug": "entropy",
-      "name": "Entropy",
-      "has": true
-     },
-     {
-      "slug": "wraith-leggings",
-      "name": "Wraith Leggings",
-      "has": true
-     }
-    ],
-    "wr": 48.1,
-    "n": 27,
-    "pairN": 135,
-    "pairWr": 49.6,
-    "basis": "most played"
-   },
+   "coreVs": null,
    "built": [
     {
      "slug": "azure-core",
@@ -8311,10 +8281,21 @@
    "lane": {
     "opp": "Eden",
     "oppSlug": "eden",
-    "wr": 51.4,
-    "n": 657
+    "wr": 47.4,
+    "n": 24
    },
-   "adapt": [],
+   "adapt": [
+    {
+     "slug": "demolisher",
+     "name": "Demolisher",
+     "into": 34,
+     "usual": 24,
+     "wr": 44,
+     "n": 159,
+     "has": false,
+     "vs": "Eden"
+    }
+   ],
    "needs": [
     {
      "why": "4 enemy kits heal themselves (Eden, Rampage, Countess, Zinx)",
@@ -8330,6 +8311,11 @@
    "core": {
     "items": [
      {
+      "slug": "terminus",
+      "name": "Terminus",
+      "has": true
+     },
+     {
       "slug": "vanquisher",
       "name": "Vanquisher",
       "has": true
@@ -8338,41 +8324,12 @@
       "slug": "imperator",
       "name": "Imperator",
       "has": true
-     },
-     {
-      "slug": "terminus",
-      "name": "Terminus",
-      "has": true
      }
     ],
-    "wr": 56.8,
-    "n": 2105
+    "wr": 58,
+    "n": 88
    },
-   "coreVs": {
-    "vs": "Eden",
-    "items": [
-     {
-      "slug": "vanquisher",
-      "name": "Vanquisher",
-      "has": true
-     },
-     {
-      "slug": "terminus",
-      "name": "Terminus",
-      "has": true
-     },
-     {
-      "slug": "imperator",
-      "name": "Imperator",
-      "has": true
-     }
-    ],
-    "wr": 59.2,
-    "n": 142,
-    "pairN": 393,
-    "pairWr": 50.4,
-    "basis": "most played"
-   },
+   "coreVs": null,
    "built": [
     {
      "slug": "scattershot",
@@ -8400,24 +8357,8 @@
    "pid": "10edbf65-457d-48d0-9151-9df5b4fcb40a",
    "hero": "Gadget",
    "role": "support",
-   "lane": {
-    "opp": "Zinx",
-    "oppSlug": "zinx",
-    "wr": 52.7,
-    "n": 125
-   },
-   "adapt": [
-    {
-     "slug": "tainted-scepter",
-     "name": "Tainted Scepter",
-     "into": 38,
-     "usual": 30,
-     "wr": 53.1,
-     "n": 957,
-     "has": true,
-     "vs": "Zinx"
-    }
-   ],
+   "lane": null,
+   "adapt": [],
    "needs": [
     {
      "why": "4 enemy kits heal themselves (Eden, Rampage, Countess, Zinx)",
@@ -8425,27 +8366,7 @@
      "has": true
     }
    ],
-   "core": {
-    "items": [
-     {
-      "slug": "soulbinder",
-      "name": "Soulbinder",
-      "has": true
-     },
-     {
-      "slug": "timewarp",
-      "name": "Timewarp",
-      "has": false
-     },
-     {
-      "slug": "tainted-scepter",
-      "name": "Tainted Scepter",
-      "has": true
-     }
-    ],
-    "wr": 57.7,
-    "n": 78
-   },
+   "core": null,
    "coreVs": null,
    "built": [
     {
@@ -8473,8 +8394,8 @@
    "lane": {
     "opp": "Rampage",
     "oppSlug": "rampage",
-    "wr": 53.9,
-    "n": 637
+    "wr": 48.7,
+    "n": 28
    },
    "adapt": [],
    "needs": [
@@ -8487,23 +8408,23 @@
    "core": {
     "items": [
      {
-      "slug": "malady",
-      "name": "Malady",
+      "slug": "overlord",
+      "name": "Overlord",
+      "has": true
+     },
+     {
+      "slug": "basilisk",
+      "name": "Basilisk",
       "has": false
      },
      {
-      "slug": "terminus",
-      "name": "Terminus",
-      "has": false
-     },
-     {
-      "slug": "necrosis",
-      "name": "Necrosis",
+      "slug": "rapture",
+      "name": "Rapture",
       "has": false
      }
     ],
-    "wr": 62.6,
-    "n": 310
+    "wr": 64.1,
+    "n": 64
    },
    "coreVs": null,
    "built": [
@@ -8618,10 +8539,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 47.5,
-      "n": 1995,
-      "share": 14,
-      "base": 49.2,
+      "wr": 46.5,
+      "n": 86,
+      "share": 12,
+      "base": 52.1,
       "verdict": "below"
      },
      "plain": "Melee Axiom Strike hits a bit softer but comes back much sooner and gives a burst of speed on hero hits. Built for staying in claw stance and spinning through fights repeatedly."
@@ -8635,10 +8556,10 @@
       "25 random bonuses this game (every 2 min plus 9 takedowns), 1 in 4 each: about +6.3% damage, about +25 ability haste, about +4.7% move speed, about +7.8% max health (expected)"
      ],
      "field": {
-      "wr": 52.3,
-      "n": 2164,
-      "share": 15,
-      "base": 49.2,
+      "wr": 63.8,
+      "n": 80,
+      "share": 11,
+      "base": 52.1,
       "verdict": "above"
      },
      "plain": "Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick with no special Eden link."
@@ -8650,10 +8571,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.3,
-      "n": 1767,
-      "share": 82,
-      "base": 49.2,
+      "wr": 64.6,
+      "n": 65,
+      "share": 81,
+      "base": 52.1,
       "verdict": "above"
      },
      "plain": "Kills give stacking damage and speed for a short time. Helps Eden chain from one kill into the next in a team fight."
@@ -8664,13 +8585,7 @@
      "text": "Deal 10% increased damage to Enemy Heroes, but take 6% increased damage from all sources.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 56.3,
-      "n": 343,
-      "share": 16,
-      "base": 49.2,
-      "verdict": "above"
-     },
+     "field": null,
      "plain": "You deal more damage to heroes but take more from everything. Fits ranged Eden who can stay back; risky when diving in melee."
     },
     {
@@ -8680,11 +8595,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 50.5,
-      "n": 8205,
-      "share": 57,
-      "base": 49.2,
-      "verdict": "above"
+      "wr": 50.8,
+      "n": 374,
+      "share": 53,
+      "base": 52.1,
+      "verdict": "below"
      },
      "plain": "Removes slows, stuns and other debuffs and gives a short shield. Save it for when you get caught, then keep shooting or swap stance and fight back."
     }
@@ -8719,17 +8634,17 @@
     "Masterpiece (Eternal minor): Kills grant 4% Bonus Damage and 5% Movement Speed for 12s, stacking up to 5 times.",
     "Prima Donna (Eternal minor): Deal 10% increased damage to Enemy Heroes, but take 6% increased damage from all sources.",
     "Kinetic Waltz (augment): Axiom Strike deals 90% damage, has 30% reduced cooldown and grants 35% movement speed for 1.5s when damaging Enemy Heroes.",
-    "Sustain: 22% lifesteal; Terminus: On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat.; Liberator: Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.; 1,900 healing recorded.",
-    "Loadout augment Kinetic Waltz: Melee Axiom Strike hits a bit softer but comes back much sooner and gives a burst of speed on hero hits. Built for staying in claw stance and spinning through fights repeatedly. (game text: Axiom Strike deals 90% damage, has 30% reduced cooldown and grants 35% movement speed for 1.5s when damaging Enemy Heroes.) Field: 47.5% in 1995 games, 14% of picks, below the hero-role's 49.2%.",
-    "Loadout Eternal Lotus: Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick with no special Eden link. (game text: Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.) [25 random bonuses this game (every 2 min plus 9 takedowns), 1 in 4 each: about +6.3% damage, about +25 ability haste, about +4.7% move speed, about +7.8% max health (expected)] Field: 52.3% in 2164 games, 15% of picks, above the hero-role's 49.2%.",
-    "Loadout minor Masterpiece: Kills give stacking damage and speed for a short time. Helps Eden chain from one kill into the next in a team fight. (game text: Kills grant 4% Bonus Damage and 5% Movement Speed for 12s, stacking up to 5 times.) Field: 52.3% in 1767 games, 82% of picks, above the hero-role's 49.2%.",
-    "Loadout minor Prima Donna: You deal more damage to heroes but take more from everything. Fits ranged Eden who can stay back; risky when diving in melee. (game text: Deal 10% increased damage to Enemy Heroes, but take 6% increased damage from all sources.) Field: 56.3% in 343 games, 16% of picks, above the hero-role's 49.2%.",
-    "Loadout crest Liberator: Removes slows, stuns and other debuffs and gives a short shield. Save it for when you get caught, then keep shooting or swap stance and fight back. (game text: Purifying Guard:  Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.) Field: 50.5% in 8205 games, 57% of picks, above the hero-role's 49.2%.",
+    "Sustain: 22% lifesteal; Terminus: On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat.; Liberator: Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.; 1,900 healing recorded.",
+    "Loadout augment Kinetic Waltz: Melee Axiom Strike hits a bit softer but comes back much sooner and gives a burst of speed on hero hits. Built for staying in claw stance and spinning through fights repeatedly. (game text: Axiom Strike deals 90% damage, has 30% reduced cooldown and grants 35% movement speed for 1.5s when damaging Enemy Heroes.) Field: 46.5% in 86 games, 12% of picks, below the hero-role's 52.1%.",
+    "Loadout Eternal Lotus: Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick with no special Eden link. (game text: Every 2 minutes and every Takedown randomly grants +1% Damage, +4 Ability Haste, +0.75% Move Speed, or +1.25% Max Health.) [25 random bonuses this game (every 2 min plus 9 takedowns), 1 in 4 each: about +6.3% damage, about +25 ability haste, about +4.7% move speed, about +7.8% max health (expected)] Field: 63.8% in 80 games, 11% of picks, above the hero-role's 52.1%.",
+    "Loadout minor Masterpiece: Kills give stacking damage and speed for a short time. Helps Eden chain from one kill into the next in a team fight. (game text: Kills grant 4% Bonus Damage and 5% Movement Speed for 12s, stacking up to 5 times.) Field: 64.6% in 65 games, 81% of picks, above the hero-role's 52.1%.",
+    "Loadout minor Prima Donna: You deal more damage to heroes but take more from everything. Fits ranged Eden who can stay back; risky when diving in melee. (game text: Deal 10% increased damage to Enemy Heroes, but take 6% increased damage from all sources.)",
+    "Loadout crest Liberator: Removes slows, stuns and other debuffs and gives a short shield. Save it for when you get caught, then keep shooting or swap stance and fight back. (game text: Purifying Guard:  Cleanse all Debuffs. Gain a 80 (+100%) Shield for 2.5s.) Field: 50.8% in 374 games, 53% of picks, below the hero-role's 52.1%.",
     "Stack (Kept alive in fights): 3 effects on one trigger: Terminus, Liberator, Lotus. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Healing off the damage): 2 effects on one trigger: Terminus, Liberator.",
     "The Eternal was part of it: Lotus (Masterpiece + Prima Donna) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 4 players Eden killed built physical armor (Khaimera). Anti-heal on Crunch, Argus, Gadget. We killed Eden 10 times.",
-    "Copy it? Lotus (Masterpiece + Prima Donna): 57% in 228 Eden carry games, above the hero's 49.2%; this 3-item core: 55.3% in 559 games, above the 53.7% of that hero-role's cores. Proven this patch: worth copying."
+    "Copy it? Too few Eden carry games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": null,
@@ -8928,7 +8843,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Liberator",
@@ -8955,34 +8870,34 @@
      "vsNorm": {
       "dpm": {
        "value": 1452.38,
-       "pct": 89
+       "pct": 88
       },
       "share": {
        "value": 0.33,
-       "pct": 86
+       "pct": 80
       },
       "kp": {
        "value": 0.45,
-       "pct": 48
+       "pct": 45
       },
       "dp10": {
        "value": 3.13,
-       "pct": 86
+       "pct": 84
       },
       "gpm": {
        "value": 538.38,
-       "pct": 56
+       "pct": 62
       },
       "hpm": {
        "value": 59.38,
-       "pct": 20
+       "pct": 23
       },
       "mpm": {
        "value": 1104.13,
        "pct": 98
       }
      },
-     "normN": 3566
+     "normN": 703
     },
     "worked": {
      "stacks": [
@@ -8993,7 +8908,7 @@
         {
          "name": "Terminus",
          "kind": "item",
-         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
         },
         {
          "name": "Liberator",
@@ -9015,7 +8930,7 @@
         {
          "name": "Terminus",
          "kind": "item",
-         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
         },
         {
          "name": "Liberator",
@@ -9042,8 +8957,8 @@
       }
      ],
      "copy": {
-      "verdict": "proven",
-      "text": "Lotus (Masterpiece + Prima Donna): 57% in 228 Eden carry games, above the hero's 49.2%; this 3-item core: 55.3% in 559 games, above the 53.7% of that hero-role's cores. Proven this patch: worth copying."
+      "verdict": "unknown",
+      "text": "Too few Eden carry games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
@@ -9054,10 +8969,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 47.5,
-       "n": 1995,
-       "share": 14,
-       "base": 49.2,
+       "wr": 46.5,
+       "n": 86,
+       "share": 12,
+       "base": 52.1,
        "verdict": "below"
       },
       "plain": "Melee Axiom Strike hits a bit softer but comes back much sooner and gives a burst of speed on hero hits. Built for staying in claw stance and spinning through fights repeatedly."
@@ -9071,10 +8986,10 @@
        "25 random bonuses this game (every 2 min plus 9 takedowns), 1 in 4 each: about +6.3% damage, about +25 ability haste, about +4.7% move speed, about +7.8% max health (expected)"
       ],
       "field": {
-       "wr": 52.3,
-       "n": 2164,
-       "share": 15,
-       "base": 49.2,
+       "wr": 63.8,
+       "n": 80,
+       "share": 11,
+       "base": 52.1,
        "verdict": "above"
       },
       "plain": "Random small boosts every few minutes and on takedowns: damage, ability cooldowns, speed or health. A generic scaling pick with no special Eden link."
@@ -9086,10 +9001,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.3,
-       "n": 1767,
-       "share": 82,
-       "base": 49.2,
+       "wr": 64.6,
+       "n": 65,
+       "share": 81,
+       "base": 52.1,
        "verdict": "above"
       },
       "plain": "Kills give stacking damage and speed for a short time. Helps Eden chain from one kill into the next in a team fight."
@@ -9100,13 +9015,7 @@
       "text": "Deal 10% increased damage to Enemy Heroes, but take 6% increased damage from all sources.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 56.3,
-       "n": 343,
-       "share": 16,
-       "base": 49.2,
-       "verdict": "above"
-      },
+      "field": null,
       "plain": "You deal more damage to heroes but take more from everything. Fits ranged Eden who can stay back; risky when diving in melee."
      },
      {
@@ -9116,11 +9025,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 50.5,
-       "n": 8205,
-       "share": 57,
-       "base": 49.2,
-       "verdict": "above"
+       "wr": 50.8,
+       "n": 374,
+       "share": 53,
+       "base": 52.1,
+       "verdict": "below"
       },
       "plain": "Removes slows, stuns and other debuffs and gives a short shield. Save it for when you get caught, then keep shooting or swap stance and fight back."
      }
@@ -9304,7 +9213,7 @@
       {
        "name": "Terminus",
        "kind": "item",
-       "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+       "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
       },
       {
        "name": "Liberator",
@@ -9330,34 +9239,34 @@
     "vsNorm": {
      "dpm": {
       "value": 1452.38,
-      "pct": 89
+      "pct": 88
      },
      "share": {
       "value": 0.33,
-      "pct": 86
+      "pct": 80
      },
      "kp": {
       "value": 0.45,
-      "pct": 48
+      "pct": 45
      },
      "dp10": {
       "value": 3.13,
-      "pct": 86
+      "pct": 84
      },
      "gpm": {
       "value": 538.38,
-      "pct": 56
+      "pct": 62
      },
      "hpm": {
       "value": 59.38,
-      "pct": 20
+      "pct": 23
      },
      "mpm": {
       "value": 1104.13,
       "pct": 98
      }
     },
-    "normN": 3566
+    "normN": 703
    },
    "worked": {
     "stacks": [
@@ -9368,7 +9277,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Liberator",
@@ -9390,7 +9299,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Liberator",
@@ -9417,8 +9326,8 @@
      }
     ],
     "copy": {
-     "verdict": "proven",
-     "text": "Lotus (Masterpiece + Prima Donna): 57% in 228 Eden carry games, above the hero's 49.2%; this 3-item core: 55.3% in 559 games, above the 53.7% of that hero-role's cores. Proven this patch: worth copying."
+     "verdict": "unknown",
+     "text": "Too few Eden carry games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": false,
@@ -9436,7 +9345,7 @@
     {
      "kind": "augment",
      "name": "Volcaic Slam",
-     "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s.",
+     "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
      "ability": {
       "name": "Cindara",
       "key": "LMB",
@@ -9445,13 +9354,13 @@
       "cdHaste": null
      },
      "numbers": [
-      "20 + 4 a level: 92 at level 18"
+      "20 + 3 a level: 74 at level 18"
      ],
      "field": {
-      "wr": 52.3,
-      "n": 11898,
-      "share": 85,
-      "base": 51.9,
+      "wr": 44.5,
+      "n": 416,
+      "share": 86,
+      "base": 43.9,
       "verdict": "level"
      },
      "plain": "When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of."
@@ -9463,10 +9372,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 55.1,
-      "n": 5502,
-      "share": 39,
-      "base": 51.9,
+      "wr": 46.7,
+      "n": 135,
+      "share": 28,
+      "base": 43.9,
       "verdict": "above"
      },
      "plain": "Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way."
@@ -9480,10 +9389,10 @@
       "30 + 14 a level: 282 at level 18"
      ],
      "field": {
-      "wr": 56.2,
-      "n": 3899,
-      "share": 71,
-      "base": 51.9,
+      "wr": 51.1,
+      "n": 94,
+      "share": 70,
+      "base": 43.9,
       "verdict": "above"
      },
      "plain": "A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent."
@@ -9495,10 +9404,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 55.5,
-      "n": 3780,
-      "share": 69,
-      "base": 51.9,
+      "wr": 47.1,
+      "n": 87,
+      "share": 64,
+      "base": 43.9,
       "verdict": "above"
      },
      "plain": "Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade."
@@ -9510,11 +9419,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.8,
-      "n": 1603,
-      "share": 11,
-      "base": 51.9,
-      "verdict": "level"
+      "wr": 45.7,
+      "n": 46,
+      "share": 10,
+      "base": 43.9,
+      "verdict": "above"
      },
      "plain": "A long-range shot that grounds the first hero hit, stopping their dashes and jumps. Land it on a slippery target first so they cannot escape your First Intent and Swan Song follow-up."
     }
@@ -9571,15 +9480,15 @@
     "The Perforator (item): On dealing Ability Damage: Slows by 10% for 1s.",
     "Gravitum (crest): Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.",
     "Fracture (Eternal minor): Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.",
-    "Volcaic Slam (augment): Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s.",
+    "Volcaic Slam (augment): Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
     "Sustain: 16% omnivamp; 1,902 healing recorded.",
     "Toughness: +400 health, +40 physical armor; took 33,080 damage, mitigated 34,664, died 4 times.",
     "Lesson: Scarlett's penetration cut through: Crunch took about 34% more physical damage than their armor alone allows (estimate: at level 18 their armor was about 177, about 107 after 17 flat + 30% penetration).",
-    "Loadout augment Volcaic Slam: When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of. (game text: Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s.) (changes Cindara) [20 + 4 a level: 92 at level 18] Field: 52.3% in 11898 games, 85% of picks, level the hero-role's 51.9%.",
-    "Loadout Eternal Knell: Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way. (game text: Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded.) Field: 55.1% in 5502 games, 39% of picks, above the hero-role's 51.9%.",
-    "Loadout minor Patina: A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent. (game text: Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds.) [30 + 14 a level: 282 at level 18] Field: 56.2% in 3899 games, 71% of picks, above the hero-role's 51.9%.",
-    "Loadout minor Fracture: Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade. (game text: Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.) Field: 55.5% in 3780 games, 69% of picks, above the hero-role's 51.9%.",
-    "Loadout crest Gravitum: A long-range shot that grounds the first hero hit, stopping their dashes and jumps. Land it on a slippery target first so they cannot escape your First Intent and Swan Song follow-up. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 52.8% in 1603 games, 11% of picks, level the hero-role's 51.9%.",
+    "Loadout augment Volcaic Slam: When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of. (game text: Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.) (changes Cindara) [20 + 3 a level: 74 at level 18] Field: 44.5% in 416 games, 86% of picks, level the hero-role's 43.9%.",
+    "Loadout Eternal Knell: Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way. (game text: Attacks and abilities against Enemy Heroes apply a stack of Rust for 5s. Each stack shreds 2% (+0.2% per Level) Physical Armor and Magical Armor, stacking up to 4 times. Gain 75% of the Armors shredded.) Field: 46.7% in 135 games, 28% of picks, above the hero-role's 43.9%.",
+    "Loadout minor Patina: A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent. (game text: Gain a 30 (+14 per level) Shield when not taking damage for 10s. Gain 4% Movement Speed while the shield holds.) [30 + 14 a level: 282 at level 18] Field: 51.1% in 94 games, 70% of picks, above the hero-role's 43.9%.",
+    "Loadout minor Fracture: Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade. (game text: Deal 4% (+0.2% per level) more damage against targets with maximum stacks of Rust.) Field: 47.1% in 87 games, 64% of picks, above the hero-role's 43.9%.",
+    "Loadout crest Gravitum: A long-range shot that grounds the first hero hit, stopping their dashes and jumps. Land it on a slippery target first so they cannot escape your First Intent and Swan Song follow-up. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 45.7% in 46 games, 10% of picks, above the hero-role's 43.9%.",
     "Stack (Kept alive in fights): 6 effects on one trigger: Mutilator, Infernum, Citadel, The Perforator, Knell, Patina. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Mutilator, The Perforator. Scarlett has 4 damaging abilities (Ashen Vow, First Intent, Swan Song hit an area, so one cast sets them off on several heroes), and 40 ability haste brought them back 29% sooner: more casts, more triggers.",
     "Stack (Every basic attack set off): 2 effects on one trigger: Mutilator, Infernum.",
@@ -9587,7 +9496,7 @@
     "Stack (Healing off the damage): 2 effects on one trigger: Mutilator, Gravitum.",
     "The Eternal was part of it: Knell (Patina + Fracture) sits on the same trigger as the items (kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 2 players Scarlett killed built physical armor (Crunch). Anti-heal on Crunch, Argus, Gadget. Health items on Crunch raised the %-health damage they took. We killed Scarlett 4 times.",
-    "Copy it? Knell (Patina + Fracture): 56.1% in 2,987 Scarlett offlane games, above the hero's 51.9%. Proven this patch: worth copying."
+    "Copy it? Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
    ],
    "card": {
     "ult": {
@@ -9752,7 +9661,7 @@
       {
        "name": "Volcaic Slam",
        "kind": "augment",
-       "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s."
+       "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s."
       }
      ],
      "items": [
@@ -9843,23 +9752,23 @@
      "vsNorm": {
       "dpm": {
        "value": 801.69,
-       "pct": 48
+       "pct": 64
       },
       "share": {
        "value": 0.18,
-       "pct": 30
+       "pct": 38
       },
       "kp": {
        "value": 0.45,
-       "pct": 79
+       "pct": 88
       },
       "dp10": {
        "value": 1.25,
-       "pct": 45
+       "pct": 34
       },
       "gpm": {
        "value": 448.63,
-       "pct": 29
+       "pct": 52
       },
       "hpm": {
        "value": 59.44,
@@ -9867,10 +9776,10 @@
       },
       "mpm": {
        "value": 1083.25,
-       "pct": 59
+       "pct": 68
       }
      },
-     "normN": 4446
+     "normN": 483
     },
     "worked": {
      "stacks": [
@@ -9918,7 +9827,7 @@
         {
          "name": "Mutilator",
          "kind": "item",
-         "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+         "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
         },
         {
          "name": "The Perforator",
@@ -10001,14 +9910,14 @@
      ],
      "copy": {
       "verdict": "proven",
-      "text": "Knell (Patina + Fracture): 56.1% in 2,987 Scarlett offlane games, above the hero's 51.9%. Proven this patch: worth copying."
+      "text": "Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
      }
     },
     "loadout": [
      {
       "kind": "augment",
       "name": "Volcaic Slam",
-      "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s.",
+      "text": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s.",
       "ability": {
        "name": "Cindara",
        "key": "LMB",
@@ -10017,13 +9926,13 @@
        "cdHaste": null
       },
       "numbers": [
-       "20 + 4 a level: 92 at level 18"
+       "20 + 3 a level: 74 at level 18"
       ],
       "field": {
-       "wr": 52.3,
-       "n": 11898,
-       "share": 85,
-       "base": 51.9,
+       "wr": 44.5,
+       "n": 416,
+       "share": 86,
+       "base": 43.9,
        "verdict": "level"
       },
       "plain": "When an outer-edge Ashen Vow hit empowers your next Cindara, that lantern slam also leaves a rupture that erupts and slows. It gives your Ashen Vow into Cindara combo a second hit and makes it hard to walk out of."
@@ -10035,10 +9944,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 55.1,
-       "n": 5502,
-       "share": 39,
-       "base": 51.9,
+       "wr": 46.7,
+       "n": 135,
+       "share": 28,
+       "base": 43.9,
        "verdict": "above"
       },
       "plain": "Every Cindara swing and ability on a hero adds Rust, cutting their armor and adding some to yours. Your fast stab and slam combos hit max Rust quickly, so longer trades against bruisers and tanks swing your way."
@@ -10052,10 +9961,10 @@
        "30 + 14 a level: 282 at level 18"
       ],
       "field": {
-       "wr": 56.2,
-       "n": 3899,
-       "share": 71,
-       "base": 51.9,
+       "wr": 51.1,
+       "n": 94,
+       "share": 70,
+       "base": 43.9,
        "verdict": "above"
       },
       "plain": "A small shield and some move speed come back after you go untouched for 10s. Mostly a lane and roaming comfort piece; it softens the first poke before you dash in with First Intent."
@@ -10067,10 +9976,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 55.5,
-       "n": 3780,
-       "share": 69,
-       "base": 51.9,
+       "wr": 47.1,
+       "n": 87,
+       "share": 64,
+       "base": 43.9,
        "verdict": "above"
       },
       "plain": "Extra damage on anyone carrying max Rust from Knell. Since Scarlett chains stabs, slams and Cindara swings, she reaches max stacks fast, so this is a steady bonus through every extended trade."
@@ -10082,11 +9991,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.8,
-       "n": 1603,
-       "share": 11,
-       "base": 51.9,
-       "verdict": "level"
+       "wr": 45.7,
+       "n": 46,
+       "share": 10,
+       "base": 43.9,
+       "verdict": "above"
       },
       "plain": "A long-range shot that grounds the first hero hit, stopping their dashes and jumps. Land it on a slippery target first so they cannot escape your First Intent and Swan Song follow-up."
      }
@@ -10211,7 +10120,7 @@
      {
       "name": "Volcaic Slam",
       "kind": "augment",
-      "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+4 per Level) (+25%) Damage to Enemies and Slows by 40% for 1.25s."
+      "how": "Empowered Cindara leaves behind a rupture that erupts after 0.5s. The eruption deals 20 (+3 per Level) (+20%) Damage to Enemies and Slows by 40% for 1.25s."
      }
     ],
     "items": [
@@ -10301,23 +10210,23 @@
     "vsNorm": {
      "dpm": {
       "value": 801.69,
-      "pct": 48
+      "pct": 64
      },
      "share": {
       "value": 0.18,
-      "pct": 30
+      "pct": 38
      },
      "kp": {
       "value": 0.45,
-      "pct": 79
+      "pct": 88
      },
      "dp10": {
       "value": 1.25,
-      "pct": 45
+      "pct": 34
      },
      "gpm": {
       "value": 448.63,
-      "pct": 29
+      "pct": 52
      },
      "hpm": {
       "value": 59.44,
@@ -10325,10 +10234,10 @@
      },
      "mpm": {
       "value": 1083.25,
-      "pct": 59
+      "pct": 68
      }
     },
-    "normN": 4446
+    "normN": 483
    },
    "worked": {
     "stacks": [
@@ -10376,7 +10285,7 @@
        {
         "name": "Mutilator",
         "kind": "item",
-        "text": "Ability Hits on Heroes: Apply Mutilate 3 times (once per ability)."
+        "text": "Ability Hits on Heroes: Apply Mutilate 3.5 times (once per ability)."
        },
        {
         "name": "The Perforator",
@@ -10459,7 +10368,7 @@
     ],
     "copy": {
      "verdict": "proven",
-     "text": "Knell (Patina + Fracture): 56.1% in 2,987 Scarlett offlane games, above the hero's 51.9%. Proven this patch: worth copying."
+     "text": "Knell: 46.7% in 135 Scarlett offlane games, above the hero's 43.9%. Proven this patch: worth copying."
     }
    },
    "us": false,
@@ -10486,10 +10395,10 @@
      },
      "numbers": [],
      "field": {
-      "wr": 48.7,
-      "n": 9226,
-      "share": 87,
-      "base": 48.5,
+      "wr": 45.5,
+      "n": 369,
+      "share": 88,
+      "base": 46.4,
       "verdict": "level"
      },
      "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -10503,10 +10412,10 @@
       "7% growing 0.4% a minute: about 19.8% by the end (32 min)"
      ],
      "field": {
-      "wr": 50.1,
-      "n": 975,
+      "wr": 51.3,
+      "n": 39,
       "share": 9,
-      "base": 48.5,
+      "base": 46.4,
       "verdict": "above"
      },
      "plain": "Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl."
@@ -10518,10 +10427,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 50.4,
-      "n": 832,
-      "share": 85,
-      "base": 48.5,
+      "wr": 52.8,
+      "n": 36,
+      "share": 92,
+      "base": 46.4,
       "verdict": "above"
      },
      "plain": "Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights."
@@ -10533,10 +10442,10 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 51.7,
-      "n": 782,
-      "share": 80,
-      "base": 48.5,
+      "wr": 54.8,
+      "n": 31,
+      "share": 79,
+      "base": 46.4,
       "verdict": "above"
      },
      "plain": "After you cast Re-Crunch, your other cooldowns tick down much faster for a moment and you get a shield. Cast ultimate mid-fight to chain into a second full combo."
@@ -10548,11 +10457,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 48.8,
-      "n": 685,
-      "share": 6,
-      "base": 48.5,
-      "verdict": "level"
+      "wr": 50,
+      "n": 36,
+      "share": 9,
+      "base": 46.4,
+      "verdict": "above"
      },
      "plain": "Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo."
     }
@@ -10598,7 +10507,7 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Damage well above normal. 1,243 hero damage a minute, more than 85% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum.",
+    "Lead story: Damage well above normal. 1,243 hero damage a minute, more than 91% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum.",
     "Re-Crunch at rank 3: 20s base, about 13.8s by the end (31% shorter) from 45 ability haste: Augmentation 20, Tainted Blade 10, Draconum 15.",
     "13 takedowns (7 kills, 6 assists) fed: Draconum (Flow).",
     "Their build heals off damage: anti-heal (the Tainted items) cuts it.",
@@ -10612,17 +10521,17 @@
     "Combo Crunch (augment): Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.",
     "Sustain: 4% omnivamp; Salvation: On going below 30% Health: Gain a (+25%) Shield for 6s. Reduced to 50% Effectiveness for Ranged Heroes. Gain 10% Omnivamp for 6s.; Draconum: On dealing damage to Heroes or Monsters: Gain 2% increased Healing for 5s. Stacks up to 10 times.; Draconum: On Takedown: Restore (+120%)(+6%) Health.; Lich: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.; 15,999 healing recorded.",
     "Toughness: +1225 health, +40 physical armor, +25% tenacity; took 57,020 damage, mitigated 46,704, died 5 times.",
-    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 48.7% in 9226 games, 87% of picks, level the hero-role's 48.5%.",
-    "Loadout Eternal Vesh: Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 19.8% by the end (32 min)] Field: 50.1% in 975 games, 9% of picks, above the hero-role's 48.5%.",
-    "Loadout minor Lich: Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 50.4% in 832 games, 85% of picks, above the hero-role's 48.5%.",
-    "Loadout minor Phylactery: After you cast Re-Crunch, your other cooldowns tick down much faster for a moment and you get a shield. Cast ultimate mid-fight to chain into a second full combo. (game text: After your Ultimate, gain 100% Cooldown Progression for 4s and a shield equal to 15% of Max Mana for 4s. 20s cooldown.) Field: 51.7% in 782 games, 80% of picks, above the hero-role's 48.5%.",
-    "Loadout crest Gravitum: Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 48.8% in 685 games, 6% of picks, level the hero-role's 48.5%.",
+    "Loadout augment Combo Crunch: Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts. (game text: Dealing damage with Cross Crunch grants 7.5% Total Attack Speed for 3s, stacking up to 4 times.) (changes Cross Crunch) Field: 45.5% in 369 games, 88% of picks, level the hero-role's 46.4%.",
+    "Loadout Eternal Vesh: Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl. (game text: Ability damage dealt to Enemy Heroes deals 7% (+0.4% per minute) of that damage as a DoT over 3s.) [7% growing 0.4% a minute: about 19.8% by the end (32 min)] Field: 51.3% in 39 games, 9% of picks, above the hero-role's 46.4%.",
+    "Loadout minor Lich: Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights. (game text: Gain 4%/7%/10%/14% Magical Lifesteal at Levels 1/6/11/16.) Field: 52.8% in 36 games, 92% of picks, above the hero-role's 46.4%.",
+    "Loadout minor Phylactery: After you cast Re-Crunch, your other cooldowns tick down much faster for a moment and you get a shield. Cast ultimate mid-fight to chain into a second full combo. (game text: After your Ultimate, gain 100% Cooldown Progression for 4s and a shield equal to 15% of Max Mana for 4s. 20s cooldown.) Field: 54.8% in 31 games, 79% of picks, above the hero-role's 46.4%.",
+    "Loadout crest Gravitum: Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo. (game text: Polarity Blast:  Fire a Projectile of Unstable Energy. Pierces Non-Heroes and has infinite range. Deals 80 (+20%) Damage. Grounds the first Hero hit for 2s.) Field: 50% in 36 games, 9% of picks, above the hero-role's 46.4%.",
     "Stack (Healing off the damage): 4 effects on one trigger: Salvation, Draconum, Gravitum, Lich.",
     "Stack (Every ability hit set off): 2 effects on one trigger: Tainted Blade, Vesh. Crunch has 3 damaging abilities (Forward Crunch, Left Crunch, Right Crunch hit an area, so one cast sets them off on several heroes), and 45 ability haste brought them back 31% sooner: more casts, more triggers.",
     "Stack (Kept alive in fights): 2 effects on one trigger: Salvation, Phylactery. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "The Eternal was part of it: Vesh (Lich + Phylactery) sits on the same triggers as the items (healing off the damage; every ability hit set off; kept alive in fights), so the same fights paid out in both damage and staying power.",
     "Countered? 2 of the 4 players Crunch killed built physical armor (Rampage, Scarlett). Anti-heal on Rampage. We killed Crunch 5 times.",
-    "Copy it? Vesh (Lich + Phylactery): 51.7% in 683 Crunch offlane games, above the hero's 48.5%. Proven this patch: worth copying."
+    "Copy it? Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": {
@@ -10716,8 +10625,8 @@
       {
        "name": "🎮 private",
        "hero": "Scarlett",
-       "armor": 160,
-       "after": 160,
+       "armor": 157,
+       "after": 157,
        "more": 0,
        "diedTo": 1,
        "level": 18,
@@ -10893,7 +10802,7 @@
      "lead": {
       "id": "damage",
       "title": "Damage well above normal",
-      "text": "1,243 hero damage a minute, more than 85% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum."
+      "text": "1,243 hero damage a minute, more than 91% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum."
      },
      "tabs": [
       "damage",
@@ -10903,7 +10812,7 @@
      "vsNorm": {
       "dpm": {
        "value": 1242.66,
-       "pct": 85
+       "pct": 91
       },
       "share": {
        "value": 0.23,
@@ -10911,26 +10820,26 @@
       },
       "kp": {
        "value": 0.37,
-       "pct": 69
+       "pct": 72
       },
       "dp10": {
        "value": 1.56,
-       "pct": 45
+       "pct": 44
       },
       "gpm": {
        "value": 554.28,
-       "pct": 79
+       "pct": 84
       },
       "hpm": {
        "value": 499.97,
-       "pct": 85
+       "pct": 88
       },
       "mpm": {
        "value": 1459.5,
-       "pct": 82
+       "pct": 84
       }
      },
-     "normN": 3316
+     "normN": 418
     },
     "worked": {
      "stacks": [
@@ -11012,8 +10921,8 @@
       }
      ],
      "copy": {
-      "verdict": "proven",
-      "text": "Vesh (Lich + Phylactery): 51.7% in 683 Crunch offlane games, above the hero's 48.5%. Proven this patch: worth copying."
+      "verdict": "unknown",
+      "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
@@ -11030,10 +10939,10 @@
       },
       "numbers": [],
       "field": {
-       "wr": 48.7,
-       "n": 9226,
-       "share": 87,
-       "base": 48.5,
+       "wr": 45.5,
+       "n": 369,
+       "share": 88,
+       "base": 46.4,
        "verdict": "level"
       },
       "plain": "Each empowered punch after an ability stacks attack speed. Weave ability, punch, ability, punch to keep the stacks up and land more hits between casts."
@@ -11047,10 +10956,10 @@
        "7% growing 0.4% a minute: about 19.8% by the end (32 min)"
       ],
       "field": {
-       "wr": 50.1,
-       "n": 975,
+       "wr": 51.3,
+       "n": 39,
        "share": 9,
-       "base": 48.5,
+       "base": 46.4,
        "verdict": "above"
       },
       "plain": "Every ability that hits a hero adds a short burn on top. Crunch casts constantly, so the burn stays up through a whole brawl."
@@ -11062,10 +10971,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 50.4,
-       "n": 832,
-       "share": 85,
-       "base": 48.5,
+       "wr": 52.8,
+       "n": 36,
+       "share": 92,
+       "base": 46.4,
        "verdict": "above"
       },
       "plain": "Heals you from magic damage. Crunch's empowered punch after each ability deals magic damage, so it gives a little sustain in fights."
@@ -11077,10 +10986,10 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 51.7,
-       "n": 782,
-       "share": 80,
-       "base": 48.5,
+       "wr": 54.8,
+       "n": 31,
+       "share": 79,
+       "base": 46.4,
        "verdict": "above"
       },
       "plain": "After you cast Re-Crunch, your other cooldowns tick down much faster for a moment and you get a shield. Cast ultimate mid-fight to chain into a second full combo."
@@ -11092,11 +11001,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 48.8,
-       "n": 685,
-       "share": 6,
-       "base": 48.5,
-       "verdict": "level"
+       "wr": 50,
+       "n": 36,
+       "share": 9,
+       "base": 46.4,
+       "verdict": "above"
       },
       "plain": "Fires a long-range shot that stops the first hero hit from dashing or jumping. Use it before Forward Crunch so the target cannot escape your combo."
      }
@@ -11156,8 +11065,8 @@
      {
       "name": "🎮 private",
       "hero": "Scarlett",
-      "armor": 160,
-      "after": 160,
+      "armor": 157,
+      "after": 157,
       "more": 0,
       "diedTo": 1,
       "level": 18,
@@ -11332,7 +11241,7 @@
     "lead": {
      "id": "damage",
      "title": "Damage well above normal",
-     "text": "1,243 hero damage a minute, more than 85% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum."
+     "text": "1,243 hero damage a minute, more than 91% of Crunch offlane players this patch (23% of the team's). The damage came from Augmentation, Tainted Blade, Draconum."
     },
     "tabs": [
      "damage",
@@ -11342,7 +11251,7 @@
     "vsNorm": {
      "dpm": {
       "value": 1242.66,
-      "pct": 85
+      "pct": 91
      },
      "share": {
       "value": 0.23,
@@ -11350,26 +11259,26 @@
      },
      "kp": {
       "value": 0.37,
-      "pct": 69
+      "pct": 72
      },
      "dp10": {
       "value": 1.56,
-      "pct": 45
+      "pct": 44
      },
      "gpm": {
       "value": 554.28,
-      "pct": 79
+      "pct": 84
      },
      "hpm": {
       "value": 499.97,
-      "pct": 85
+      "pct": 88
      },
      "mpm": {
       "value": 1459.5,
-      "pct": 82
+      "pct": 84
      }
     },
-    "normN": 3316
+    "normN": 418
    },
    "worked": {
     "stacks": [
@@ -11451,15 +11360,15 @@
      }
     ],
     "copy": {
-     "verdict": "proven",
-     "text": "Vesh (Lich + Phylactery): 51.7% in 683 Crunch offlane games, above the hero's 48.5%. Proven this patch: worth copying."
+     "verdict": "unknown",
+     "text": "Too few Crunch offlane games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": true,
    "why": [
     "standout"
    ],
-   "score": 0.66
+   "score": 0.61
   },
   "revenant": {
    "hero": "Revenant",
@@ -11469,14 +11378,14 @@
     {
      "kind": "augment",
      "name": "Quickdraw",
-     "text": "Revenant reloads 35% faster and jumps 25% higher.",
+     "text": "Revenant reloads 30% faster and jumps 25% higher.",
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.5,
-      "n": 6349,
-      "share": 29,
-      "base": 51,
+      "wr": 51.4,
+      "n": 220,
+      "share": 25,
+      "base": 47.3,
       "verdict": "above"
      },
      "plain": "Revenant reloads 35% faster after every four shots or when you reload with Hellfire Rounds. Less downtime between crit rounds means steadier damage, and the higher jump helps reposition."
@@ -11487,13 +11396,7 @@
      "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 51.4,
-      "n": 1247,
-      "share": 6,
-      "base": 51,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Heals you for part of your damage to heroes, more the lower your health. Your crit final rounds and Obliterate missiles hit hard, so this keeps you dueling when low."
     },
     {
@@ -11502,13 +11405,7 @@
      "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 51,
-      "n": 855,
-      "share": 69,
-      "base": 51,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Recent hero damage turns into extra lifesteal. A big Hellfire round or Obliterate volley makes your next shots heal more."
     },
     {
@@ -11517,13 +11414,7 @@
      "text": "Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.",
      "ability": null,
      "numbers": [],
-     "field": {
-      "wr": 51.4,
-      "n": 609,
-      "share": 49,
-      "base": 51,
-      "verdict": "level"
-     },
+     "field": null,
      "plain": "Takedowns pay extra gold that grows per takedown, and kills briefly boost Marrow's healing. It stacks with Bounty Hunter's kill gold, so a fed Revenant snowballs harder."
     },
     {
@@ -11533,11 +11424,11 @@
      "ability": null,
      "numbers": [],
      "field": {
-      "wr": 52.4,
-      "n": 12997,
-      "share": 59,
-      "base": 51,
-      "verdict": "above"
+      "wr": 48.2,
+      "n": 485,
+      "share": 56,
+      "base": 47.3,
+      "verdict": "level"
      },
      "plain": "A short dash that empowers your next physical hit, much stronger on a target below 20% health. Dash and fire your final round to execute, and a kill lets you recast it."
     }
@@ -11561,7 +11452,7 @@
    ],
    "ultPlus": [],
    "lines": [
-    "Lead story: Healed through fights. 207 healing a minute, more than 98% of Revenant carry players this patch.",
+    "Lead story: Damage well above normal. 1,545 hero damage a minute, more than 98% of Revenant carry players this patch (29% of the team's). The damage came from Scattershot, Imperator, Pacifier.",
     "22 takedowns (10 kills, 12 assists) fed: Roses (minor).",
     "Revenant dealt 49,425 hero damage, 29% of their team's, with +277 physical power from items.",
     "Penetration: Vanquisher 12; against Eden (level 16: about 105 physical armor, 93 after penetration; took 29,660 physical damage from heroes, 74% of all hero damage they took) and Rampage (level 16: about 153 physical armor, 141 after penetration; took 23,796 physical damage from heroes, 49% of all hero damage they took) that is about 6% and 5% more damage (estimate: percent penetration taken before flat).",
@@ -11570,19 +11461,19 @@
     "Pacifier (crest): Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health.",
     "Marrow (Eternal): Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
     "Blood Bank (Eternal minor): Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
-    "Sustain: 22% lifesteal; Terminus: On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat.; Equinox: On going below 40% Health: Gain a 350-750 Shield for 4s. Shield size increases with Level.; Blood Bank: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.; 6,618 healing recorded.",
+    "Sustain: 22% lifesteal; Terminus: On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat.; Equinox: On going below 40% Health: Gain a 350-750 Shield for 4s. Shield size increases with Level.; Blood Bank: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.; 6,618 healing recorded.",
     "Toughness: +20% tenacity; took 41,367 damage, mitigated 35,258, died 5 times.",
-    "Loadout augment Quickdraw: Revenant reloads 35% faster after every four shots or when you reload with Hellfire Rounds. Less downtime between crit rounds means steadier damage, and the higher jump helps reposition. (game text: Revenant reloads 35% faster and jumps 25% higher.) Field: 52.5% in 6349 games, 29% of picks, above the hero-role's 51%.",
-    "Loadout Eternal Marrow: Heals you for part of your damage to heroes, more the lower your health. Your crit final rounds and Obliterate missiles hit hard, so this keeps you dueling when low. (game text: Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)) Field: 51.4% in 1247 games, 6% of picks, level the hero-role's 51%.",
-    "Loadout minor Blood Bank: Recent hero damage turns into extra lifesteal. A big Hellfire round or Obliterate volley makes your next shots heal more. (game text: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.) Field: 51% in 855 games, 69% of picks, level the hero-role's 51%.",
-    "Loadout minor Roses: Takedowns pay extra gold that grows per takedown, and kills briefly boost Marrow's healing. It stacks with Bounty Hunter's kill gold, so a fed Revenant snowballs harder. (game text: Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.) Field: 51.4% in 609 games, 49% of picks, level the hero-role's 51%.",
-    "Loadout crest Pacifier: A short dash that empowers your next physical hit, much stronger on a target below 20% health. Dash and fire your final round to execute, and a kill lets you recast it. (game text: Adrenalize:  Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s.) Field: 52.4% in 12997 games, 59% of picks, above the hero-role's 51%.",
+    "Loadout augment Quickdraw: Revenant reloads 35% faster after every four shots or when you reload with Hellfire Rounds. Less downtime between crit rounds means steadier damage, and the higher jump helps reposition. (game text: Revenant reloads 30% faster and jumps 25% higher.) Field: 51.4% in 220 games, 25% of picks, above the hero-role's 47.3%.",
+    "Loadout Eternal Marrow: Heals you for part of your damage to heroes, more the lower your health. Your crit final rounds and Obliterate missiles hit hard, so this keeps you dueling when low. (game text: Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.))",
+    "Loadout minor Blood Bank: Recent hero damage turns into extra lifesteal. A big Hellfire round or Obliterate volley makes your next shots heal more. (game text: Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.)",
+    "Loadout minor Roses: Takedowns pay extra gold that grows per takedown, and kills briefly boost Marrow's healing. It stacks with Bounty Hunter's kill gold, so a fed Revenant snowballs harder. (game text: Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.)",
+    "Loadout crest Pacifier: A short dash that empowers your next physical hit, much stronger on a target below 20% health. Dash and fire your final round to execute, and a kill lets you recast it. (game text: Adrenalize:  Dash a short distance. Empower your next Physical Damage Instance within 3s. Deals 30 (+25%) Damage. Increased by 2.5x against Targets below 20% Max Health. Killing a Hero within 3s allows Adrenalize to be recast for 6s.) Field: 48.2% in 485 games, 56% of picks, level the hero-role's 47.3%.",
     "Stack (Healing off the damage): 4 effects on one trigger: Terminus, Pacifier, Marrow, Blood Bank.",
     "Stack (Kept alive in fights): 4 effects on one trigger: Terminus, Equinox, Pacifier, Marrow. Together they made staying in a long fight cheaper: more armor, shields or healing the longer it went.",
     "Stack (Finishing damage on low-health targets): 2 effects on one trigger: Vanquisher, Equinox. Once a fight started going their way, these finished it.",
     "The Eternal was part of it: Marrow (Blood Bank + Roses) sits on the same triggers as the items (healing off the damage; kept alive in fights), so every extra second in a fight made them harder to kill.",
     "Countered? 1 of the 4 players Revenant killed built physical armor (Rampage). Anti-heal on Rampage. We killed Revenant 5 times.",
-    "Copy it? Marrow (Blood Bank + Roses): 49.5% in 390 Revenant carry games, below the hero's 51%. It wins less than usual elsewhere: it beat us, not the field."
+    "Copy it? Too few Revenant carry games with this Eternal or core this patch to say whether it wins elsewhere."
    ],
    "card": {
     "ult": {
@@ -11679,8 +11570,8 @@
       {
        "name": "🎮 private",
        "hero": "Scarlett",
-       "armor": 160,
-       "after": 148,
+       "armor": 157,
+       "after": 145,
        "more": 5,
        "diedTo": 0,
        "level": 18,
@@ -11793,7 +11684,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Equinox",
@@ -11820,35 +11711,35 @@
     "powerLesson": null,
     "story": {
      "lead": {
-      "id": "sustain",
-      "title": "Healed through fights",
-      "text": "207 healing a minute, more than 98% of Revenant carry players this patch. It came from the Eternal setup (Marrow, Blood Bank) plus Pacifier, Terminus, Equinox."
+      "id": "damage",
+      "title": "Damage well above normal",
+      "text": "1,545 hero damage a minute, more than 98% of Revenant carry players this patch (29% of the team's). The damage came from Scattershot, Imperator, Pacifier."
      },
      "tabs": [
-      "alive",
       "damage",
-      "cooldowns"
+      "cooldowns",
+      "alive"
      ],
      "vsNorm": {
       "dpm": {
        "value": 1544.53,
-       "pct": 91
+       "pct": 98
       },
       "share": {
        "value": 0.29,
-       "pct": 78
+       "pct": 82
       },
       "kp": {
        "value": 0.63,
-       "pct": 84
+       "pct": 91
       },
       "dp10": {
        "value": 1.56,
-       "pct": 41
+       "pct": 36
       },
       "gpm": {
        "value": 593.28,
-       "pct": 88
+       "pct": 98
       },
       "hpm": {
        "value": 206.81,
@@ -11859,7 +11750,7 @@
        "pct": 98
       }
      },
-     "normN": 6890
+     "normN": 865
     },
     "worked": {
      "stacks": [
@@ -11870,7 +11761,7 @@
         {
          "name": "Terminus",
          "kind": "item",
-         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
         },
         {
          "name": "Pacifier",
@@ -11897,7 +11788,7 @@
         {
          "name": "Terminus",
          "kind": "item",
-         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+         "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
         },
         {
          "name": "Equinox",
@@ -11951,22 +11842,22 @@
       }
      ],
      "copy": {
-      "verdict": "beat-us",
-      "text": "Marrow (Blood Bank + Roses): 49.5% in 390 Revenant carry games, below the hero's 51%. It wins less than usual elsewhere: it beat us, not the field."
+      "verdict": "unknown",
+      "text": "Too few Revenant carry games with this Eternal or core this patch to say whether it wins elsewhere."
      }
     },
     "loadout": [
      {
       "kind": "augment",
       "name": "Quickdraw",
-      "text": "Revenant reloads 35% faster and jumps 25% higher.",
+      "text": "Revenant reloads 30% faster and jumps 25% higher.",
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.5,
-       "n": 6349,
-       "share": 29,
-       "base": 51,
+       "wr": 51.4,
+       "n": 220,
+       "share": 25,
+       "base": 47.3,
        "verdict": "above"
       },
       "plain": "Revenant reloads 35% faster after every four shots or when you reload with Hellfire Rounds. Less downtime between crit rounds means steadier damage, and the higher jump helps reposition."
@@ -11977,13 +11868,7 @@
       "text": "Heal for 6%/7%/8%/9% of damage dealt to Heroes, increased up to 15%/20%/25%/30% based on your Missing Health. (65% effectiveness for AoE attacks, 15% against monsters.)",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 51.4,
-       "n": 1247,
-       "share": 6,
-       "base": 51,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Heals you for part of your damage to heroes, more the lower your health. Your crit final rounds and Obliterate missiles hit hard, so this keeps you dueling when low."
      },
      {
@@ -11992,13 +11877,7 @@
       "text": "Store 100% of Hero damage as charges for 3s. Gain 0.75% Lifesteal per 100 charges.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 51,
-       "n": 855,
-       "share": 69,
-       "base": 51,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Recent hero damage turns into extra lifesteal. A big Hellfire round or Obliterate volley makes your next shots heal more."
      },
      {
@@ -12007,13 +11886,7 @@
       "text": "Takedowns grant 20 bonus gold per previous takedown, capped at +100g (5 takedowns). Hero kills also grant +50% effectiveness of Marrow’s Major for 8s.",
       "ability": null,
       "numbers": [],
-      "field": {
-       "wr": 51.4,
-       "n": 609,
-       "share": 49,
-       "base": 51,
-       "verdict": "level"
-      },
+      "field": null,
       "plain": "Takedowns pay extra gold that grows per takedown, and kills briefly boost Marrow's healing. It stacks with Bounty Hunter's kill gold, so a fed Revenant snowballs harder."
      },
      {
@@ -12023,11 +11896,11 @@
       "ability": null,
       "numbers": [],
       "field": {
-       "wr": 52.4,
-       "n": 12997,
-       "share": 59,
-       "base": 51,
-       "verdict": "above"
+       "wr": 48.2,
+       "n": 485,
+       "share": 56,
+       "base": 47.3,
+       "verdict": "level"
       },
       "plain": "A short dash that empowers your next physical hit, much stronger on a target below 20% health. Dash and fire your final round to execute, and a kill lets you recast it."
      }
@@ -12103,8 +11976,8 @@
      {
       "name": "🎮 private",
       "hero": "Scarlett",
-      "armor": 160,
-      "after": 148,
+      "armor": 157,
+      "after": 145,
       "more": 5,
       "diedTo": 0,
       "level": 18,
@@ -12217,7 +12090,7 @@
       {
        "name": "Terminus",
        "kind": "item",
-       "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+       "how": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
       },
       {
        "name": "Equinox",
@@ -12243,35 +12116,35 @@
    },
    "story": {
     "lead": {
-     "id": "sustain",
-     "title": "Healed through fights",
-     "text": "207 healing a minute, more than 98% of Revenant carry players this patch. It came from the Eternal setup (Marrow, Blood Bank) plus Pacifier, Terminus, Equinox."
+     "id": "damage",
+     "title": "Damage well above normal",
+     "text": "1,545 hero damage a minute, more than 98% of Revenant carry players this patch (29% of the team's). The damage came from Scattershot, Imperator, Pacifier."
     },
     "tabs": [
-     "alive",
      "damage",
-     "cooldowns"
+     "cooldowns",
+     "alive"
     ],
     "vsNorm": {
      "dpm": {
       "value": 1544.53,
-      "pct": 91
+      "pct": 98
      },
      "share": {
       "value": 0.29,
-      "pct": 78
+      "pct": 82
      },
      "kp": {
       "value": 0.63,
-      "pct": 84
+      "pct": 91
      },
      "dp10": {
       "value": 1.56,
-      "pct": 41
+      "pct": 36
      },
      "gpm": {
       "value": 593.28,
-      "pct": 88
+      "pct": 98
      },
      "hpm": {
       "value": 206.81,
@@ -12282,7 +12155,7 @@
       "pct": 98
      }
     },
-    "normN": 6890
+    "normN": 865
    },
    "worked": {
     "stacks": [
@@ -12293,7 +12166,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Pacifier",
@@ -12320,7 +12193,7 @@
        {
         "name": "Terminus",
         "kind": "item",
-        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+100%). The Shield slowly decays 15s after leaving combat."
+        "text": "On Overhealing from Lifesteal: Convert excess Healing into a Shield. Max Shield size: (+85%). The Shield slowly decays 15s after leaving combat."
        },
        {
         "name": "Equinox",
@@ -12374,8 +12247,8 @@
      }
     ],
     "copy": {
-     "verdict": "beat-us",
-     "text": "Marrow (Blood Bank + Roses): 49.5% in 390 Revenant carry games, below the hero's 51%. It wins less than usual elsewhere: it beat us, not the field."
+     "verdict": "unknown",
+     "text": "Too few Revenant carry games with this Eternal or core this patch to say whether it wins elsewhere."
     }
    },
    "us": true,
@@ -13102,16 +12975,16 @@
   },
   "field": {
    "us": {
-    "wr": 51.8,
-    "n": 17783,
+    "wr": 52.1,
+    "n": 2486,
     "band": "30-40% magical"
    },
    "them": {
-    "wr": 51.8,
-    "n": 17783,
+    "wr": 52.1,
+    "n": 2486,
     "band": "30-40% magical"
    },
-   "best": "20-30% magical (52.9% win)"
+   "best": "30-40% magical (52.1% win)"
   }
  },
  "loadoutCoach": {
