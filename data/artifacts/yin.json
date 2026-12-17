@@ -2,37 +2,37 @@
  "role": "jungle",
  "fieldPick": {
   "augment": {
-   "id": "138",
-   "name": "Storm of Salvation",
-   "wr": 52.5,
-   "n": 282,
-   "shrunkWr": 52.3,
-   "pickRate": 86.5,
-   "confidence": null,
-   "pBeat": null
-  },
-  "eternal": {
-   "name": "Vermis",
-   "wr": 51.6,
-   "n": 62,
-   "shrunkWr": 51.1,
-   "pickRate": 19,
+   "id": "137",
+   "name": "Energy Transfer",
+   "wr": 55.1,
+   "n": 69,
+   "shrunkWr": 53,
+   "pickRate": 10.5,
    "confidence": "toss-up",
    "pBeat": null
   },
+  "eternal": {
+   "name": "Weald",
+   "wr": 53.4,
+   "n": 395,
+   "shrunkWr": 53,
+   "pickRate": 60.1,
+   "confidence": "slight",
+   "pBeat": 0.88
+  },
   "minors": {
-   "minor1": "Mechadrive",
-   "minor2": "Melting Point",
-   "wr": 50,
-   "n": 4,
-   "basis": "most-picked"
+   "minor1": "Natural Resistance",
+   "minor2": "Taproot",
+   "wr": 66.7,
+   "n": 54,
+   "basis": "best-pair"
   },
   "crest": {
    "name": "Pacifier",
-   "wr": 58.9,
-   "n": 56,
-   "shrunkWr": 54.7,
-   "pickRate": 17.2,
+   "wr": 56.6,
+   "n": 99,
+   "shrunkWr": 54,
+   "pickRate": 15.1,
    "confidence": "toss-up",
    "pBeat": null
   }
@@ -46,7 +46,8 @@
   "notes": [
    "all combat numbers are simulator output on unverified constants",
    "checkpoint levels are provisional (no level timeline in the match feed)",
-   "evidence deltas carry finished-inventory survivorship bias"
+   "evidence deltas carry finished-inventory survivorship bias",
+   "the sim build reproduces only 33% of the field's core for Yin (it never builds Lightning Hawk, Bandit's Toll) — some of those items ride mechanics the sim doesn't model yet"
   ]
  },
  "build": {
@@ -56,9 +57,9 @@
     "name": "Mutilator",
     "slug": "mutilator",
     "spikeMinute": 9,
-    "playRatePct": 3.7,
-    "evidenceDeltaWr": 0.2,
-    "evidenceN": 13
+    "playRatePct": 3.1,
+    "evidenceDeltaWr": -0.4,
+    "evidenceN": 11
    },
    {
     "name": "The Perforator",
@@ -87,8 +88,8 @@
    {
     "name": "Basilisk",
     "slug": "basilisk",
-    "spikeMinute": 36,
-    "playRatePct": 0,
+    "spikeMinute": 35,
+    "playRatePct": 0.3,
     "evidenceDeltaWr": null,
     "evidenceN": null
    },
@@ -119,7 +120,7 @@
   },
   "manaFeasible": true
  },
- "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 9 (Mutilator), third item by minute 23. No Eternal clearly wins here; Vermis is the most-played of the tied options (51.6% over 62 games).",
+ "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 9 (Mutilator), third item by minute 23. The field wins most with Weald here (53.4% over 395 games).",
  "eternals": {
   "top": [
    {
@@ -616,7 +617,7 @@
    },
    {
     "item": "Basilisk",
-    "playRatePct": 0,
+    "playRatePct": 0.3,
     "bestObjective": "20s fight vs bruisers",
     "edgeVsPopularPct": 547.1
    },
@@ -632,15 +633,15 @@
  "metaBuildsSource": "role",
  "metaBuildsBand": "all",
  "metaBuildsBaseline": {
-  "n": 326,
-  "w": 169
+  "n": 657,
+  "w": 337
  },
  "metaBuildsByBand": {
   "all": {
    "builds": [
     {
-     "shareOfCores": 1,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.467,
+     "title": "Crit Frontline",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -655,25 +656,75 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 24,
-     "shrunkWr": 0.708,
+     "n": 49,
+     "shrunkWr": 0.573,
      "coreGold": 8850,
      "spikeMinute": 22,
+     "bestObjective": "physical survivability",
+     "whyLine": "Strongest meta core for physical survivability, online around minute 22 — about 3,951 effective HP vs physical in the sim.",
+     "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
+    },
+    {
+     "shareOfCores": 0.305,
+     "title": "On-Hit Burst",
+     "items": [
+      {
+       "name": "Storm Breaker",
+       "slug": "storm-breaker"
+      },
+      {
+       "name": "Sky Splitter",
+       "slug": "sky-splitter"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      }
+     ],
+     "n": 32,
+     "shrunkWr": 0.497,
+     "coreGold": 9100,
+     "spikeMinute": 23,
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 568 damage in one combo in the sim.",
+     "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
+    },
+    {
+     "shareOfCores": 0.229,
+     "title": "Crit Skirmisher",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Onixian Quiver",
+       "slug": "onixian-quiver"
+      },
+      {
+       "name": "Ashbringer",
+       "slug": "ashbringer"
+      }
+     ],
+     "n": 24,
+     "shrunkWr": 0.456,
+     "coreGold": 8750,
+     "spikeMinute": 22,
      "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 324 damage over a 10s rotation in the sim.",
-     "optimizer": "Optimizer sees 3.0× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 465 damage over a 10s rotation in the sim.",
+     "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
     }
    ],
    "baseline": {
-    "n": 326,
-    "w": 169
+    "n": 657,
+    "w": 337
    }
   }
  },
  "metaBuilds": [
   {
-   "shareOfCores": 1,
-   "title": "Crit Skirmisher",
+   "shareOfCores": 0.467,
+   "title": "Crit Frontline",
    "items": [
     {
      "name": "Lightning Hawk",
@@ -688,13 +739,63 @@
      "slug": "tainted-rounds"
     }
    ],
-   "n": 24,
-   "shrunkWr": 0.708,
+   "n": 49,
+   "shrunkWr": 0.573,
    "coreGold": 8850,
    "spikeMinute": 22,
+   "bestObjective": "physical survivability",
+   "whyLine": "Strongest meta core for physical survivability, online around minute 22 — about 3,951 effective HP vs physical in the sim.",
+   "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
+  },
+  {
+   "shareOfCores": 0.305,
+   "title": "On-Hit Burst",
+   "items": [
+    {
+     "name": "Storm Breaker",
+     "slug": "storm-breaker"
+    },
+    {
+     "name": "Sky Splitter",
+     "slug": "sky-splitter"
+    },
+    {
+     "name": "Tainted Rounds",
+     "slug": "tainted-rounds"
+    }
+   ],
+   "n": 32,
+   "shrunkWr": 0.497,
+   "coreGold": 9100,
+   "spikeMinute": 23,
+   "bestObjective": "one-combo burst",
+   "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 568 damage in one combo in the sim.",
+   "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
+  },
+  {
+   "shareOfCores": 0.229,
+   "title": "Crit Skirmisher",
+   "items": [
+    {
+     "name": "Lightning Hawk",
+     "slug": "lightning-hawk"
+    },
+    {
+     "name": "Onixian Quiver",
+     "slug": "onixian-quiver"
+    },
+    {
+     "name": "Ashbringer",
+     "slug": "ashbringer"
+    }
+   ],
+   "n": 24,
+   "shrunkWr": 0.456,
+   "coreGold": 8750,
+   "spikeMinute": 22,
    "bestObjective": "10s rotation damage",
-   "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 324 damage over a 10s rotation in the sim.",
-   "optimizer": "Optimizer sees 3.0× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+   "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 465 damage over a 10s rotation in the sim.",
+   "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
   }
  ],
  "stages": [
@@ -1048,102 +1149,50 @@
    }
   }
  ],
- "laneSteer": {
-  "augment": {
-   "id": "138",
-   "name": "Storm of Salvation"
-  },
-  "playstyle": "on-hit",
-  "modeled": false,
-  "wr": 52.5,
-  "n": 282,
-  "shiftIn": [],
-  "shiftOut": [],
-  "provenance": "“Storm of Salvation” ⇒ on-hit; the sim can’t model this augment — steered by the declared playstyle + field evidence — field jungle 52.5% over 282 games, magnitude not simulated."
- },
+ "laneSteer": null,
  "slug": "yin",
  "name": "Yin",
  "patch": "1.15.3/1.15.4",
- "generatedAt": "2026-12-16T10:11:50.853Z",
+ "generatedAt": "2026-12-17T10:27:11.585Z",
  "damageType": "physical",
  "attackType": "melee",
- "laneFlex": [
-  {
-   "lane": "jungle",
-   "augment": {
-    "id": "138",
-    "name": "Storm of Salvation"
-   },
-   "playstyle": "on-hit",
-   "modeled": false,
-   "wr": 52.5,
-   "n": 282,
-   "core": [
-    {
-     "name": "Mutilator",
-     "slug": "mutilator"
-    },
-    {
-     "name": "The Perforator",
-     "slug": "the-perforator"
-    },
-    {
-     "name": "Spear Of Desolation",
-     "slug": "spear-of-desolation"
-    },
-    {
-     "name": "Alternator",
-     "slug": "alternator"
-    },
-    {
-     "name": "Basilisk",
-     "slug": "basilisk"
-    },
-    {
-     "name": "Painweaver",
-     "slug": "painweaver"
-    }
-   ],
-   "headline": "skirmish uptime",
-   "provenance": "“Storm of Salvation” ⇒ on-hit; the sim can’t model this augment — steered by the declared playstyle + field evidence — field jungle 52.5% over 282 games, magnitude not simulated."
-  }
- ],
+ "laneFlex": [],
  "roles": [
   {
    "role": "jungle",
    "fieldPick": {
     "augment": {
-     "id": "138",
-     "name": "Storm of Salvation",
-     "wr": 52.5,
-     "n": 282,
-     "shrunkWr": 52.3,
-     "pickRate": 86.5,
-     "confidence": null,
-     "pBeat": null
-    },
-    "eternal": {
-     "name": "Vermis",
-     "wr": 51.6,
-     "n": 62,
-     "shrunkWr": 51.1,
-     "pickRate": 19,
+     "id": "137",
+     "name": "Energy Transfer",
+     "wr": 55.1,
+     "n": 69,
+     "shrunkWr": 53,
+     "pickRate": 10.5,
      "confidence": "toss-up",
      "pBeat": null
     },
+    "eternal": {
+     "name": "Weald",
+     "wr": 53.4,
+     "n": 395,
+     "shrunkWr": 53,
+     "pickRate": 60.1,
+     "confidence": "slight",
+     "pBeat": 0.88
+    },
     "minors": {
-     "minor1": "Mechadrive",
-     "minor2": "Melting Point",
-     "wr": 50,
-     "n": 4,
-     "basis": "most-picked"
+     "minor1": "Natural Resistance",
+     "minor2": "Taproot",
+     "wr": 66.7,
+     "n": 54,
+     "basis": "best-pair"
     },
     "crest": {
      "name": "Pacifier",
-     "wr": 58.9,
-     "n": 56,
-     "shrunkWr": 54.7,
-     "pickRate": 17.2,
+     "wr": 56.6,
+     "n": 99,
+     "shrunkWr": 54,
+     "pickRate": 15.1,
      "confidence": "toss-up",
      "pBeat": null
     }
@@ -1157,7 +1206,8 @@
     "notes": [
      "all combat numbers are simulator output on unverified constants",
      "checkpoint levels are provisional (no level timeline in the match feed)",
-     "evidence deltas carry finished-inventory survivorship bias"
+     "evidence deltas carry finished-inventory survivorship bias",
+     "the sim build reproduces only 33% of the field's core for Yin (it never builds Lightning Hawk, Bandit's Toll) — some of those items ride mechanics the sim doesn't model yet"
     ]
    },
    "build": {
@@ -1167,9 +1217,9 @@
       "name": "Mutilator",
       "slug": "mutilator",
       "spikeMinute": 9,
-      "playRatePct": 3.7,
-      "evidenceDeltaWr": 0.2,
-      "evidenceN": 13
+      "playRatePct": 3.1,
+      "evidenceDeltaWr": -0.4,
+      "evidenceN": 11
      },
      {
       "name": "The Perforator",
@@ -1198,8 +1248,8 @@
      {
       "name": "Basilisk",
       "slug": "basilisk",
-      "spikeMinute": 36,
-      "playRatePct": 0,
+      "spikeMinute": 35,
+      "playRatePct": 0.3,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -1230,7 +1280,7 @@
     },
     "manaFeasible": true
    },
-   "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 9 (Mutilator), third item by minute 23. No Eternal clearly wins here; Vermis is the most-played of the tied options (51.6% over 62 games).",
+   "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 9 (Mutilator), third item by minute 23. The field wins most with Weald here (53.4% over 395 games).",
    "eternals": {
     "top": [
      {
@@ -1727,7 +1777,7 @@
      },
      {
       "item": "Basilisk",
-      "playRatePct": 0,
+      "playRatePct": 0.3,
       "bestObjective": "20s fight vs bruisers",
       "edgeVsPopularPct": 547.1
      },
@@ -1743,15 +1793,15 @@
    "metaBuildsSource": "role",
    "metaBuildsBand": "all",
    "metaBuildsBaseline": {
-    "n": 326,
-    "w": 169
+    "n": 657,
+    "w": 337
    },
    "metaBuildsByBand": {
     "all": {
      "builds": [
       {
-       "shareOfCores": 1,
-       "title": "Crit Skirmisher",
+       "shareOfCores": 0.467,
+       "title": "Crit Frontline",
        "items": [
         {
          "name": "Lightning Hawk",
@@ -1766,25 +1816,75 @@
          "slug": "tainted-rounds"
         }
        ],
-       "n": 24,
-       "shrunkWr": 0.708,
+       "n": 49,
+       "shrunkWr": 0.573,
        "coreGold": 8850,
        "spikeMinute": 22,
+       "bestObjective": "physical survivability",
+       "whyLine": "Strongest meta core for physical survivability, online around minute 22 — about 3,951 effective HP vs physical in the sim.",
+       "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
+      },
+      {
+       "shareOfCores": 0.305,
+       "title": "On-Hit Burst",
+       "items": [
+        {
+         "name": "Storm Breaker",
+         "slug": "storm-breaker"
+        },
+        {
+         "name": "Sky Splitter",
+         "slug": "sky-splitter"
+        },
+        {
+         "name": "Tainted Rounds",
+         "slug": "tainted-rounds"
+        }
+       ],
+       "n": 32,
+       "shrunkWr": 0.497,
+       "coreGold": 9100,
+       "spikeMinute": 23,
+       "bestObjective": "one-combo burst",
+       "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 568 damage in one combo in the sim.",
+       "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
+      },
+      {
+       "shareOfCores": 0.229,
+       "title": "Crit Skirmisher",
+       "items": [
+        {
+         "name": "Lightning Hawk",
+         "slug": "lightning-hawk"
+        },
+        {
+         "name": "Onixian Quiver",
+         "slug": "onixian-quiver"
+        },
+        {
+         "name": "Ashbringer",
+         "slug": "ashbringer"
+        }
+       ],
+       "n": 24,
+       "shrunkWr": 0.456,
+       "coreGold": 8750,
+       "spikeMinute": 22,
        "bestObjective": "10s rotation damage",
-       "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 324 damage over a 10s rotation in the sim.",
-       "optimizer": "Optimizer sees 3.0× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+       "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 465 damage over a 10s rotation in the sim.",
+       "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
       }
      ],
      "baseline": {
-      "n": 326,
-      "w": 169
+      "n": 657,
+      "w": 337
      }
     }
    },
    "metaBuilds": [
     {
-     "shareOfCores": 1,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.467,
+     "title": "Crit Frontline",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -1799,13 +1899,63 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 24,
-     "shrunkWr": 0.708,
+     "n": 49,
+     "shrunkWr": 0.573,
      "coreGold": 8850,
      "spikeMinute": 22,
+     "bestObjective": "physical survivability",
+     "whyLine": "Strongest meta core for physical survivability, online around minute 22 — about 3,951 effective HP vs physical in the sim.",
+     "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
+    },
+    {
+     "shareOfCores": 0.305,
+     "title": "On-Hit Burst",
+     "items": [
+      {
+       "name": "Storm Breaker",
+       "slug": "storm-breaker"
+      },
+      {
+       "name": "Sky Splitter",
+       "slug": "sky-splitter"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      }
+     ],
+     "n": 32,
+     "shrunkWr": 0.497,
+     "coreGold": 9100,
+     "spikeMinute": 23,
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 568 damage in one combo in the sim.",
+     "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
+    },
+    {
+     "shareOfCores": 0.229,
+     "title": "Crit Skirmisher",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Onixian Quiver",
+       "slug": "onixian-quiver"
+      },
+      {
+       "name": "Ashbringer",
+       "slug": "ashbringer"
+      }
+     ],
+     "n": 24,
+     "shrunkWr": 0.456,
+     "coreGold": 8750,
+     "spikeMinute": 22,
      "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 324 damage over a 10s rotation in the sim.",
-     "optimizer": "Optimizer sees 3.0× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 465 damage over a 10s rotation in the sim.",
+     "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
     }
    ],
    "stages": [
@@ -2159,19 +2309,7 @@
      }
     }
    ],
-   "laneSteer": {
-    "augment": {
-     "id": "138",
-     "name": "Storm of Salvation"
-    },
-    "playstyle": "on-hit",
-    "modeled": false,
-    "wr": 52.5,
-    "n": 282,
-    "shiftIn": [],
-    "shiftOut": [],
-    "provenance": "“Storm of Salvation” ⇒ on-hit; the sim can’t model this augment — steered by the declared playstyle + field evidence — field jungle 52.5% over 282 games, magnitude not simulated."
-   }
+   "laneSteer": null
   },
   {
    "role": "offlane",
@@ -2179,36 +2317,36 @@
     "augment": {
      "id": "138",
      "name": "Storm of Salvation",
-     "wr": 48.1,
-     "n": 77,
-     "shrunkWr": 48.1,
-     "pickRate": 84.6,
+     "wr": 47.3,
+     "n": 131,
+     "shrunkWr": 47.3,
+     "pickRate": 79.4,
      "confidence": null,
      "pBeat": null
     },
     "eternal": {
      "name": "Weald",
-     "wr": 56.7,
-     "n": 30,
-     "shrunkWr": 56.7,
-     "pickRate": 33,
-     "confidence": null,
+     "wr": 55.8,
+     "n": 52,
+     "shrunkWr": 52.8,
+     "pickRate": 31.5,
+     "confidence": "toss-up",
      "pBeat": null
     },
     "minors": {
      "minor1": "Forage",
      "minor2": "Taproot",
-     "wr": 58.3,
-     "n": 12,
+     "wr": 57.7,
+     "n": 26,
      "basis": "most-picked"
     },
     "crest": {
-     "name": "Liberator",
-     "wr": 53.1,
-     "n": 32,
-     "shrunkWr": 53.1,
-     "pickRate": 35.2,
-     "confidence": null,
+     "name": "Eviscerator",
+     "wr": 60,
+     "n": 55,
+     "shrunkWr": 55.3,
+     "pickRate": 33.3,
+     "confidence": "toss-up",
      "pBeat": null
     }
    },
@@ -2231,9 +2369,9 @@
       "name": "Mutilator",
       "slug": "mutilator",
       "spikeMinute": 10,
-      "playRatePct": 3.7,
-      "evidenceDeltaWr": 0.2,
-      "evidenceN": 13
+      "playRatePct": 3.1,
+      "evidenceDeltaWr": -0.4,
+      "evidenceN": 11
      },
      {
       "name": "The Perforator",
@@ -2263,7 +2401,7 @@
       "name": "Basilisk",
       "slug": "basilisk",
       "spikeMinute": 33,
-      "playRatePct": 0,
+      "playRatePct": 0.3,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -2294,7 +2432,7 @@
     },
     "manaFeasible": true
    },
-   "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 10 (Mutilator), third item by minute 23. The field wins most with Weald here (56.7% over 30 games).",
+   "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 10 (Mutilator), third item by minute 23. No Eternal clearly wins here; Weald is the most-played of the tied options (55.8% over 52 games).",
    "eternals": {
     "top": [
      {
@@ -2791,7 +2929,7 @@
      },
      {
       "item": "Basilisk",
-      "playRatePct": 0,
+      "playRatePct": 0.3,
       "bestObjective": "20s fight vs bruisers",
       "edgeVsPopularPct": 547.1
      },
@@ -2809,7 +2947,7 @@
    "metaBuildsBaseline": null,
    "metaBuilds": [
     {
-     "shareOfCores": 0.533,
+     "shareOfCores": 0.426,
      "title": "Crit Frontline",
      "items": [
       {
@@ -2825,8 +2963,8 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 24,
-     "shrunkWr": 0.65,
+     "n": 49,
+     "shrunkWr": 0.572,
      "coreGold": 8850,
      "spikeMinute": 22,
      "bestObjective": "physical survivability",
@@ -2834,8 +2972,8 @@
      "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
     },
     {
-     "shareOfCores": 0.467,
-     "title": "Crit Burst",
+     "shareOfCores": 0.287,
+     "title": "Crit Skirmisher",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -2850,13 +2988,38 @@
        "slug": "ashbringer"
       }
      ],
-     "n": 21,
-     "shrunkWr": 0.593,
+     "n": 33,
+     "shrunkWr": 0.466,
      "coreGold": 8750,
      "spikeMinute": 22,
+     "bestObjective": "10s rotation damage",
+     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 465 damage over a 10s rotation in the sim.",
+     "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+    },
+    {
+     "shareOfCores": 0.287,
+     "title": "On-Hit Burst",
+     "items": [
+      {
+       "name": "Storm Breaker",
+       "slug": "storm-breaker"
+      },
+      {
+       "name": "Sky Splitter",
+       "slug": "sky-splitter"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      }
+     ],
+     "n": 33,
+     "shrunkWr": 0.49,
+     "coreGold": 9100,
+     "spikeMinute": 23,
      "bestObjective": "one-combo burst",
-     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 476 damage in one combo in the sim.",
-     "optimizer": "Optimizer sees +58% more one-combo burst: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 568 damage in one combo in the sim.",
+     "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
     }
    ],
    "stages": [
@@ -3171,9 +3334,917 @@
      }
     },
     {
-     "enemy": "Zarus",
-     "enemySlug": "zarus",
-     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Zarus's main threat is Coliseum; bait it before you commit, and armor softens the trade.",
+     "enemy": "Shinbi",
+     "enemySlug": "shinbi",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Shinbi's main threat is Line Tempo; bait it before you commit, and mixed resist softens the trade.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 10,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 15,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 20,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 25,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 30,
+       "verdict": "enemy"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Raiment of Renewal",
+      "inSlug": "raiment-of-renewal",
+      "survivalGainPct": 25,
+      "offenseLossPct": 24,
+      "line": "Losing lane? Third item Raiment of Renewal instead of Alternator: their burst combo hits 25% less hard, and this kit gives up 24% of its damage for it."
+     }
+    }
+   ],
+   "laneSteer": null
+  },
+  {
+   "role": "carry",
+   "fieldPick": {
+    "augment": {
+     "id": "138",
+     "name": "Storm of Salvation",
+     "wr": 51.9,
+     "n": 52,
+     "shrunkWr": 51.9,
+     "pickRate": 70.3,
+     "confidence": null,
+     "pBeat": null
+    },
+    "eternal": {
+     "name": "Weald",
+     "wr": 47.6,
+     "n": 42,
+     "shrunkWr": 47.6,
+     "pickRate": 56.8,
+     "confidence": null,
+     "pBeat": null
+    },
+    "minors": {
+     "minor1": "Forage",
+     "minor2": "Taproot",
+     "wr": 46.7,
+     "n": 25,
+     "basis": "most-picked"
+    },
+    "crest": {
+     "name": "Liberator",
+     "wr": 58.6,
+     "n": 29,
+     "shrunkWr": 50.2,
+     "pickRate": 39.2,
+     "confidence": "toss-up",
+     "pBeat": null
+    }
+   },
+   "roleCaveat": null,
+   "confidence": {
+    "level": "THEORY",
+    "unverifiedConstants": [
+     "attackSpeedCap"
+    ],
+    "notes": [
+     "all combat numbers are simulator output on unverified constants",
+     "checkpoint levels are provisional (no level timeline in the match feed)",
+     "evidence deltas carry finished-inventory survivorship bias"
+    ]
+   },
+   "build": {
+    "title": "Lethality Skirmisher",
+    "items": [
+     {
+      "name": "Mutilator",
+      "slug": "mutilator",
+      "spikeMinute": 9,
+      "playRatePct": 3.1,
+      "evidenceDeltaWr": -0.4,
+      "evidenceN": 11
+     },
+     {
+      "name": "The Perforator",
+      "slug": "the-perforator",
+      "spikeMinute": 17,
+      "playRatePct": 0,
+      "evidenceDeltaWr": null,
+      "evidenceN": null
+     },
+     {
+      "name": "Spear Of Desolation",
+      "slug": "spear-of-desolation",
+      "spikeMinute": 22,
+      "playRatePct": 0,
+      "evidenceDeltaWr": null,
+      "evidenceN": null
+     },
+     {
+      "name": "Painweaver",
+      "slug": "painweaver",
+      "spikeMinute": 28,
+      "playRatePct": 0,
+      "evidenceDeltaWr": null,
+      "evidenceN": null
+     },
+     {
+      "name": "Basilisk",
+      "slug": "basilisk",
+      "spikeMinute": 33,
+      "playRatePct": 0.3,
+      "evidenceDeltaWr": null,
+      "evidenceN": null
+     },
+     {
+      "name": "Alternator",
+      "slug": "alternator",
+      "spikeMinute": 38,
+      "playRatePct": 0,
+      "evidenceDeltaWr": null,
+      "evidenceN": null
+     }
+    ],
+    "gold": 18300,
+    "archetypes": [
+     "skirmish uptime"
+    ],
+    "objectives": {
+     "burstVsSquishy": 1437.7591510990235,
+     "teamfightVsSquishy": 2022.2702750902847,
+     "rot10VsSquishy": 2659.5,
+     "rot20VsBruiser": 4071.1510441962123,
+     "autoDps10VsSquishy": 321.62629206730765,
+     "ehpPhysical": 4211.27875,
+     "ehpMagical": 3434.7104531249997,
+     "healShield10s": 0,
+     "utility": 83,
+     "sustain10s": 591.5636266204655
+    },
+    "manaFeasible": true
+   },
+   "coachLine": "Experimental sim build for skirmish uptime: first spike lands around minute 9 (Mutilator), third item by minute 22. The field wins most with Weald here (47.6% over 42 games).",
+   "eternals": {
+    "top": [
+     {
+      "name": "Krix",
+      "id": "krix",
+      "headlinePct": 0,
+      "burstPct": 0,
+      "rot20Pct": 0,
+      "ehpPct": 18
+     },
+     {
+      "name": "Vesh",
+      "id": "vesh",
+      "headlinePct": 9.6,
+      "burstPct": 6.4,
+      "rot20Pct": 9.6,
+      "ehpPct": 0
+     },
+     {
+      "name": "Demiurge",
+      "id": "demiurge",
+      "headlinePct": 7.5,
+      "burstPct": 11.4,
+      "rot20Pct": 7.5,
+      "ehpPct": 1.2
+     }
+    ],
+    "unmodeled": [
+     "Marrow",
+     "Nihil",
+     "Aion",
+     "Exarch",
+     "Weald",
+     "Pilow",
+     "Knell",
+     "Satariel"
+    ],
+    "all": [
+     {
+      "name": "Krix",
+      "modeled": true,
+      "headlinePct": 0,
+      "burstPct": 0,
+      "rot20Pct": 0,
+      "ehpPct": 18,
+      "note": null
+     },
+     {
+      "name": "Vesh",
+      "modeled": true,
+      "headlinePct": 9.6,
+      "burstPct": 6.4,
+      "rot20Pct": 9.6,
+      "ehpPct": 0,
+      "note": null
+     },
+     {
+      "name": "Demiurge",
+      "modeled": true,
+      "headlinePct": 7.5,
+      "burstPct": 11.4,
+      "rot20Pct": 7.5,
+      "ehpPct": 1.2,
+      "note": null
+     },
+     {
+      "name": "Thraex",
+      "modeled": true,
+      "headlinePct": 6,
+      "burstPct": 0,
+      "rot20Pct": 6.1,
+      "ehpPct": 0,
+      "note": null
+     },
+     {
+      "name": "Idrisil",
+      "modeled": true,
+      "headlinePct": 0,
+      "burstPct": 0,
+      "rot20Pct": 0,
+      "ehpPct": 6.4,
+      "note": null
+     },
+     {
+      "name": "Xyris",
+      "modeled": true,
+      "headlinePct": 2.2,
+      "burstPct": 2.6,
+      "rot20Pct": 2.2,
+      "ehpPct": 0,
+      "note": null
+     },
+     {
+      "name": "Lotus",
+      "modeled": true,
+      "headlinePct": 1.4,
+      "burstPct": 1.6,
+      "rot20Pct": 1.4,
+      "ehpPct": 2.3,
+      "note": null
+     },
+     {
+      "name": "Vermis",
+      "modeled": true,
+      "headlinePct": 0,
+      "burstPct": 4.9,
+      "rot20Pct": 0,
+      "ehpPct": 0,
+      "note": null
+     },
+     {
+      "name": "Marrow",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Marrow (Major): missing-health-dependent omnivamp; no sustain-uptime model yet"
+     },
+     {
+      "name": "Nihil",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Nihil (Major): accrual rate depends on combat uptime (how long Doom persists per fight), which the closed-form sim cannot observe"
+     },
+     {
+      "name": "Aion",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Aion (Major): economy effect; valuable but outside combat objectives (revisit with gold curves)"
+     },
+     {
+      "name": "Exarch",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Exarch (Major): buffs the HEAL TARGET (usually an ally) — team-side value outside the single-hero sim; self-heal uptime depends on heal cadence vs the 4s window"
+     },
+     {
+      "name": "Weald",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Weald (Major): execute-window true damage; the headline objectives evaluate full-health targets, so crediting it would overstate sustained output"
+     },
+     {
+      "name": "Pilow",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Pilow (Major): reduces ENEMY damage output within a radius; the sim models damage taken by one modeled defender, not a team-wide output debuff with uptime"
+     },
+     {
+      "name": "Knell",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Knell (Major): Only an explicitly supplied active-stack snapshot is modeled; omitted state receives no shred credit. Stack acquisition, refresh/expiry over time, Peal interactions, multi-source behavior and stolen defenses are not simulated. No automatic full-stack uptime or winning-build claim."
+     },
+     {
+      "name": "Satariel",
+      "modeled": false,
+      "headlinePct": null,
+      "burstPct": null,
+      "rot20Pct": null,
+      "ehpPct": null,
+      "note": "Satariel (Major): stats depend on takedown count (game state), not on the build; crediting any stack count would be an assumption about how the game went"
+     }
+    ],
+    "augmentAware": null,
+    "loadout": {
+     "major": {
+      "name": "Vermis",
+      "modeled": true
+     },
+     "minor1": {
+      "name": "Serration",
+      "modeled": false,
+      "deltaPct": null,
+      "note": "curated recommendation (mechanic not in the sim)"
+     },
+     "minor2": {
+      "name": "Melting Point",
+      "modeled": true,
+      "deltaPct": 0,
+      "note": "+0.0% rot10 on top of the major (modeled)"
+     },
+     "note": "Auto-Attack / Anti-Tank — fit 3.30"
+    },
+    "minorsByName": {
+     "vesh": {
+      "minor1": {
+       "name": "The Tenth Seal",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      },
+      "minor2": {
+       "name": "Mind Rot",
+       "modeled": true,
+       "deltaPct": 3.5,
+       "note": "+3.5% rot10 on top of the major (modeled)"
+      }
+     },
+     "aion": {
+      "minor1": {
+       "name": "Philosopher",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Runic Focus",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "vermis": {
+      "minor1": {
+       "name": "Serration",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Melting Point",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      }
+     },
+     "thraex": {
+      "minor1": {
+       "name": "Savage Strikes",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      },
+      "minor2": {
+       "name": "Ferocity",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      }
+     },
+     "marrow": {
+      "minor1": {
+       "name": "Blood Bank",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "The Maw",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "xyris": {
+      "minor1": {
+       "name": "Furor",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Eviscerate",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      }
+     },
+     "demiurge": {
+      "minor1": {
+       "name": "Construct",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      },
+      "minor2": {
+       "name": "Cursed Corrupted",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      }
+     },
+     "nihil": {
+      "minor1": {
+       "name": "From the Abyss",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Adaptive Plating",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "exarch": {
+      "minor1": {
+       "name": "Revelation",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Fervour",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "krix": {
+      "minor1": {
+       "name": "Festering Wounds",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Cannibalism",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "idrisil": {
+      "minor1": {
+       "name": "Mending",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Diamond Tip",
+       "modeled": true,
+       "deltaPct": 0,
+       "note": "+0.0% rot10 on top of the major (modeled)"
+      }
+     },
+     "lotus": {
+      "minor1": {
+       "name": "Masterpiece",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Prima Donna",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "weald": {
+      "minor1": {
+       "name": "Dryad’s Boon",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Taproot",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "knell": {
+      "minor1": {
+       "name": "Frequency",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Fracture",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "pilow": {
+      "minor1": {
+       "name": "Harmonic Currents",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Convection",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     },
+     "satariel": {
+      "minor1": {
+       "name": "Risen",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      },
+      "minor2": {
+       "name": "Rite",
+       "modeled": false,
+       "deltaPct": null,
+       "note": "curated recommendation (mechanic not in the sim)"
+      }
+     }
+    }
+   },
+   "augments": [
+    {
+     "id": "137",
+     "name": "Energy Transfer",
+     "modeled": false,
+     "provisional": false,
+     "headlinePct": null,
+     "burstPct": null,
+     "rot20Pct": null,
+     "ehpPct": null,
+     "healShieldPct": null,
+     "healShieldAbs": null,
+     "note": "deflect-conditional shield/speed; reactive",
+     "buildShift": null
+    },
+    {
+     "id": "138",
+     "name": "Storm of Salvation",
+     "modeled": false,
+     "provisional": false,
+     "headlinePct": null,
+     "burstPct": null,
+     "rot20Pct": null,
+     "ehpPct": null,
+     "healShieldPct": null,
+     "healShieldAbs": null,
+     "note": "own-missing-health on-hit healing during Windburn; health-state conditional",
+     "buildShift": null
+    },
+    {
+     "id": "139",
+     "name": "Serpent's Blessing",
+     "modeled": false,
+     "provisional": false,
+     "headlinePct": null,
+     "burstPct": null,
+     "rot20Pct": null,
+     "ehpPct": null,
+     "healShieldPct": null,
+     "healShieldAbs": null,
+     "note": "terrain-conditional cooldown reduction; positional",
+     "buildShift": null
+    }
+   ],
+   "offMeta": {
+    "candidates": [
+     {
+      "item": "The Perforator",
+      "playRatePct": 0,
+      "bestObjective": "20s fight vs bruisers",
+      "edgeVsPopularPct": 547.1
+     },
+     {
+      "item": "Spear Of Desolation",
+      "playRatePct": 0,
+      "bestObjective": "20s fight vs bruisers",
+      "edgeVsPopularPct": 547.1
+     },
+     {
+      "item": "Painweaver",
+      "playRatePct": 0,
+      "bestObjective": "20s fight vs bruisers",
+      "edgeVsPopularPct": 547.1
+     },
+     {
+      "item": "Basilisk",
+      "playRatePct": 0.3,
+      "bestObjective": "20s fight vs bruisers",
+      "edgeVsPopularPct": 547.1
+     },
+     {
+      "item": "Alternator",
+      "playRatePct": 0,
+      "bestObjective": "20s fight vs bruisers",
+      "edgeVsPopularPct": 547.1
+     }
+    ],
+    "honestAbsence": null
+   },
+   "metaBuildsSource": "all-roles",
+   "metaBuildsBand": "all",
+   "metaBuildsBaseline": null,
+   "metaBuilds": [
+    {
+     "shareOfCores": 0.426,
+     "title": "Crit Frontline",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Bandit's Toll",
+       "slug": "bandits-toll"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      }
+     ],
+     "n": 49,
+     "shrunkWr": 0.572,
+     "coreGold": 8850,
+     "spikeMinute": 22,
+     "bestObjective": "physical survivability",
+     "whyLine": "Strongest meta core for physical survivability, online around minute 22 — about 3,951 effective HP vs physical in the sim.",
+     "optimizer": "Optimizer agrees: within 7% of our best core on physical survivability. The winrate is earned, not luck."
+    },
+    {
+     "shareOfCores": 0.287,
+     "title": "Crit Skirmisher",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Onixian Quiver",
+       "slug": "onixian-quiver"
+      },
+      {
+       "name": "Ashbringer",
+       "slug": "ashbringer"
+      }
+     ],
+     "n": 33,
+     "shrunkWr": 0.466,
+     "coreGold": 8750,
+     "spikeMinute": 21,
+     "bestObjective": "10s rotation damage",
+     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 21 — about 465 damage over a 10s rotation in the sim.",
+     "optimizer": "Optimizer sees 2.1× the 10s rotation damage: try Mutilator over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
+    },
+    {
+     "shareOfCores": 0.287,
+     "title": "On-Hit Burst",
+     "items": [
+      {
+       "name": "Storm Breaker",
+       "slug": "storm-breaker"
+      },
+      {
+       "name": "Sky Splitter",
+       "slug": "sky-splitter"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      }
+     ],
+     "n": 33,
+     "shrunkWr": 0.49,
+     "coreGold": 9100,
+     "spikeMinute": 22,
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 568 damage in one combo in the sim.",
+     "optimizer": "Optimizer sees +32% more one-combo burst: try Mutilator over Storm Breaker (sim-only — the popular pick may carry utility the sim can't see; test it)."
+    }
+   ],
+   "stages": [
+    {
+     "label": "early",
+     "itemCount": 2,
+     "minute": 17,
+     "level": 11,
+     "core": [
+      {
+       "name": "Mutilator",
+       "slug": "mutilator"
+      },
+      {
+       "name": "The Perforator",
+       "slug": "the-perforator"
+      }
+     ],
+     "headline": "rot10VsSquishy",
+     "headlineValue": 717,
+     "objectives": {
+      "burstVsSquishy": 580.486798679868,
+      "teamfightVsSquishy": 768.6056105610561,
+      "rot10VsSquishy": 716.8316831683169,
+      "rot20VsBruiser": 1095.5263157894738,
+      "autoDps10VsSquishy": 101.37325661652703,
+      "ehpPhysical": 3021.7209374999998,
+      "ehpMagical": 2549.26180078125,
+      "healShield10s": 0,
+      "utility": 30,
+      "sustain10s": 177.27431363866398
+     },
+     "betterEarly": null
+    },
+    {
+     "label": "mid",
+     "itemCount": 3,
+     "minute": 22,
+     "level": 13,
+     "core": [
+      {
+       "name": "Mutilator",
+       "slug": "mutilator"
+      },
+      {
+       "name": "The Perforator",
+       "slug": "the-perforator"
+      },
+      {
+       "name": "Spear Of Desolation",
+       "slug": "spear-of-desolation"
+      }
+     ],
+     "headline": "rot10VsSquishy",
+     "headlineValue": 979,
+     "objectives": {
+      "burstVsSquishy": 751.1648745519714,
+      "teamfightVsSquishy": 1003.853046594982,
+      "rot10VsSquishy": 979.2114695340503,
+      "rot20VsBruiser": 1443.8202247191011,
+      "autoDps10VsSquishy": 150.8229726702509,
+      "ehpPhysical": 3690.7787500000004,
+      "ehpMagical": 3010.1917031249995,
+      "healShield10s": 0,
+      "utility": 50,
+      "sustain10s": 246.49652252592918
+     },
+     "betterEarly": null
+    },
+    {
+     "label": "late",
+     "itemCount": 6,
+     "minute": 38,
+     "level": 17,
+     "core": [
+      {
+       "name": "Mutilator",
+       "slug": "mutilator"
+      },
+      {
+       "name": "The Perforator",
+       "slug": "the-perforator"
+      },
+      {
+       "name": "Spear Of Desolation",
+       "slug": "spear-of-desolation"
+      },
+      {
+       "name": "Painweaver",
+       "slug": "painweaver"
+      },
+      {
+       "name": "Basilisk",
+       "slug": "basilisk"
+      },
+      {
+       "name": "Alternator",
+       "slug": "alternator"
+      }
+     ],
+     "headline": "rot10VsSquishy",
+     "headlineValue": 2660,
+     "objectives": {
+      "burstVsSquishy": 1459.2714788889382,
+      "teamfightVsSquishy": 2043.7826028801994,
+      "rot10VsSquishy": 2659.5,
+      "rot20VsBruiser": 4071.1510441962123,
+      "autoDps10VsSquishy": 347.29459615384616,
+      "ehpPhysical": 5926.286400000001,
+      "ehpMagical": 4520.17659,
+      "healShield10s": 0,
+      "utility": 83,
+      "sustain10s": 616.7848283333956
+     },
+     "betterEarly": null
+    }
+   ],
+   "matchups": [
+    {
+     "enemy": "Legion",
+     "enemySlug": "legion",
+     "gameplan": "Your kill threat peaks early-to-mid: cash it in before their later items level the exchange. Legion deals area damage — spread out so one cast can't catch the group.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "you"
+      },
+      {
+       "minute": 10,
+       "verdict": "you"
+      },
+      {
+       "minute": 15,
+       "verdict": "even"
+      },
+      {
+       "minute": 20,
+       "verdict": "even"
+      },
+      {
+       "minute": 25,
+       "verdict": "even"
+      },
+      {
+       "minute": 30,
+       "verdict": "even"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Warden's Faith",
+      "inSlug": "wardens-faith",
+      "survivalGainPct": 30,
+      "offenseLossPct": 24,
+      "line": "Losing lane? Third item Warden's Faith instead of Alternator: their burst combo hits 30% less hard, and this kit gives up 24% of its damage for it."
+     }
+    },
+    {
+     "enemy": "Sparrow",
+     "enemySlug": "sparrow",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Sparrow deals area damage — spread out so one cast can't catch the group.",
      "checkpoints": [
       {
        "minute": 5,
@@ -3204,9 +4275,165 @@
       "out": "Alternator",
       "in": "Warden's Faith",
       "inSlug": "wardens-faith",
-      "survivalGainPct": 36,
-      "offenseLossPct": 23,
-      "line": "Losing lane? Third item Warden's Faith instead of Alternator: their burst combo hits 36% less hard, and this kit gives up 23% of its damage for it."
+      "survivalGainPct": 37,
+      "offenseLossPct": 24,
+      "line": "Losing lane? Third item Warden's Faith instead of Alternator: their burst combo hits 37% less hard, and this kit gives up 24% of its damage for it."
+     }
+    },
+    {
+     "enemy": "Murdock",
+     "enemySlug": "murdock",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Murdock deals area damage — spread out so one cast can't catch the group.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "even"
+      },
+      {
+       "minute": 10,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 15,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 20,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 25,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 30,
+       "verdict": "enemy"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Raiment of Renewal",
+      "inSlug": "raiment-of-renewal",
+      "survivalGainPct": 25,
+      "offenseLossPct": 24,
+      "line": "Losing lane? Third item Raiment of Renewal instead of Alternator: their burst combo hits 25% less hard, and this kit gives up 24% of its damage for it."
+     }
+    },
+    {
+     "enemy": "TwinBlast",
+     "enemySlug": "twinblast",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. TwinBlast ramps on auto-attacks — pressure their positioning before they itemize, and mixed resist blunts them later.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 10,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 15,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 20,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 25,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 30,
+       "verdict": "enemy"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Aegis Of Agawar",
+      "inSlug": "aegis-of-agawar",
+      "survivalGainPct": 17,
+      "offenseLossPct": 12,
+      "line": "Losing lane? Third item Aegis Of Agawar instead of Alternator: their burst combo hits 17% less hard, and this kit gives up 12% of its damage for it."
+     }
+    },
+    {
+     "enemy": "Eden",
+     "enemySlug": "eden",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Eden ramps on auto-attacks — pressure them before they itemize, and armor blunts them later.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 10,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 15,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 20,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 25,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 30,
+       "verdict": "enemy"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Warden's Faith",
+      "inSlug": "wardens-faith",
+      "survivalGainPct": 32,
+      "offenseLossPct": 24,
+      "line": "Losing lane? Third item Warden's Faith instead of Alternator: their burst combo hits 32% less hard, and this kit gives up 24% of its damage for it."
+     }
+    },
+    {
+     "enemy": "Skylar",
+     "enemySlug": "skylar",
+     "gameplan": "Your window is early: force trades before their core completes, and do not coin-flip fights past the crossover. Skylar ramps on auto-attacks — pressure their positioning before they itemize, and mixed resist blunts them later.",
+     "checkpoints": [
+      {
+       "minute": 5,
+       "verdict": "you"
+      },
+      {
+       "minute": 10,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 15,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 20,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 25,
+       "verdict": "enemy"
+      },
+      {
+       "minute": 30,
+       "verdict": "enemy"
+      }
+     ],
+     "counterSwap": {
+      "out": "Alternator",
+      "in": "Aegis Of Agawar",
+      "inSlug": "aegis-of-agawar",
+      "survivalGainPct": 17,
+      "offenseLossPct": 12,
+      "line": "Losing lane? Third item Aegis Of Agawar instead of Alternator: their burst combo hits 17% less hard, and this kit gives up 12% of its damage for it."
      }
     }
    ],

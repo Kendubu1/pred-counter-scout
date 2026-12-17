@@ -4,35 +4,35 @@
   "augment": {
    "id": "43",
    "name": "System Restore",
-   "wr": 51.6,
-   "n": 161,
-   "shrunkWr": 51.3,
-   "pickRate": 50,
-   "confidence": "toss-up",
-   "pBeat": null
+   "wr": 49.2,
+   "n": 319,
+   "shrunkWr": 48.6,
+   "pickRate": 48.9,
+   "confidence": "slight",
+   "pBeat": 0.8
   },
   "eternal": {
    "name": "Thraex",
-   "wr": 66.7,
-   "n": 36,
-   "shrunkWr": 54.1,
-   "pickRate": 11.2,
-   "confidence": "slight",
-   "pBeat": 0.73
+   "wr": 58.2,
+   "n": 67,
+   "shrunkWr": 47.7,
+   "pickRate": 10.3,
+   "confidence": "toss-up",
+   "pBeat": null
   },
   "minors": {
    "minor1": "Savage Strikes",
    "minor2": "Ferocity",
-   "wr": 67.6,
-   "n": 29,
-   "basis": "most-picked"
+   "wr": 57.7,
+   "n": 52,
+   "basis": "best-pair"
   },
   "crest": {
    "name": "Liberator",
-   "wr": 52.5,
-   "n": 118,
-   "shrunkWr": 51.7,
-   "pickRate": 36.6,
+   "wr": 49,
+   "n": 255,
+   "shrunkWr": 48.9,
+   "pickRate": 39.1,
    "confidence": "toss-up",
    "pBeat": null
   }
@@ -48,7 +48,8 @@
    "checkpoint levels are provisional (no level timeline in the match feed)",
    "evidence deltas carry finished-inventory survivorship bias",
    "this build stacks over +100% attack speed; the sim now caps attacks/sec at the stated 3.0 (Cursed Ring tooltip), so sustained-DPS is no longer uncapped — the exact cap interaction still merits a practice-mode check",
-   "the sim opens on Orion, which the field rarely builds (2.7% pick) — a sim-only call; compare the meta cores below"
+   "the sim opens on Orion, which the field rarely builds (0.6% pick) — a sim-only call; compare the meta cores below",
+   "the sim build reproduces only 0% of the field's core for GRIM.exe (it never builds Lightning Hawk, Plasma Blade, Tainted Rounds) — some of those items ride mechanics the sim doesn't model yet"
   ]
  },
  "build": {
@@ -58,7 +59,7 @@
     "name": "Orion",
     "slug": "orion",
     "spikeMinute": 9,
-    "playRatePct": 2.7,
+    "playRatePct": 0.6,
     "evidenceDeltaWr": null,
     "evidenceN": null
    },
@@ -66,7 +67,7 @@
     "name": "Prophecy",
     "slug": "prophecy",
     "spikeMinute": 16,
-    "playRatePct": 2.1,
+    "playRatePct": 1.2,
     "evidenceDeltaWr": null,
     "evidenceN": null
    },
@@ -74,9 +75,9 @@
     "name": "Spectra",
     "slug": "spectra",
     "spikeMinute": 21,
-    "playRatePct": 2.7,
-    "evidenceDeltaWr": null,
-    "evidenceN": null
+    "playRatePct": 4.2,
+    "evidenceDeltaWr": 3.1,
+    "evidenceN": 14
    },
    {
     "name": "Shadebinder",
@@ -121,7 +122,7 @@
   },
   "manaFeasible": true
  },
- "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. The field wins most with Thraex here (66.7% over 36 games).",
+ "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. No Eternal clearly wins here; Thraex is the most-played of the tied options (58.2% over 67 games).",
  "eternals": {
   "top": [
    {
@@ -599,6 +600,18 @@
  "offMeta": {
   "candidates": [
    {
+    "item": "Orion",
+    "playRatePct": 0.6,
+    "bestObjective": "magical survivability",
+    "edgeVsPopularPct": 51.8
+   },
+   {
+    "item": "Prophecy",
+    "playRatePct": 1.2,
+    "bestObjective": "magical survivability",
+    "edgeVsPopularPct": 51.8
+   },
+   {
     "item": "Shadebinder",
     "playRatePct": 1.8,
     "bestObjective": "magical survivability",
@@ -622,16 +635,15 @@
  "metaBuildsSource": "role",
  "metaBuildsBand": "all",
  "metaBuildsBaseline": {
-  "n": 322,
-  "w": 161
+  "n": 653,
+  "w": 305
  },
  "metaBuildsByBand": {
   "all": {
    "builds": [
     {
-     "anyOrder": true,
-     "shareOfCores": 0.535,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.388,
+     "title": "Crit Burst",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -642,22 +654,21 @@
        "slug": "plasma-blade"
       },
       {
-       "name": "Tainted Rounds",
-       "slug": "tainted-rounds"
+       "name": "Dust Devil",
+       "slug": "dust-devil"
       }
      ],
-     "n": 23,
-     "shrunkWr": 0.695,
-     "coreGold": 9100,
+     "n": 31,
+     "shrunkWr": 0.61,
+     "coreGold": 9050,
      "spikeMinute": 22,
-     "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,189 damage over a 10s rotation in the sim.",
-     "optimizer": null
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,164 damage in one combo in the sim.",
+     "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
     },
     {
-     "anyOrder": true,
-     "shareOfCores": 0.465,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.313,
+     "title": "Crit Burst",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -672,26 +683,50 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 20,
-     "shrunkWr": 0.653,
+     "n": 25,
+     "shrunkWr": 0.578,
      "coreGold": 9100,
      "spikeMinute": 22,
-     "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,129 damage over a 10s rotation in the sim.",
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,158 damage in one combo in the sim.",
+     "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
+    },
+    {
+     "shareOfCores": 0.3,
+     "title": "Crit Burst",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      },
+      {
+       "name": "Imperator",
+       "slug": "imperator"
+      }
+     ],
+     "n": 24,
+     "shrunkWr": 0.573,
+     "coreGold": 9500,
+     "spikeMinute": 23,
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 1,260 damage in one combo in the sim.",
      "optimizer": null
     }
    ],
    "baseline": {
-    "n": 322,
-    "w": 161
+    "n": 653,
+    "w": 305
    }
   }
  },
  "metaBuilds": [
   {
-   "anyOrder": true,
-   "shareOfCores": 0.535,
-   "title": "Crit Skirmisher",
+   "shareOfCores": 0.388,
+   "title": "Crit Burst",
    "items": [
     {
      "name": "Lightning Hawk",
@@ -702,22 +737,21 @@
      "slug": "plasma-blade"
     },
     {
-     "name": "Tainted Rounds",
-     "slug": "tainted-rounds"
+     "name": "Dust Devil",
+     "slug": "dust-devil"
     }
    ],
-   "n": 23,
-   "shrunkWr": 0.695,
-   "coreGold": 9100,
+   "n": 31,
+   "shrunkWr": 0.61,
+   "coreGold": 9050,
    "spikeMinute": 22,
-   "bestObjective": "10s rotation damage",
-   "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,189 damage over a 10s rotation in the sim.",
-   "optimizer": null
+   "bestObjective": "one-combo burst",
+   "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,164 damage in one combo in the sim.",
+   "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
   },
   {
-   "anyOrder": true,
-   "shareOfCores": 0.465,
-   "title": "Crit Skirmisher",
+   "shareOfCores": 0.313,
+   "title": "Crit Burst",
    "items": [
     {
      "name": "Lightning Hawk",
@@ -732,12 +766,37 @@
      "slug": "tainted-rounds"
     }
    ],
-   "n": 20,
-   "shrunkWr": 0.653,
+   "n": 25,
+   "shrunkWr": 0.578,
    "coreGold": 9100,
    "spikeMinute": 22,
-   "bestObjective": "10s rotation damage",
-   "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,129 damage over a 10s rotation in the sim.",
+   "bestObjective": "one-combo burst",
+   "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,158 damage in one combo in the sim.",
+   "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
+  },
+  {
+   "shareOfCores": 0.3,
+   "title": "Crit Burst",
+   "items": [
+    {
+     "name": "Lightning Hawk",
+     "slug": "lightning-hawk"
+    },
+    {
+     "name": "Tainted Rounds",
+     "slug": "tainted-rounds"
+    },
+    {
+     "name": "Imperator",
+     "slug": "imperator"
+    }
+   ],
+   "n": 24,
+   "shrunkWr": 0.573,
+   "coreGold": 9500,
+   "spikeMinute": 23,
+   "bestObjective": "one-combo burst",
+   "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 1,260 damage in one combo in the sim.",
    "optimizer": null
   }
  ],
@@ -1092,14 +1151,72 @@
    }
   }
  ],
- "laneSteer": null,
+ "laneSteer": {
+  "augment": {
+   "id": "43",
+   "name": "System Restore"
+  },
+  "playstyle": "sustain",
+  "modeled": false,
+  "wr": 49.2,
+  "n": 319,
+  "shiftIn": [
+   "Magnify",
+   "Bandit's Toll"
+  ],
+  "shiftOut": [
+   "Cursed Scroll",
+   "Shadebinder"
+  ],
+  "provenance": "“System Restore” ⇒ sustain; the sim can’t model this augment — steered by the declared playstyle + field evidence — field carry 49.2% over 319 games, magnitude not simulated."
+ },
  "slug": "grim-exe",
  "name": "GRIM.exe",
  "patch": "1.15.3/1.15.4",
- "generatedAt": "2026-12-16T10:06:29.305Z",
+ "generatedAt": "2026-12-17T10:19:48.947Z",
  "damageType": "hybrid",
  "attackType": "ranged",
- "laneFlex": [],
+ "laneFlex": [
+  {
+   "lane": "carry",
+   "augment": {
+    "id": "43",
+    "name": "System Restore"
+   },
+   "playstyle": "sustain",
+   "modeled": false,
+   "wr": 49.2,
+   "n": 319,
+   "core": [
+    {
+     "name": "Spectra",
+     "slug": "spectra"
+    },
+    {
+     "name": "Prophecy",
+     "slug": "prophecy"
+    },
+    {
+     "name": "Rapture",
+     "slug": "rapture"
+    },
+    {
+     "name": "Magnify",
+     "slug": "magnify"
+    },
+    {
+     "name": "Bandit's Toll",
+     "slug": "bandits-toll"
+    },
+    {
+     "name": "Orion",
+     "slug": "orion"
+    }
+   ],
+   "headline": "drain sustain",
+   "provenance": "“System Restore” ⇒ sustain; the sim can’t model this augment — steered by the declared playstyle + field evidence — field carry 49.2% over 319 games, magnitude not simulated."
+  }
+ ],
  "roles": [
   {
    "role": "carry",
@@ -1107,35 +1224,35 @@
     "augment": {
      "id": "43",
      "name": "System Restore",
-     "wr": 51.6,
-     "n": 161,
-     "shrunkWr": 51.3,
-     "pickRate": 50,
-     "confidence": "toss-up",
-     "pBeat": null
+     "wr": 49.2,
+     "n": 319,
+     "shrunkWr": 48.6,
+     "pickRate": 48.9,
+     "confidence": "slight",
+     "pBeat": 0.8
     },
     "eternal": {
      "name": "Thraex",
-     "wr": 66.7,
-     "n": 36,
-     "shrunkWr": 54.1,
-     "pickRate": 11.2,
-     "confidence": "slight",
-     "pBeat": 0.73
+     "wr": 58.2,
+     "n": 67,
+     "shrunkWr": 47.7,
+     "pickRate": 10.3,
+     "confidence": "toss-up",
+     "pBeat": null
     },
     "minors": {
      "minor1": "Savage Strikes",
      "minor2": "Ferocity",
-     "wr": 67.6,
-     "n": 29,
-     "basis": "most-picked"
+     "wr": 57.7,
+     "n": 52,
+     "basis": "best-pair"
     },
     "crest": {
      "name": "Liberator",
-     "wr": 52.5,
-     "n": 118,
-     "shrunkWr": 51.7,
-     "pickRate": 36.6,
+     "wr": 49,
+     "n": 255,
+     "shrunkWr": 48.9,
+     "pickRate": 39.1,
      "confidence": "toss-up",
      "pBeat": null
     }
@@ -1151,7 +1268,8 @@
      "checkpoint levels are provisional (no level timeline in the match feed)",
      "evidence deltas carry finished-inventory survivorship bias",
      "this build stacks over +100% attack speed; the sim now caps attacks/sec at the stated 3.0 (Cursed Ring tooltip), so sustained-DPS is no longer uncapped — the exact cap interaction still merits a practice-mode check",
-     "the sim opens on Orion, which the field rarely builds (2.7% pick) — a sim-only call; compare the meta cores below"
+     "the sim opens on Orion, which the field rarely builds (0.6% pick) — a sim-only call; compare the meta cores below",
+     "the sim build reproduces only 0% of the field's core for GRIM.exe (it never builds Lightning Hawk, Plasma Blade, Tainted Rounds) — some of those items ride mechanics the sim doesn't model yet"
     ]
    },
    "build": {
@@ -1161,7 +1279,7 @@
       "name": "Orion",
       "slug": "orion",
       "spikeMinute": 9,
-      "playRatePct": 2.7,
+      "playRatePct": 0.6,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -1169,7 +1287,7 @@
       "name": "Prophecy",
       "slug": "prophecy",
       "spikeMinute": 16,
-      "playRatePct": 2.1,
+      "playRatePct": 1.2,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -1177,9 +1295,9 @@
       "name": "Spectra",
       "slug": "spectra",
       "spikeMinute": 21,
-      "playRatePct": 2.7,
-      "evidenceDeltaWr": null,
-      "evidenceN": null
+      "playRatePct": 4.2,
+      "evidenceDeltaWr": 3.1,
+      "evidenceN": 14
      },
      {
       "name": "Shadebinder",
@@ -1224,7 +1342,7 @@
     },
     "manaFeasible": true
    },
-   "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. The field wins most with Thraex here (66.7% over 36 games).",
+   "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. No Eternal clearly wins here; Thraex is the most-played of the tied options (58.2% over 67 games).",
    "eternals": {
     "top": [
      {
@@ -1702,6 +1820,18 @@
    "offMeta": {
     "candidates": [
      {
+      "item": "Orion",
+      "playRatePct": 0.6,
+      "bestObjective": "magical survivability",
+      "edgeVsPopularPct": 51.8
+     },
+     {
+      "item": "Prophecy",
+      "playRatePct": 1.2,
+      "bestObjective": "magical survivability",
+      "edgeVsPopularPct": 51.8
+     },
+     {
       "item": "Shadebinder",
       "playRatePct": 1.8,
       "bestObjective": "magical survivability",
@@ -1725,16 +1855,15 @@
    "metaBuildsSource": "role",
    "metaBuildsBand": "all",
    "metaBuildsBaseline": {
-    "n": 322,
-    "w": 161
+    "n": 653,
+    "w": 305
    },
    "metaBuildsByBand": {
     "all": {
      "builds": [
       {
-       "anyOrder": true,
-       "shareOfCores": 0.535,
-       "title": "Crit Skirmisher",
+       "shareOfCores": 0.388,
+       "title": "Crit Burst",
        "items": [
         {
          "name": "Lightning Hawk",
@@ -1745,22 +1874,21 @@
          "slug": "plasma-blade"
         },
         {
-         "name": "Tainted Rounds",
-         "slug": "tainted-rounds"
+         "name": "Dust Devil",
+         "slug": "dust-devil"
         }
        ],
-       "n": 23,
-       "shrunkWr": 0.695,
-       "coreGold": 9100,
+       "n": 31,
+       "shrunkWr": 0.61,
+       "coreGold": 9050,
        "spikeMinute": 22,
-       "bestObjective": "10s rotation damage",
-       "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,189 damage over a 10s rotation in the sim.",
-       "optimizer": null
+       "bestObjective": "one-combo burst",
+       "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,164 damage in one combo in the sim.",
+       "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
       },
       {
-       "anyOrder": true,
-       "shareOfCores": 0.465,
-       "title": "Crit Skirmisher",
+       "shareOfCores": 0.313,
+       "title": "Crit Burst",
        "items": [
         {
          "name": "Lightning Hawk",
@@ -1775,26 +1903,50 @@
          "slug": "tainted-rounds"
         }
        ],
-       "n": 20,
-       "shrunkWr": 0.653,
+       "n": 25,
+       "shrunkWr": 0.578,
        "coreGold": 9100,
        "spikeMinute": 22,
-       "bestObjective": "10s rotation damage",
-       "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,129 damage over a 10s rotation in the sim.",
+       "bestObjective": "one-combo burst",
+       "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,158 damage in one combo in the sim.",
+       "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
+      },
+      {
+       "shareOfCores": 0.3,
+       "title": "Crit Burst",
+       "items": [
+        {
+         "name": "Lightning Hawk",
+         "slug": "lightning-hawk"
+        },
+        {
+         "name": "Tainted Rounds",
+         "slug": "tainted-rounds"
+        },
+        {
+         "name": "Imperator",
+         "slug": "imperator"
+        }
+       ],
+       "n": 24,
+       "shrunkWr": 0.573,
+       "coreGold": 9500,
+       "spikeMinute": 23,
+       "bestObjective": "one-combo burst",
+       "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 1,260 damage in one combo in the sim.",
        "optimizer": null
       }
      ],
      "baseline": {
-      "n": 322,
-      "w": 161
+      "n": 653,
+      "w": 305
      }
     }
    },
    "metaBuilds": [
     {
-     "anyOrder": true,
-     "shareOfCores": 0.535,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.388,
+     "title": "Crit Burst",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -1805,22 +1957,21 @@
        "slug": "plasma-blade"
       },
       {
-       "name": "Tainted Rounds",
-       "slug": "tainted-rounds"
+       "name": "Dust Devil",
+       "slug": "dust-devil"
       }
      ],
-     "n": 23,
-     "shrunkWr": 0.695,
-     "coreGold": 9100,
+     "n": 31,
+     "shrunkWr": 0.61,
+     "coreGold": 9050,
      "spikeMinute": 22,
-     "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,189 damage over a 10s rotation in the sim.",
-     "optimizer": null
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,164 damage in one combo in the sim.",
+     "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
     },
     {
-     "anyOrder": true,
-     "shareOfCores": 0.465,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.313,
+     "title": "Crit Burst",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -1835,12 +1986,37 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 20,
-     "shrunkWr": 0.653,
+     "n": 25,
+     "shrunkWr": 0.578,
      "coreGold": 9100,
      "spikeMinute": 22,
-     "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,129 damage over a 10s rotation in the sim.",
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 22 — about 1,158 damage in one combo in the sim.",
+     "optimizer": "Optimizer agrees: within 6% of our best core on one-combo burst. The winrate is earned, not luck."
+    },
+    {
+     "shareOfCores": 0.3,
+     "title": "Crit Burst",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      },
+      {
+       "name": "Imperator",
+       "slug": "imperator"
+      }
+     ],
+     "n": 24,
+     "shrunkWr": 0.573,
+     "coreGold": 9500,
+     "spikeMinute": 23,
+     "bestObjective": "one-combo burst",
+     "whyLine": "Strongest meta core for one-combo burst, online around minute 23 — about 1,260 damage in one combo in the sim.",
      "optimizer": null
     }
    ],
@@ -2195,7 +2371,25 @@
      }
     }
    ],
-   "laneSteer": null
+   "laneSteer": {
+    "augment": {
+     "id": "43",
+     "name": "System Restore"
+    },
+    "playstyle": "sustain",
+    "modeled": false,
+    "wr": 49.2,
+    "n": 319,
+    "shiftIn": [
+     "Magnify",
+     "Bandit's Toll"
+    ],
+    "shiftOut": [
+     "Cursed Scroll",
+     "Shadebinder"
+    ],
+    "provenance": "“System Restore” ⇒ sustain; the sim can’t model this augment — steered by the declared playstyle + field evidence — field carry 49.2% over 319 games, magnitude not simulated."
+   }
   },
   {
    "role": "midlane",
@@ -2203,35 +2397,35 @@
     "augment": {
      "id": "41",
      "name": "Instant Reload",
-     "wr": 48.4,
-     "n": 31,
-     "shrunkWr": 48.4,
-     "pickRate": 62,
+     "wr": 49.3,
+     "n": 71,
+     "shrunkWr": 49.3,
+     "pickRate": 71,
      "confidence": null,
      "pBeat": null
     },
     "eternal": {
      "name": "Vesh",
-     "wr": 45,
-     "n": 20,
-     "shrunkWr": 40.1,
-     "pickRate": 40,
+     "wr": 39,
+     "n": 41,
+     "shrunkWr": 39,
+     "pickRate": 41,
      "confidence": null,
      "pBeat": null
     },
     "minors": {
      "minor1": "The Tenth Seal",
      "minor2": "Millennia",
-     "wr": 45,
-     "n": 20,
-     "basis": "most-picked"
+     "wr": 41,
+     "n": 39,
+     "basis": "best-pair"
     },
     "crest": {
-     "name": "Liberator",
-     "wr": 50,
-     "n": 12,
-     "shrunkWr": 40.1,
-     "pickRate": 24,
+     "name": "Typhoon",
+     "wr": 53.6,
+     "n": 28,
+     "shrunkWr": 45.2,
+     "pickRate": 28,
      "confidence": "toss-up",
      "pBeat": null
     }
@@ -2247,7 +2441,7 @@
      "checkpoint levels are provisional (no level timeline in the match feed)",
      "evidence deltas carry finished-inventory survivorship bias",
      "this build stacks over +100% attack speed; the sim now caps attacks/sec at the stated 3.0 (Cursed Ring tooltip), so sustained-DPS is no longer uncapped — the exact cap interaction still merits a practice-mode check",
-     "the sim opens on Orion, which the field rarely builds (2.7% pick) — a sim-only call; compare the meta cores below"
+     "the sim opens on Orion, which the field rarely builds (0.6% pick) — a sim-only call; compare the meta cores below"
     ]
    },
    "build": {
@@ -2257,7 +2451,7 @@
       "name": "Orion",
       "slug": "orion",
       "spikeMinute": 9,
-      "playRatePct": 2.7,
+      "playRatePct": 0.6,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -2265,7 +2459,7 @@
       "name": "Prophecy",
       "slug": "prophecy",
       "spikeMinute": 16,
-      "playRatePct": 2.1,
+      "playRatePct": 1.2,
       "evidenceDeltaWr": null,
       "evidenceN": null
      },
@@ -2273,14 +2467,14 @@
       "name": "Spectra",
       "slug": "spectra",
       "spikeMinute": 21,
-      "playRatePct": 2.7,
-      "evidenceDeltaWr": null,
-      "evidenceN": null
+      "playRatePct": 4.2,
+      "evidenceDeltaWr": 3.1,
+      "evidenceN": 14
      },
      {
       "name": "Shadebinder",
       "slug": "shadebinder",
-      "spikeMinute": 26,
+      "spikeMinute": 27,
       "playRatePct": 1.8,
       "evidenceDeltaWr": null,
       "evidenceN": null
@@ -2320,7 +2514,7 @@
     },
     "manaFeasible": true
    },
-   "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. The field wins most with Vesh here (45% over 20 games).",
+   "coachLine": "Experimental sim build for sustained DPS: first spike lands around minute 9 (Orion), third item by minute 21. The field wins most with Vesh here (39% over 41 games).",
    "eternals": {
     "top": [
      {
@@ -2798,6 +2992,18 @@
    "offMeta": {
     "candidates": [
      {
+      "item": "Orion",
+      "playRatePct": 0.6,
+      "bestObjective": "magical survivability",
+      "edgeVsPopularPct": 51.8
+     },
+     {
+      "item": "Prophecy",
+      "playRatePct": 1.2,
+      "bestObjective": "magical survivability",
+      "edgeVsPopularPct": 51.8
+     },
+     {
       "item": "Shadebinder",
       "playRatePct": 1.8,
       "bestObjective": "magical survivability",
@@ -2823,8 +3029,7 @@
    "metaBuildsBaseline": null,
    "metaBuilds": [
     {
-     "anyOrder": true,
-     "shareOfCores": 0.533,
+     "shareOfCores": 0.248,
      "title": "Crit Skirmisher",
      "items": [
       {
@@ -2836,22 +3041,21 @@
        "slug": "plasma-blade"
       },
       {
-       "name": "Tainted Rounds",
-       "slug": "tainted-rounds"
+       "name": "Dust Devil",
+       "slug": "dust-devil"
       }
      ],
-     "n": 24,
-     "shrunkWr": 0.694,
-     "coreGold": 9100,
+     "n": 32,
+     "shrunkWr": 0.577,
+     "coreGold": 9050,
      "spikeMinute": 22,
      "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,189 damage over a 10s rotation in the sim.",
-     "optimizer": null
+     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,177 damage over a 10s rotation in the sim.",
+     "optimizer": "Optimizer sees +10% more 10s rotation damage: try Orion over Lightning Hawk (sim-only — the popular pick may carry utility the sim can't see; test it)."
     },
     {
-     "anyOrder": true,
-     "shareOfCores": 0.467,
-     "title": "Crit Skirmisher",
+     "shareOfCores": 0.233,
+     "title": "Crit DPS Carry",
      "items": [
       {
        "name": "Lightning Hawk",
@@ -2866,12 +3070,37 @@
        "slug": "tainted-rounds"
       }
      ],
-     "n": 21,
-     "shrunkWr": 0.638,
+     "n": 30,
+     "shrunkWr": 0.573,
      "coreGold": 9100,
      "spikeMinute": 22,
-     "bestObjective": "10s rotation damage",
-     "whyLine": "Strongest meta core for 10s rotation damage, online around minute 22 — about 1,129 damage over a 10s rotation in the sim.",
+     "bestObjective": "sustained auto DPS",
+     "whyLine": "Strongest meta core for sustained auto DPS, online around minute 22 — about 225 auto-attack DPS in the sim.",
+     "optimizer": null
+    },
+    {
+     "shareOfCores": 0.194,
+     "title": "Crit DPS Carry",
+     "items": [
+      {
+       "name": "Lightning Hawk",
+       "slug": "lightning-hawk"
+      },
+      {
+       "name": "Tainted Rounds",
+       "slug": "tainted-rounds"
+      },
+      {
+       "name": "Imperator",
+       "slug": "imperator"
+      }
+     ],
+     "n": 25,
+     "shrunkWr": 0.571,
+     "coreGold": 9500,
+     "spikeMinute": 23,
+     "bestObjective": "sustained auto DPS",
+     "whyLine": "Strongest meta core for sustained auto DPS, online around minute 23 — about 247 auto-attack DPS in the sim.",
      "optimizer": null
     }
    ],
@@ -3070,21 +3299,21 @@
      }
     },
     {
-     "enemy": "Iggy & Scorch",
-     "enemySlug": "iggy-scorch",
-     "gameplan": "Your window is early: force trades before their core completes, and do not coin-flip fights past the crossover. Iggy & Scorch deals area damage — spread out so one cast can't catch the group.",
+     "enemy": "Gideon",
+     "enemySlug": "gideon",
+     "gameplan": "They out-threaten you whenever the lane is not even: treat this as a farm-and-team lane, not a duel. Gideon deals area damage — spread out so one cast can't catch the group.",
      "checkpoints": [
       {
        "minute": 5,
-       "verdict": "you"
+       "verdict": "even"
       },
       {
        "minute": 10,
-       "verdict": "you"
+       "verdict": "even"
       },
       {
        "minute": 15,
-       "verdict": "even"
+       "verdict": "enemy"
       },
       {
        "minute": 20,
@@ -3103,9 +3332,9 @@
       "out": "Orion",
       "in": "Raiment of Renewal",
       "inSlug": "raiment-of-renewal",
-      "survivalGainPct": 23,
+      "survivalGainPct": 24,
       "offenseLossPct": 25,
-      "line": "Losing lane? Third item Raiment of Renewal instead of Orion: their burst combo hits 23% less hard, and this kit gives up 25% of its damage for it."
+      "line": "Losing lane? Third item Raiment of Renewal instead of Orion: their burst combo hits 24% less hard, and this kit gives up 25% of its damage for it."
      }
     },
     {
